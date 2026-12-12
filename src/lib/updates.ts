@@ -12,7 +12,7 @@ export const audiences: { id: Audience; label: string; blurb: string }[] = [
   { id: "frontier", label: "For frontier development engineers", blurb: "Agents, MCP, Copilot Studio, models, orchestration and the AI platform underneath." },
 ];
 
-export type Update = { title: string; url: string; date: Date; source: string; summary: string; audiences: Audience[]; ai: boolean };
+export type Update = { title: string; url: string; date: Date; source: string; author?: string; summary: string; points: string[]; audiences: Audience[]; ai: boolean };
 
 const SOURCES = [
   { id: "pp", name: "Power Platform blog", url: "https://www.microsoft.com/en-us/power-platform/blog/feed/", ai: false },
@@ -37,6 +37,25 @@ const decode = (s: string) =>
    .replace(/&nbsp;/g, " ").replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&hellip;/g, "…").replace(/&amp;/g, "&");
 const strip = (html: string) => decode(html.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:\s.]+$/, "") + "…");
+
+// Clip at a sentence end when one falls in the last third of the allowance, otherwise at a word.
+function clipSentences(s: string, n: number) {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  return end > n * 0.55 ? cut.slice(0, end + 1) : clip(s, n);
+}
+
+// "What it covers": the post's own section headings, which are the quickest honest outline of a blog post.
+function headingsOf(html: string): string[] {
+  const out: string[] = [];
+  for (const m of html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)) {
+    const t = strip(m[1]);
+    if (t.length >= 4 && t.length <= 90 && !/^(table of contents|related|share|about the author|resources?|learn more|conclusion|call to action)\b/i.test(t)) out.push(t);
+    if (out.length === 5) break;
+  }
+  return out;
+}
 
 export function tagItem(title: string, categories: string[], summary: string, sourceIsAi: boolean) {
   const hay = `${title} ${categories.join(" ")} ${summary.slice(0, 220)}`;
@@ -63,8 +82,12 @@ async function load(src: (typeof SOURCES)[number]): Promise<Update[]> {
     const date = new Date(text(it.pubDate) || text(it["dc:date"]));
     if (!title || !/^https:\/\//.test(url) || Number.isNaN(date.valueOf())) return [];
     const categories = ([] as unknown[]).concat(it.category ?? []).map((c) => text(c).trim()).filter(Boolean);
-    const summary = clip(strip(text(it.description)), 180);
-    return [{ title, url, date, source: src.name, summary, ...tagItem(title, categories, summary, src.ai) }];
+    const body = text(it["content:encoded"]);
+    // Prefer the feed's own summary; fall back to the opening of the post. Never paraphrase: it is the publisher's text.
+    const lead = strip(text(it.description)) || strip(body);
+    const summary = clipSentences(lead, 380);
+    const author = decode(text(it["dc:creator"]) || text(it.author)).trim() || undefined;
+    return [{ title, url, date, source: src.name, author, summary, points: headingsOf(body), ...tagItem(title, categories, summary, src.ai) }];
   });
 }
 

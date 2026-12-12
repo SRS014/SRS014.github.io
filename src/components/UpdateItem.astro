@@ -1,0 +1,16 @@
+---
+import type { Update } from "../lib/updates";
+import { formatDate } from "../lib/posts";
+const { u, compact = false } = Astro.props as { u: Update; compact?: boolean };
+---
+<li class="update">
+  <a href={u.url} rel="noopener">{u.title}</a>
+  <span class="small muted update-meta"><br />{u.source}{u.author ? ` · ${u.author}` : ""} · <time datetime={u.date.toISOString().slice(0, 10)}>{formatDate(u.date)}</time></span>
+  {!compact && u.summary && <p class="update-tldr"><strong>In short:</strong> {u.summary}</p>}
+  {!compact && u.points.length > 0 && (
+    <details class="update-points">
+      <summary>What it covers</summary>
+      <ul>{u.points.map((p) => <li>{p}</li>)}</ul>
+    </details>
+  )}
+</li>
