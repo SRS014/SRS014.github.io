@@ -44,6 +44,39 @@ Pages are in `src/pages/` (one file per page). The layout, header and footer are
 and the styles are in `src/styles/global.css`. Colours come only from `src/styles/tokens.css`, which is a copy of
 `NewBrandAssets/tokens/tokens.css`. Copy it again if the brand tokens change.
 
+## One place for everything
+
+| I want to... | Where | From a phone? |
+|---|---|---|
+| Write or edit a blog post, case study or community entry | `/admin/` (the editor) | Yes, in the phone browser |
+| Save an idea for later | New issue > *Post idea* in the GitHub mobile app | Yes |
+| Turn an idea into a researched, checked post, one-page and LinkedIn caption | Fusion Content Studio on the PC: `/fusion-idea`, `/fusion-approve`, then `/fusion-publish` | No, it runs on the PC |
+| Update certifications, experience, projects, contact details | `src/data/profile.ts` (VS Code + Claude Code) | Not yet |
+| See the numbers for the Microsoft MVP path | `/community/` (posts count automatically) | Yes |
+| Keep the GitHub profile current | Automatic: the profile repo reads `/site.json` every day | n/a |
+
+Hosting stays on GitHub Pages (free, one repository, one deploy). Vercel or Netlify can be pointed at the same
+repository later without changing anything, but they add a second platform to manage and are not needed.
+
+## From a Fusion Content Studio package to a site post
+
+```
+node scripts/import-fusion.mjs <FusionContentStudio>/content/<id>/final/blog.md --linkedin <...>/final/linkedin.txt
+```
+
+This writes a **draft** post (source markers and Fusion callouts converted) and a `linkedin-ready.txt` with the real
+post address. Review the draft in `/admin/`, switch Draft off, and the site publishes. Then paste the LinkedIn text.
+The `/fusion-publish` skill in the Fusion plugin runs this for you.
+
+## Case studies and the community log
+
+- **Case studies** (`/admin/` > Case studies) appear under Projects. A client's name shows only when *Client agreed to be
+  named* is on; the build fails if a name is entered without it. Get your employer's and the client's written OK before
+  publishing, and never include confidential data, screenshots or names.
+- **Community log** (`/admin/` > Community log) records talks, videos, open source, forum answers, events and mentoring,
+  each with a public link. Site posts are counted automatically. `/community/` shows the last 12 months and by year,
+  which is what an MVP nomination asks you to evidence. Check the current criteria on the Microsoft MVP site.
+
 ## Write a post
 
 Posts are Markdown files in `src/content/posts/`, with a fixed set of fields: title, summary, publish date, category,

@@ -1,0 +1,31 @@
+name: Post idea
+description: Capture an idea for a blog post, quick note or LinkedIn post. Works from the GitHub mobile app.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: One or two sentences is enough. Voice-typing is fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options:
+        - Short (one-page post + blog + LinkedIn caption)
+        - Detailed (blog + carousel + LinkedIn post)
+        - Quick note (a few paragraphs, no research pass)
+    validations:
+      required: true
+  - type: textarea
+    id: material
+    attributes:
+      label: Notes, links or a real story from the field
+      description: Anything you want used. Only real stories, and nothing confidential or client-identifying.
+  - type: input
+    id: deadline
+    attributes:
+      label: Publish by (optional)

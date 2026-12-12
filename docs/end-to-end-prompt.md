@@ -56,6 +56,16 @@ projects within one screen, and he can publish a new post in minutes without tou
    default to draft.
 8. **Docs.** Update `README.md` for anything that changed. Do not leave TODOs.
 
+## Skills and tools to use (when installed)
+
+- Fusion Content Studio plugin for anything content: `/fusion-idea`, `/fusion-approve`, `/fusion-publish`.
+- Microsoft Learn MCP for every Microsoft fact. Cite it; never state limits, dates or licensing from memory.
+- Superpowers and ECC-style workflow plugins if present: brainstorm before building, write a plan, test first for
+  scripts, verify before claiming done. If they are not installed, follow the same order by hand.
+- Design and accessibility review skills for visual changes; a code-review pass before any pull request.
+- Look at two or three well-regarded developer, architect or MVP sites before a redesign, note what works, then
+  adapt the idea to this brand. Never copy layout, wording or images.
+
 ## Rules of engagement
 
 - Do not push to `main` or change repository settings without being asked. Work on a branch and open a pull request.
@@ -68,6 +78,13 @@ projects within one screen, and he can publish a new post in minutes without tou
 `npm run build` and `npm run check:links` pass; axe is clean at three widths; the home page shows the Microsoft
 credentials band above the fold on desktop; a new post written in `/admin/` appears on the site, in the feed and in
 the sitemap after the deploy; the PR description lists what changed, what was verified and what needs Sohan's decision.
+
+## Standing goals
+
+- One place: posts, case studies, community log and credentials all come from this repository. Do not add a second tool.
+- Phone-friendly: new content must be creatable from `/admin/` or the *Post idea* form on a phone.
+- MVP path: keep `/community/` accurate and verifiable. Case studies need written client and employer permission.
+- Free only: no paid services.
 
 ## Next pass (edit this list, then run the prompt again)
 

@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import { getContributions } from "../lib/contributions";
+import { formatDate } from "../lib/posts";
+
+const all = await getContributions();
+const yearAgo = new Date(); yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+const recent = all.filter((c) => c.date >= yearAgo);
+const byType = (list: typeof all) => {
+  const m = new Map<string, number>();
+  for (const c of list) m.set(c.type, (m.get(c.type) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+};
+const years = [...new Set(all.map((c) => c.date.getUTCFullYear()))].sort((a, b) => b - a);
+---
+<Base title="Community" description="Sohan's public community contributions: posts, talks, videos, open source and answers, in one list.">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Community</p>
+    <h1>Sharing what I <span class="grad-text">learn</span></h1>
+    <p>A running record of what I share publicly with the Power Platform community. Every entry links to the original.</p>
+    {all.length > 0 && (
+      <ul class="badge-summary" aria-label="Contributions in the last 12 months">
+        <li><span class="stat"><strong>{recent.length}</strong> in the last 12 months</span></li>
+        {byType(recent).map(([t, n]) => <li><span class="stat"><strong>{n}</strong> {t}</span></li>)}
+      </ul>
+    )}
+  </div></section>
+  <section class="section"><div class="wrap">
+    {all.length === 0 && <p class="muted">Contributions will appear here as they are added.</p>}
+    {years.map((y) => (
+      <div class="cert-group">
+        <h2 class="cert-level">{y}</h2>
+        <ul class="contrib-list">
+          {all.filter((c) => c.date.getUTCFullYear() === y).map((c) => (
+            <li>
+              <span class="status previous">{c.type}</span>
+              <a href={c.url} {...(c.own ? {} : { rel: "noopener" })}>{c.title}</a>
+              <span class="small muted"> · {formatDate(c.date)}{c.reach ? ` · ${c.reach.toLocaleString("en-GB")} reached` : ""}</span>
+              {c.notes && <span class="small muted"><br />{c.notes}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div></section>
+</Base>

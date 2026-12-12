@@ -262,3 +262,14 @@ dl.fields dd { margin: 0 0 6px; color: var(--color-text-muted); font-size: 0.92r
 .author-box p { margin: 0 0 4px; }
 .author-name { font-family: var(--font-display); }
 .author-box picture { flex: 0 0 72px; }
+
+/* community + case studies */
+.stat { display: inline-block; padding: 8px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; font-size: 0.95rem; }
+.stat strong { color: var(--color-primary); font-family: var(--font-display); }
+.contrib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.contrib-list li { padding-left: 14px; border-left: 3px solid var(--color-border); }
+.contrib-list .status { margin-right: 8px; }
+.outcomes { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.outcomes li { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; }
+.outcomes strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1.1; }
+.outcomes span { color: var(--color-text-muted); font-size: 0.95rem; }
