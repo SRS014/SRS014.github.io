@@ -19,3 +19,15 @@ Runs every Monday as a scheduled task, or paste it into Claude by hand. Output i
 >
 > Send me the PDF and the post text and notify me. I review, change it into my own words, upload the PDF to LinkedIn
 > and paste the post myself.
+
+## Writing style (applies to the digest, the picks, the slides and the post)
+
+The reader should get the point in five seconds and never feel a machine wrote it.
+
+- Say the news in plain words first: what changed, then why it matters to someone building on Power Platform.
+- Short sentences. One idea each. Everyday words. If a ten-year-old Power Apps maker could not follow the first line, rewrite it.
+- Write like Sohan talking to a colleague: first person, specific, a little opinion when the source supports it ("worth testing before you tell the client").
+- Banned: filler openers ("In today's fast-paced world", "Exciting news"), stock words (leverage, seamless, unlock, game-changer, robust, delve, landscape), a dash in every sentence, three-part lists for rhythm, and ending every point with a neat moral.
+- Vary sentence length. Allow one plain, slightly rough sentence. Never invent a number, date, quote or feature.
+- Name the product exactly as Microsoft does, and say "announced" or "generally available" only as the source does.
+- Before saving, read each item aloud in your head. If it sounds like a press release, rewrite it.
