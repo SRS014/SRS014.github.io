@@ -11,7 +11,7 @@ export const site = {
     "Sohan is a Power Platform Developer and Solution Builder who designs and builds connected enterprise solutions across business applications, automation, data, and AI.",
   // First-person line shown in the home page hero. `positioning` above stays third person for search results and structured data.
   intro:
-    "I build on the Microsoft Power Platform: Power Apps, code apps, automation and Copilot agents, connected to Dynamics 365, Dataverse, SharePoint and the wider Microsoft stack. It moves fast, so I keep learning in public.",
+    "I build on the Microsoft Power Platform: Power Apps, code apps, automation and Copilot agents, connected to Dynamics 365, Dataverse, SharePoint and the wider Microsoft stack.",
   location: "Dhaka, Bangladesh",
   email: "srsohan014@gmail.com",
   links: {
