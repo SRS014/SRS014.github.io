@@ -9,6 +9,9 @@ export const site = {
   tagline: "Think deeper. Build smarter.",
   positioning:
     "Sohan is a Power Platform Developer and Solution Builder who designs and builds connected enterprise solutions across business applications, automation, data, and AI.",
+  // First-person line shown in the home page hero. `positioning` above stays third person for search results and structured data.
+  intro:
+    "I build on the Microsoft Power Platform: Power Apps, code apps, automation and Copilot agents, connected to Dynamics 365, Dataverse, SharePoint and the wider Microsoft stack.",
   location: "Dhaka, Bangladesh",
   email: "srsohan014@gmail.com",
   links: {
@@ -23,13 +26,13 @@ export const site = {
 };
 
 export const resumeSummary =
-  "Power Platform Developer and Solution Builder with 4+ years of designing and building connected enterprise solutions across business applications, automation, data and AI. Specialises in Power Apps, Power Automate, Power BI, Dataverse and Dynamics 365 Finance and Operations, with a focus on integrating D365 F&O with the Power Platform. Delivered 15+ custom apps and workflows, led a Power Apps team, mentored junior developers and worked closely with business stakeholders. Current focus: Copilot Studio and AI agents.";
+  "Power Platform Developer and Solution Builder with 4+ years of designing and building connected enterprise solutions across business applications, automation, data and AI. Specialises in Power Apps, Power Automate, Power BI, Dataverse and Dynamics 365 Finance and Operations, with a focus on integrating D365 F&O with the Power Platform. Delivered a dozen or so custom apps and workflows, led a Power Apps team, mentored junior developers and worked closely with business stakeholders. Current focus: Copilot Studio and AI agents.";
 
 export const about = {
   intro: [
     "I'm Sohan, a Power Platform professional in Dhaka with 4+ years of building low-code solutions that take manual work off people's plates, keep operations running smoothly and turn data into decisions.",
     "Most of my work sits where systems meet. I build with Power Apps, Power Automate, Power BI and Dataverse, and I integrate Dynamics 365 Finance and Operations with the Power Platform so data moves securely and reliably between them. I build Power BI dashboards on Dataverse, SQL Server and other sources, and I use Python and SQL to shape data for analysis.",
-    "So far I've delivered 15+ custom apps and workflows, led a Power Apps team, mentored junior developers and worked side by side with business stakeholders. Right now I'm spending most of my learning time on Copilot Studio and AI agents.",
+    "So far I've delivered a dozen or so custom apps and workflows, led a Power Apps team, mentored junior developers and worked side by side with business stakeholders. Right now I'm spending most of my learning time on Copilot Studio and AI agents.",
   ],
   goal: "I'm working toward becoming a Solution Architect: designing whole solutions, not only building the parts.",
   build: [
