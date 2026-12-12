@@ -9,7 +9,7 @@ export type Audience = "developer" | "architect" | "frontier";
 export const audiences: { id: Audience; label: string; blurb: string }[] = [
   { id: "developer", label: "For developers", blurb: "SDKs, APIs, CLI, code components, ALM and pipelines, connectors, Dataverse." },
   { id: "architect", label: "For solution architects", blurb: "Governance, security, licensing, environments, admin, retirements and availability." },
-  { id: "frontier", label: "For frontier engineers", blurb: "Agents, MCP, Copilot Studio, models, orchestration and the AI platform underneath." },
+  { id: "frontier", label: "For frontier development engineers", blurb: "Agents, MCP, Copilot Studio, models, orchestration and the AI platform underneath." },
 ];
 
 export type Update = { title: string; url: string; date: Date; source: string; summary: string; audiences: Audience[]; ai: boolean };

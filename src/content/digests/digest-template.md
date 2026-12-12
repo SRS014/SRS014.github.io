@@ -20,7 +20,7 @@ Three or four sentences. What mattered most this week, in your own words.
 
 - Item, with the official link. Mention licensing, governance or retirement dates only when the source states them.
 
-## For frontier engineers
+## For frontier development engineers
 
 - Item, with the official link.
 

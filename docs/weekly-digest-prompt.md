@@ -9,5 +9,5 @@ Paste into Claude (any surface) once a week, or schedule it. Output is a draft o
 >
 > Rules: every claim links to its official source. Do not state dates, prices or licensing unless the source does.
 > Write in plain first person, short sentences, no filler. Separate "announced" from "generally available".
-> Sections: short version, AI, developers, solution architects, frontier engineers, one action for this week.
+> Sections: short version, AI, developers, solution architects, frontier development engineers, one action for this week.
 > Open a pull request. Do not publish; I read it, edit it in my own words, then turn `draft` off.
