@@ -49,7 +49,7 @@ and the styles are in `src/styles/global.css`. Colours come only from `src/style
 | I want to... | Where | From a phone? |
 |---|---|---|
 | Write or edit a blog post, case study or community entry | `/admin/` (the editor) | Yes, in the phone browser |
-| Save an idea for later | New issue > *Post idea* in the GitHub mobile app | Yes |
+| Save an idea for later (private) | New issue > *Post idea* in the private **FusionContentStudio** repository, in the GitHub mobile app | Yes |
 | Turn an idea into a researched, checked post, one-page and LinkedIn caption | Fusion Content Studio on the PC: `/fusion-idea`, `/fusion-approve`, then `/fusion-publish` | No, it runs on the PC |
 | Update certifications, experience, projects, contact details | `src/data/profile.ts` (VS Code + Claude Code) | Not yet |
 | See the numbers for the Microsoft MVP path | `/community/` (posts count automatically) | Yes |

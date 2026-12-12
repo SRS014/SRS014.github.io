@@ -82,7 +82,7 @@ the sitemap after the deploy; the PR description lists what changed, what was ve
 ## Standing goals
 
 - One place: posts, case studies, community log and credentials all come from this repository. Do not add a second tool.
-- Phone-friendly: new content must be creatable from `/admin/` or the *Post idea* form on a phone.
+- Phone-friendly: new content must be creatable from `/admin/` or the private *Post idea* issue form (in the FusionContentStudio repository, never in this public one) on a phone.
 - MVP path: keep `/community/` accurate and verifiable. Case studies need written client and employer permission.
 - Free only: no paid services.
 
