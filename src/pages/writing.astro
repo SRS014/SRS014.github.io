@@ -1,26 +1,47 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, writing } from "../data/profile";
+import { site } from "../data/profile";
+import { getFeed, formatDate } from "../lib/posts";
+import { categories, categorySlug } from "../lib/categories";
+
+const feed = await getFeed();
+const used = categories.filter((c) => feed.some((f) => f.category === c));
+const featured = feed.find((f) => f.featured && !f.external);
+const rest = feed.filter((f) => f !== featured);
 ---
 <Base title="Writing" description="The Fusion Platform by Sohan: practical Power Platform insights, tutorials and architecture thinking.">
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Writing</p>
     <h1>The Fusion Platform <span class="grad-text">by Sohan</span></h1>
-    <p>Fuse ideas. Build smarter. Integrate better. Practical insights, tutorials and architecture thinking on Power Platform, enterprise technology, data, automation and AI. A new post most weeks: one week a detailed guide with a carousel, the next a one-page summary.</p>
+    <p>Fuse ideas. Build smarter. Integrate better. Practical insights, tutorials and architecture thinking on Power Platform, enterprise technology, data, automation and AI.</p>
     <div class="actions">
-      <a class="btn btn-primary" href={site.links.blog}>Read the blog</a>
+      <a class="btn btn-primary" href="/rss.xml">Subscribe by RSS</a>
       <a class="btn btn-secondary" href={site.links.linkedin}>Follow on LinkedIn</a>
     </div>
+    {used.length > 0 && (
+      <ul class="chips" aria-label="Browse by category">
+        {used.map((c) => <li><a href={`/writing/category/${categorySlug(c)}/`}>{c}</a></li>)}
+      </ul>
+    )}
   </div></section>
 
   <section class="section" aria-labelledby="posts-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="posts-title">Recent posts</h2></div>
+      <div class="section-head"><h2 id="posts-title">All posts</h2></div>
+      {featured && (
+        <article class="card post-card featured">
+          <p class="small muted post-meta"><span class="status active">Featured</span> {formatDate(featured.date)} · {featured.category} · {featured.minutes} min read</p>
+          <h3 class="card-title"><a href={featured.href}>{featured.title}</a></h3>
+          <p>{featured.description}</p>
+        </article>
+      )}
       <div class="grid three">
-        {writing.map((w) => (
-          <article class="card">
-            <p class="small muted" style="margin:0 0 6px">{w.date}</p>
-            <h3><a href={w.url}>{w.title}</a></h3>
+        {rest.map((w) => (
+          <article class="card post-card">
+            <p class="small muted post-meta">{formatDate(w.date)}{w.category ? ` · ${w.category}` : ""}{w.minutes ? ` · ${w.minutes} min read` : ""}</p>
+            <h3 class="card-title"><a href={w.href} {...(w.external ? { rel: "noopener" } : {})}>{w.title}</a></h3>
+            {w.description && <p class="muted">{w.description}</p>}
+            {w.external && <p class="small muted">Read on The Fusion Platform blog</p>}
           </article>
         ))}
       </div>

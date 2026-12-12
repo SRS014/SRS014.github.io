@@ -1,0 +1,52 @@
+# Post editor settings (Sveltia CMS). Keep the fields in step with src/content.config.ts,
+# and the category options in step with src/lib/categories.ts.
+backend:
+  name: github
+  repo: srs014/srs014.github.io
+  branch: main
+
+site_url: https://srs014.github.io
+display_url: https://srs014.github.io
+logo_url: https://srs014.github.io/images/symbol.svg
+
+media_folder: public/images/posts
+public_folder: /images/posts
+publish_mode: simple
+locale: en
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{category}} · {{pubDate}}"
+    sortable_fields: [pubDate, title, category, draft]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured, field: featured, pattern: true }
+    view_groups:
+      - { label: Category, field: category }
+    fields:
+      - { name: title, label: Title, widget: string, hint: "The headline. Also the page title in search results." }
+      - { name: description, label: Summary, widget: text, hint: "1-2 sentences, 20 to 200 characters. Shown in search results, the Writing list and LinkedIn previews.", pattern: ['^[\s\S]{20,200}$', "Use between 20 and 200 characters"] }
+      - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: updatedDate, label: Updated on, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false, hint: "Only when you change a published post in a meaningful way." }
+      - name: category
+        label: Category
+        widget: select
+        options: ["Power Apps", "Power Automate", "Power BI", "Dataverse", "D365 F&O", "Fabric", "Copilot Studio and AI", "Architecture", "Career", "General"]
+        default: General
+      - { name: tags, label: Tags, widget: list, required: false, hint: "Short words such as PCF, ALM, Dataverse." }
+      - { name: series, label: Series, widget: string, required: false, hint: "Optional. Use the same name on every post in a series." }
+      - { name: coverImage, label: Cover image, widget: image, required: false, hint: "1200 x 630 works best. Used at the top of the post and in LinkedIn previews." }
+      - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "Required if there is a cover image. Describe what it shows, for screen readers." }
+      - { name: featured, label: Featured, widget: boolean, default: false, hint: "Pins this post at the top of the Writing page." }
+      - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn this OFF to publish. The site rebuilds in about two minutes." }
+      - { name: linkedinUrl, label: LinkedIn post link, widget: string, required: false, hint: "Paste the link once you have shared it." }
+      - { name: originalUrl, label: Original WordPress link, widget: string, required: false, hint: "Only for posts moved from thefusionplatform.wordpress.com. Hides the old entry from the Writing list." }
+      - { name: body, label: Body, widget: markdown, hint: "Write in Markdown. Use the toolbar for headings, code blocks, tables and images." }

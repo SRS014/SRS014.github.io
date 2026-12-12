@@ -1,0 +1,34 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { getFeed, formatDate } from "../../../lib/posts";
+import { categories, categorySlug } from "../../../lib/categories";
+
+export async function getStaticPaths() {
+  const feed = await getFeed();
+  return categories
+    .filter((c) => feed.some((f) => f.category === c))
+    .map((category) => ({
+      params: { category: categorySlug(category) },
+      props: { category, items: feed.filter((f) => f.category === category) },
+    }));
+}
+const { category, items } = Astro.props;
+---
+<Base title={`${category} posts`} description={`Posts about ${category} from The Fusion Platform by Sohan.`}>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow"><a href="/writing/">Writing</a></p>
+    <h1>{category}</h1>
+    <p>{items.length} {items.length === 1 ? "post" : "posts"}.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="grid three">
+      {items.map((w) => (
+        <article class="card post-card">
+          <p class="small muted post-meta">{formatDate(w.date)}{w.minutes ? ` · ${w.minutes} min read` : ""}</p>
+          <h3 class="card-title"><a href={w.href}>{w.title}</a></h3>
+          {w.description && <p class="muted">{w.description}</p>}
+        </article>
+      ))}
+    </div>
+  </div></section>
+</Base>

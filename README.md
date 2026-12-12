@@ -28,7 +28,8 @@ Almost everything lives in **`src/data/profile.ts`**:
 | Education, honours | `education`, `honors` |
 | Certifications (active / expired / Applied Skills / training), each with its Microsoft Learn share link | `certifications` |
 | Projects (currently **placeholders**) | `projects` |
-| Blog posts on the Writing page | `writing` (add new posts at the top) |
+| Older WordPress posts (links only) | `writing` (remove an entry once the post is moved to Markdown) |
+| New blog posts | `src/content/posts/*.md`, or the editor at `/admin/` (see "Write a post") |
 | Printable resume summary | `resumeSummary` |
 
 Rules that keep the site trustworthy:
@@ -42,6 +43,37 @@ Rules that keep the site trustworthy:
 Pages are in `src/pages/` (one file per page). The layout, header and footer are in `src/layouts/Base.astro`,
 and the styles are in `src/styles/global.css`. Colours come only from `src/styles/tokens.css`, which is a copy of
 `NewBrandAssets/tokens/tokens.css`. Copy it again if the brand tokens change.
+
+## Write a post
+
+Posts are Markdown files in `src/content/posts/`, with a fixed set of fields: title, summary, publish date, category,
+tags, series, cover image and description, featured, draft, LinkedIn link and body. The site builds the post page, the
+Writing list, category pages, the RSS feed (`/rss.xml`), the sitemap and the social-share tags from them.
+
+**In the browser (like WordPress):** open https://srs014.github.io/admin/ and choose *Sign in with GitHub*
+(use *Sign in with token* and paste a fine-grained personal access token with **Contents: read and write** on this
+repository). Click *New Post*, fill in the fields, switch **Draft** off and save. That commits the file, and GitHub Pages
+publishes it in about two minutes. New posts start as drafts, so nothing goes live by accident.
+
+**In VS Code:** copy `src/content/posts/post-template.md`, rename it, fill in the front matter, write, set `draft: false`,
+commit and push. `npm run dev` shows drafts for preview; a normal build hides them.
+
+After publishing, paste the post's LinkedIn link into the post's `linkedinUrl` field.
+
+## Move the WordPress.com blog here
+
+1. WordPress.com: *Tools > Export > Export all content*, and download the `.xml` file.
+2. `node scripts/import-wordpress.mjs path/to/export.xml --images`
+   creates one draft Markdown file per published post and downloads its images into `public/images/posts/`.
+3. Review each file, fix the summary and category if needed, set `draft: false`, and delete the matching entry from
+   `writing` in `src/data/profile.ts` (the importer records `originalUrl`, which already hides it from the list).
+4. Publish one last post on WordPress.com pointing readers to https://srs014.github.io/writing/.
+
+## Credentials stay honest automatically
+
+`src/lib/credentials.ts` compares each certification's `expires` date with the build date and moves anything past it to
+"Previously held". The deploy workflow also rebuilds every Monday, so the site corrects itself without an edit.
+Remember to update `expires` in `profile.ts` when you renew.
 
 ## Images, social preview and resume PDF
 
