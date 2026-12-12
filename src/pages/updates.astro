@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getUpdates, audiences, daysAgo, updateSources } from "../lib/updates";
-import { formatDate } from "../lib/posts";
+import UpdateItem from "../components/UpdateItem.astro";
 
 const all = await getUpdates();
 const week = all.filter((u) => u.date >= daysAgo(14));
@@ -11,7 +11,7 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Updates</p>
     <h1>What changed in <span class="grad-text">Power Platform and AI</span></h1>
-    <p>Headlines from official Microsoft blogs, refreshed with every site build (daily). Each item links to the original. The role grouping is automatic keyword tagging, a guide and not a judgement.</p>
+    <p>Headlines from official Microsoft blogs, refreshed with every site build (daily). Each item shows who published it, when, a short summary taken from the publisher's own text, and the post's section headings so you can get the idea in a minute or two. Each links to the original. The role grouping is automatic keyword tagging, a guide and not a judgement.</p>
     <p class="small muted">Last refreshed {built} UTC · {week.length} items in the last 14 days · {updateSources.length} sources</p>
   </div></section>
   <section class="section"><div class="wrap">
@@ -20,9 +20,7 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
       <div class="cert-group">
         <h2 class="cert-level">AI-related, last 14 days</h2>
         <ul class="contrib-list">
-          {week.filter((u) => u.ai).slice(0, 10).map((u) => (
-            <li><a href={u.url} rel="noopener">{u.title}</a> <span class="small muted">· {u.source} · {formatDate(u.date)}</span>{u.summary && <span class="small muted"><br />{u.summary}</span>}</li>
-          ))}
+          {week.filter((u) => u.ai).slice(0, 10).map((u) => <UpdateItem u={u} />)}
           {week.filter((u) => u.ai).length === 0 && <li class="muted">Nothing AI-related in the window.</li>}
         </ul>
       </div>
@@ -33,7 +31,7 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
             <h2 class="cert-level">{a.label}</h2>
             <p class="small muted">{a.blurb}</p>
             <ul class="contrib-list">
-              {items.map((u) => <li><a href={u.url} rel="noopener">{u.title}</a> <span class="small muted">· {u.source} · {formatDate(u.date)}</span></li>)}
+              {items.map((u) => <UpdateItem u={u} />)}
               {items.length === 0 && <li class="muted">Nothing tagged here in the window.</li>}
             </ul>
           </div>
@@ -42,7 +40,7 @@ const built = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: 
       <div class="cert-group">
         <h2 class="cert-level">Everything, newest first</h2>
         <ul class="contrib-list">
-          {all.slice(0, 40).map((u) => <li><a href={u.url} rel="noopener">{u.title}</a> <span class="small muted">· {u.source} · {formatDate(u.date)}</span></li>)}
+          {all.slice(0, 40).map((u) => <UpdateItem u={u} compact />)}
         </ul>
       </div>
     </>}
