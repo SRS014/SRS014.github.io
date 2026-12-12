@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/posts";
+export async function getStaticPaths() {
+  const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+  const list = await getCollection("digests", ({ data }) => show || !data.draft);
+  return list.map((d) => ({ params: { slug: d.id }, props: { d } }));
+}
+const { d } = Astro.props;
+const { Content } = await render(d);
+---
+<Base title={d.data.title} description={d.data.summary} ogType="article" published={d.data.weekOf}>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Weekly digest · week of {formatDate(d.data.weekOf)}</p>
+    <h1>{d.data.title}</h1>
+    <p class="lead-muted">{d.data.summary}</p>
+    {d.data.draft && <p class="small muted">DRAFT, not published</p>}
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="post-body prose"><Content /></div>
+    <p><a href="/digest/">&larr; All digests</a></p>
+  </div></section>
+</Base>

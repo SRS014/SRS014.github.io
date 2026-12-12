@@ -1,6 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import { projects } from "../data/profile";
+import { getCollection } from "astro:content";
+const showDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+const studies = (await getCollection("caseStudies", ({ data }) => showDrafts || !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <Base title="Projects" description="Power Platform projects by Sohan: what was built, why, and what the tests showed.">
   <section class="page-head"><div class="wrap">
@@ -25,6 +29,23 @@ import { projects } from "../data/profile";
           </article>
         ))}
       </div>
+      {studies.length > 0 && (
+        <div id="case-studies" style="margin-top:48px">
+          <div class="section-head"><h2>Client case studies</h2></div>
+          <p class="muted prose">Delivery stories from real work. Clients are named only where they have agreed.</p>
+          <div class="grid two">
+            {studies.map((c) => (
+              <article class="card project-card">
+                <p class="eyebrow small-eyebrow">{c.data.industry ?? "Case study"}</p>
+                <h3 class="card-title"><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></h3>
+                <p>{c.data.summary}</p>
+                <ul class="tags" aria-label="Tools">{c.data.tools.map((t) => <li>{t}</li>)}</ul>
+                <p class="card-cta" aria-hidden="true">Read the case study →</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
       <div class="callout" style="margin-top:28px">
         <p class="label">Want the details?</p>
         <p style="margin:0">Happy to walk you through any of these in a conversation. <a href="/contact/">Get in touch</a>.</p>

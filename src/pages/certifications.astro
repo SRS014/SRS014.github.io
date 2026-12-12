@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { certifications, certLevels } from "../data/profile";
+import { certLevels } from "../data/profile";
+import { getCredentials } from "../lib/credentials";
+// Anything past its expiry date moves to "Previously held" automatically at build time.
+const certifications = getCredentials();
 const badge = {
   Expert: "/images/badges/expert.svg",
   Associate: "/images/badges/associate.svg",

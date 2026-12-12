@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Weekly rebuild so a certification that passes its expiry date moves to "Previously held" on its own.
+  schedule:
+    - cron: "17 3 * * *"  # daily: refreshes /updates/ and moves expired certifications
 
 permissions:
   contents: read

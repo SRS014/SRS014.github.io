@@ -3,11 +3,11 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import { site } from "../data/profile";
 
-interface Props { title: string; description: string; path?: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; path?: string; ogType?: "website" | "article"; image?: string; published?: Date; }
+const { title, description, ogType = "website", image, published } = Astro.props;
 const pageTitle = title === site.fullName ? `${site.fullName} · ${site.designation}` : `${title} · ${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = new URL("/og-image.png", Astro.site ?? site.url).href;
+const ogImage = new URL(image ?? "/og-image.png", Astro.site ?? site.url).href;
 const nav = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
@@ -15,6 +15,8 @@ const nav = [
   { href: "/projects/", label: "Projects" },
   { href: "/certifications/", label: "Certifications" },
   { href: "/writing/", label: "Writing" },
+  { href: "/community/", label: "Community" },
+  { href: "/updates/", label: "Updates" },
   { href: "/contact/", label: "Contact" },
 ];
 const current = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -35,7 +37,9 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && <meta property="article:author" content={site.fullName} />}
     <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -49,6 +53,8 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="The Fusion Platform by Sohan" href="/rss.xml" />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -83,6 +89,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
           <strong>{site.fullName}</strong>
           <span class="muted"> · {site.designation} · {site.location}</span>
           <p class="small muted" style="margin:6px 0 0">Writing as <a href={site.links.blog}>The Fusion Platform by Sohan</a>. Not affiliated with Microsoft.</p>
+          <p class="small" style="margin:6px 0 0"><a href="/digest/">Weekly digest</a> · <a href="/notes/">Notes</a> · <a href="/learning/">Learning</a></p>
         </div>
         <div class="footer-links">
           <a class="icon-link" href={site.links.linkedin}><img src="/images/linkedin-inbug.png" alt="" width="20" height="17" />LinkedIn</a>

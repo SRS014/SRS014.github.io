@@ -1,0 +1,16 @@
+---
+import { site } from "../data/profile";
+import { getCredentials, shortName } from "../lib/credentials";
+const { active, expert } = getCredentials();
+---
+<aside class="author-box" aria-label="About the author">
+  <picture>
+    <source type="image/webp" srcset="/images/sohan-320.webp" />
+    <img src="/images/sohan-320.jpg" alt="" width="72" height="72" loading="lazy" />
+  </picture>
+  <div>
+    <p class="author-name"><strong>{site.fullName}</strong> · {site.designation}</p>
+    <p class="small muted">Writing as The Fusion Platform by Sohan. {active.length} active Microsoft certifications, including {expert.map((c) => shortName(c.name)).join(" and ")}.</p>
+    <p class="small"><a href="/certifications/">View certifications</a> · <a href={site.links.linkedin}>LinkedIn</a> · <a href="/rss.xml">RSS</a></p>
+  </div>
+</aside>

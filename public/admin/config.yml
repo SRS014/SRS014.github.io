@@ -1,0 +1,155 @@
+# Post editor settings (Sveltia CMS). Keep the fields in step with src/content.config.ts,
+# and the category options in step with src/lib/categories.ts.
+backend:
+  name: github
+  repo: srs014/srs014.github.io
+  branch: main
+
+site_url: https://srs014.github.io
+display_url: https://srs014.github.io
+logo_url: https://srs014.github.io/images/symbol.svg
+
+media_folder: public/images/posts
+public_folder: /images/posts
+publish_mode: simple
+locale: en
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{category}} · {{pubDate}}"
+    sortable_fields: [pubDate, title, category, draft]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured, field: featured, pattern: true }
+    view_groups:
+      - { label: Category, field: category }
+    fields:
+      - { name: title, label: Title, widget: string, hint: "The headline. Also the page title in search results." }
+      - { name: description, label: Summary, widget: text, hint: "1-2 sentences, 20 to 200 characters. Shown in search results, the Writing list and LinkedIn previews.", pattern: ['^[\s\S]{20,200}$', "Use between 20 and 200 characters"] }
+      - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: updatedDate, label: Updated on, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false, hint: "Only when you change a published post in a meaningful way." }
+      - name: category
+        label: Category
+        widget: select
+        options: ["Power Apps", "Power Automate", "Power BI", "Dataverse", "D365 F&O", "Fabric", "Copilot Studio and AI", "Architecture", "Career", "General"]
+        default: General
+      - { name: tags, label: Tags, widget: list, required: false, hint: "Short words such as PCF, ALM, Dataverse." }
+      - { name: series, label: Series, widget: string, required: false, hint: "Optional. Use the same name on every post in a series." }
+      - { name: coverImage, label: Cover image, widget: image, required: false, hint: "1200 x 630 works best. Used at the top of the post and in LinkedIn previews." }
+      - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "Required if there is a cover image. Describe what it shows, for screen readers." }
+      - { name: featured, label: Featured, widget: boolean, default: false, hint: "Pins this post at the top of the Writing page." }
+      - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn this OFF to publish. The site rebuilds in about two minutes." }
+      - { name: linkedinUrl, label: LinkedIn post link, widget: string, required: false, hint: "Paste the link once you have shared it." }
+      - { name: originalUrl, label: Original WordPress link, widget: string, required: false, hint: "Only for posts moved from thefusionplatform.wordpress.com. Hides the old entry from the Writing list." }
+      - { name: body, label: Body, widget: markdown, hint: "Write in Markdown. Use the toolbar for headings, code blocks, tables and images." }
+
+  - name: case_studies
+    label: Case studies
+    label_singular: Case study
+    folder: src/content/case-studies
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{industry}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary, widget: text, hint: "One or two sentences, 20 to 220 characters.", pattern: ['^[\s\S]{20,220}$', "Use between 20 and 220 characters"] }
+      - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: industry, label: Industry, widget: string, required: false }
+      - { name: role, label: My role, widget: string }
+      - { name: duration, label: Duration, widget: string, required: false, hint: "For example: 3 months" }
+      - { name: tools, label: Tools, widget: list, required: false }
+      - name: outcomes
+        label: Outcomes
+        widget: list
+        required: false
+        hint: "Up to four measurable results. Only numbers you can back up."
+        fields:
+          - { name: value, label: Value, widget: string, hint: "For example: 40%" }
+          - { name: label, label: What it measures, widget: string }
+      - { name: clientApproved, label: Client agreed to be named, widget: boolean, default: false, hint: "Leave OFF unless you have written permission. The site then shows 'Client name withheld'." }
+      - { name: clientName, label: Client name, widget: string, required: false, hint: "Only used when the client agreed to be named." }
+      - { name: repoUrl, label: Source code link, widget: string, required: false }
+      - { name: demoUrl, label: Demo link, widget: string, required: false }
+      - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn OFF to publish. Check with your employer and client first. No confidential data, screenshots or names." }
+      - { name: body, label: Story, widget: markdown, default: "## The problem\n\nWhat was broken or missing, and for whom.\n\n## Architecture\n\nWhat I built and why. Apps, flows, Dataverse, integrations, security.\n\n## Outcome\n\nWhat changed. Only numbers I can stand behind.\n\n## What I would do differently\n\nHonest lessons.\n", hint: "Keep this order: problem, architecture, outcome, what you would do differently." }
+
+  - name: community
+    label: Community log
+    label_singular: Contribution
+    folder: src/content/community
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date}} · {{type}} · {{title}}"
+    sortable_fields: [date, type, title]
+    fields:
+      - { name: title, label: What you shared, widget: string }
+      - name: type
+        label: Type
+        widget: select
+        options: ["Blog post", "Talk or webinar", "Video or podcast", "Open source", "Forum answers", "User group or event", "Mentoring", "Other"]
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: url, label: Public link, widget: string, hint: "Where anyone can see it. Required, so every entry can be verified." }
+      - { name: reach, label: People reached, widget: number, value_type: int, min: 0, required: false, hint: "Views, attendees or reactions. Only real numbers." }
+      - { name: notes, label: Notes, widget: string, required: false, hint: "Up to 240 characters." }
+      - { name: draft, label: Hide for now, widget: boolean, default: false }
+
+  - name: notes
+    label: Build notes
+    label_singular: Note
+    folder: src/content/notes
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: link, label: Related link, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Note, widget: markdown, hint: "A few sentences: what I tried, what happened." }
+
+  - name: learning
+    label: Learning log
+    label_singular: Item
+    folder: src/content/learning
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: What, widget: string }
+      - { name: status, label: Status, widget: select, options: [Studying, Planned, Done], default: Planned }
+      - { name: kind, label: Kind, widget: select, options: [Exam, Course, Book, Lab, Topic], default: Topic }
+      - { name: target, label: Target date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
+      - { name: url, label: Link, widget: string, required: false }
+      - { name: notes, label: Notes, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+
+  - name: digests
+    label: Weekly digests
+    label_singular: Digest
+    folder: src/content/digests
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: weekOf, label: Week of, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: summary, label: Summary, widget: text, hint: "20 to 240 characters." }
+      - { name: draft, label: Draft (not published), widget: boolean, default: true }
+      - { name: body, label: Digest, widget: markdown }

@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { formatDate } from "../lib/posts";
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+const list = (await getCollection("digests", ({ data }) => show || !data.draft)).sort((a, b) => b.data.weekOf.valueOf() - a.data.weekOf.valueOf());
+---
+<Base title="Weekly digest" description="A weekly summary of Power Platform and AI changes, grouped by role, with links to the official announcements.">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Weekly digest</p>
+    <h1>The week in <span class="grad-text">Power Platform and AI</span></h1>
+    <p>What changed and what it means for developers, solution architects and frontier development engineers. Each digest cites the official source. For raw headlines see <a href="/updates/">Updates</a>.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    {list.length === 0 && <p class="muted">The first digest will appear here soon.</p>}
+    <ul class="contrib-list">
+      {list.map((d) => <li><a href={`/digest/${d.id}/`}>{d.data.title}</a> <span class="small muted">· week of {formatDate(d.data.weekOf)}</span><span class="small muted"><br />{d.data.summary}</span></li>)}
+    </ul>
+  </div></section>
+</Base>

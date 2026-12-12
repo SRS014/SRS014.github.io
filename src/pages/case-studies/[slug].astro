@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const showDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+  const all = await getCollection("caseStudies", ({ data }) => showDrafts || !data.draft);
+  return all.map((study) => ({ params: { slug: study.id }, props: { study } }));
+}
+const { study } = Astro.props;
+const { Content } = await render(study);
+const d = study.data;
+const client = d.clientApproved && d.clientName ? d.clientName : "Client name withheld";
+---
+<Base title={d.title} description={d.summary}>
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow"><a href="/projects/#case-studies">Case study</a>{d.industry ? ` · ${d.industry}` : ""}</p>
+    <h1>{d.title}</h1>
+    <p class="lead-muted">{d.summary}</p>
+    {d.draft && <p class="small muted">DRAFT, not published</p>}
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="case">
+      <div class="case-main post-body">
+        {d.outcomes.length > 0 && (
+          <ul class="outcomes" aria-label="Outcomes">
+            {d.outcomes.map((o) => <li><strong class="grad-text">{o.value}</strong><span>{o.label}</span></li>)}
+          </ul>
+        )}
+        <Content />
+      </div>
+      <aside class="card" aria-label="Project facts">
+        <dl class="fields">
+          <dt>Client</dt><dd>{client}</dd>
+          <dt>My role</dt><dd>{d.role}</dd>
+          {d.duration && <><dt>Duration</dt><dd>{d.duration}</dd></>}
+          <dt>Published</dt><dd>{formatDate(d.pubDate)}</dd>
+        </dl>
+        {d.tools.length > 0 && <ul class="tags" aria-label="Tools">{d.tools.map((t) => <li>{t}</li>)}</ul>}
+        {(d.repoUrl || d.demoUrl) && <ul class="link-list" style="margin-top:16px">
+          {d.repoUrl && <li><a href={d.repoUrl} rel="noopener">Source code</a></li>}
+          {d.demoUrl && <li><a href={d.demoUrl} rel="noopener">Demo</a></li>}
+        </ul>}
+      </aside>
+    </div>
+    <p style="margin-top:32px"><a href="/projects/#case-studies">&larr; All projects and case studies</a></p>
+  </div></section>
+</Base>

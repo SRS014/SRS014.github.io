@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { formatDate } from "../lib/posts";
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+const notes = (await getCollection("notes", ({ data }) => show || !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Notes" description="Short build notes from Sohan: what I tried, what broke and what I changed while working on Power Platform solutions.">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Notes</p>
+    <h1>Short notes from the <span class="grad-text">build</span></h1>
+    <p>Small things I ran into and what I did about them. Too small for a full post.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    {notes.length === 0 && <p class="muted">The first notes will appear here soon.</p>}
+    <ul class="contrib-list">
+      {notes.map((n) => (
+        <li>
+          <strong>{n.data.title}</strong> <span class="small muted">· {formatDate(n.data.date)}{n.data.tags.length ? ` · ${n.data.tags.join(", ")}` : ""}</span>
+          {n.body && <p>{n.body.trim()}</p>}
+          {n.data.link && <p class="small"><a href={n.data.link} rel="noopener">Related link</a></p>}
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>

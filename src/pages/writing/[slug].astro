@@ -1,0 +1,59 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import AuthorBox from "../../components/AuthorBox.astro";
+import { site } from "../../data/profile";
+import { getPosts, formatDate, readingMinutes } from "../../lib/posts";
+import { categorySlug } from "../../lib/categories";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/writing/${post.id}/`, site.url).href;
+const image = d.coverImage ? new URL(d.coverImage, site.url).href : undefined;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  mainEntityOfPage: url,
+  image,
+  keywords: d.tags.join(", ") || undefined,
+  articleSection: d.category,
+  author: { "@type": "Person", name: site.fullName, url: site.url, jobTitle: site.designation },
+  publisher: { "@type": "Person", name: site.fullName, url: site.url },
+};
+---
+<Base title={d.title} description={d.description} ogType="article" image={d.coverImage} published={d.pubDate}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article>
+    <section class="page-head"><div class="wrap">
+      <p class="eyebrow"><a href={`/writing/category/${categorySlug(d.category)}/`}>{d.category}</a>{d.series ? ` · ${d.series}` : ""}</p>
+      <h1>{d.title}</h1>
+      <p class="lead-muted">{d.description}</p>
+      <p class="small muted post-meta">
+        {formatDate(d.pubDate)}{d.updatedDate ? ` (updated ${formatDate(d.updatedDate)})` : ""} · {readingMinutes(post.body)} min read{d.draft ? " · DRAFT, not published" : ""}
+      </p>
+    </div></section>
+    <section class="section">
+      <div class="wrap">
+        {d.coverImage && <figure class="post-cover"><img src={d.coverImage} alt={d.coverAlt} width="1200" height="630" fetchpriority="high" /></figure>}
+        <div class="post-body prose"><Content /></div>
+        {d.tags.length > 0 && <ul class="tags post-tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+        <p class="small muted post-links">
+          {d.originalUrl && <>Originally published on <a href={d.originalUrl} rel="noopener">The Fusion Platform blog</a>. </>}
+          {d.linkedinUrl && <>Discuss it on <a href={d.linkedinUrl} rel="noopener">LinkedIn</a>.</>}
+        </p>
+        <AuthorBox />
+        <p><a href="/writing/">&larr; All writing</a></p>
+      </div>
+    </section>
+  </article>
+</Base>
