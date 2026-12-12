@@ -82,7 +82,7 @@ collections:
       - { name: repoUrl, label: Source code link, widget: string, required: false }
       - { name: demoUrl, label: Demo link, widget: string, required: false }
       - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn OFF to publish. Check with your employer and client first. No confidential data, screenshots or names." }
-      - { name: body, label: Story, widget: markdown, hint: "Suggested order: the problem, what you built and why, what happened, what you would do differently." }
+      - { name: body, label: Story, widget: markdown, default: "## The problem\n\nWhat was broken or missing, and for whom.\n\n## Architecture\n\nWhat I built and why. Apps, flows, Dataverse, integrations, security.\n\n## Outcome\n\nWhat changed. Only numbers I can stand behind.\n\n## What I would do differently\n\nHonest lessons.\n", hint: "Keep this order: problem, architecture, outcome, what you would do differently." }
 
   - name: community
     label: Community log
@@ -106,3 +106,50 @@ collections:
       - { name: reach, label: People reached, widget: number, value_type: int, min: 0, required: false, hint: "Views, attendees or reactions. Only real numbers." }
       - { name: notes, label: Notes, widget: string, required: false, hint: "Up to 240 characters." }
       - { name: draft, label: Hide for now, widget: boolean, default: false }
+
+  - name: notes
+    label: Build notes
+    label_singular: Note
+    folder: src/content/notes
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: link, label: Related link, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Note, widget: markdown, hint: "A few sentences: what I tried, what happened." }
+
+  - name: learning
+    label: Learning log
+    label_singular: Item
+    folder: src/content/learning
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: What, widget: string }
+      - { name: status, label: Status, widget: select, options: [Studying, Planned, Done], default: Planned }
+      - { name: kind, label: Kind, widget: select, options: [Exam, Course, Book, Lab, Topic], default: Topic }
+      - { name: target, label: Target date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
+      - { name: url, label: Link, widget: string, required: false }
+      - { name: notes, label: Notes, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+
+  - name: digests
+    label: Weekly digests
+    label_singular: Digest
+    folder: src/content/digests
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: weekOf, label: Week of, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { name: summary, label: Summary, widget: text, hint: "20 to 240 characters." }
+      - { name: draft, label: Draft (not published), widget: boolean, default: true }
+      - { name: body, label: Digest, widget: markdown }

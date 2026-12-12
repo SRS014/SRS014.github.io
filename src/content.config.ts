@@ -60,4 +60,41 @@ const community = defineCollection({
   }),
 });
 
-export const collections = { posts, caseStudies, community };
+// Build-in-public: short dated notes, no title or cover needed.
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  schema: z.object({
+    date: z.coerce.date(),
+    title: z.string().min(3).max(90),
+    tags: z.array(z.string()).default([]),
+    link: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Learning log: what I am studying, planning, or have finished.
+const learning = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/learning" }),
+  schema: z.object({
+    title: z.string().min(3),
+    status: z.enum(["Studying", "Planned", "Done"]),
+    kind: z.enum(["Exam", "Course", "Book", "Lab", "Topic"]).default("Topic"),
+    target: z.coerce.date().optional(),
+    url: z.string().url().optional(),
+    notes: z.string().max(240).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Weekly digest, written by hand or with Claude from the official sources, cited in the body.
+const digests = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/digests" }),
+  schema: z.object({
+    title: z.string().min(5),
+    weekOf: z.coerce.date(),
+    summary: z.string().min(20).max(240),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { posts, caseStudies, community, notes, learning, digests };

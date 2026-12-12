@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { getCredentials } from "../lib/credentials";
+import { formatDate } from "../lib/posts";
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+const items = (await getCollection("learning", ({ data }) => show || !data.draft));
+const groups = ["Studying", "Planned", "Done"] as const;
+const { active } = getCredentials();
+const horizon = Date.now() + 180 * 864e5;
+const renewals = active
+  .map((c) => ({ ...c, when: c.expires ? new Date(c.expires) : null }))
+  .filter((c) => c.when && !Number.isNaN(c.when.valueOf()) && c.when.valueOf() <= horizon)
+  .sort((a, b) => a.when!.valueOf() - b.when!.valueOf());
+---
+<Base title="Learning" description="What Sohan is studying, what is planned next, and which Microsoft certifications are due for renewal.">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow">Learning</p>
+    <h1>What I'm <span class="grad-text">learning</span></h1>
+    <p>The current study list, what comes next, and renewals coming up in the next six months.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="cert-group">
+      <h2 class="cert-level">Renewals in the next 6 months</h2>
+      <ul class="contrib-list">
+        {renewals.map((c) => <li><strong>{c.exam}</strong> · {c.name.replace("Microsoft Certified: ", "")} <span class="small muted">· expires {formatDate(c.when!)}</span></li>)}
+        {renewals.length === 0 && <li class="muted">Nothing due in the next six months.</li>}
+      </ul>
+    </div>
+    {groups.map((g) => {
+      const list = items.filter((i) => i.data.status === g);
+      return list.length > 0 && (
+        <div class="cert-group">
+          <h2 class="cert-level">{g}</h2>
+          <ul class="contrib-list">
+            {list.map((i) => (
+              <li>
+                <span class="status previous">{i.data.kind}</span>
+                {i.data.url ? <a href={i.data.url} rel="noopener">{i.data.title}</a> : <strong>{i.data.title}</strong>}
+                {i.data.target && <span class="small muted"> · target {formatDate(i.data.target)}</span>}
+                {i.data.notes && <span class="small muted"><br />{i.data.notes}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div></section>
+</Base>

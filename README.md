@@ -53,6 +53,9 @@ and the styles are in `src/styles/global.css`. Colours come only from `src/style
 | Turn an idea into a researched, checked post, one-page and LinkedIn caption | Fusion Content Studio on the PC: `/fusion-idea`, `/fusion-approve`, then `/fusion-publish` | No, it runs on the PC |
 | Update certifications, experience, projects, contact details | `src/data/profile.ts` (VS Code + Claude Code) | Not yet |
 | See the numbers for the Microsoft MVP path | `/community/` (posts count automatically) | Yes |
+| Post a short build note, log what I'm studying, write the weekly digest | `/admin/`: Build notes, Learning log, Weekly digests | Yes |
+| See what changed in Power Platform and AI this week | `/updates/` (official Microsoft feeds, refreshed daily) | Yes |
+| Write a case study | `/admin/` > Case studies (the editor pre-fills problem, architecture, outcome, what I'd do differently) | Yes |
 | Keep the GitHub profile current | Automatic: the profile repo reads `/site.json` every day | n/a |
 
 Hosting stays on GitHub Pages (free, one repository, one deploy). Vercel or Netlify can be pointed at the same
