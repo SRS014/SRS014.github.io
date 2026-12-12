@@ -73,11 +73,14 @@ await browser.close();
 const post = [
   data.intro.trim(),
   "",
-  ...items.map((it, i) => `${i + 1}. ${it.title}\n   ${it.url}`),
+  ...items.map((it, i) => `${i + 1}. ${it.title}`),
   "",
-  "Swipe through the PDF for why each one matters. Which one affects your work most?",
+  "The PDF has a short note on why each one matters. Links to every official post are in the first comment.",
+  "Which one affects your work most?",
   "",
   "#PowerPlatform #PowerApps #CopilotStudio #PowerBI",
 ].join("\n");
+const comment = ["Official sources:", "", ...items.map((it, i) => `${i + 1}. ${it.title}\n${it.url}`)].join("\n");
 writeFileSync(join(outDir, "post.txt"), post + "\n");
-console.log(`Wrote ${join(outDir, "carousel.pdf")} (${total} pages) and post.txt (${post.length} characters${post.length > 2800 ? ", LinkedIn allows about 3000" : ""}).`);
+writeFileSync(join(outDir, "first-comment.txt"), comment + "\n");
+console.log(`Wrote ${join(outDir, "carousel.pdf")} (${total} pages) post.txt and first-comment.txt (${post.length} characters${post.length > 2800 ? ", LinkedIn allows about 3000" : ""}).`);
