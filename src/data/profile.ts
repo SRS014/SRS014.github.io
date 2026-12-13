@@ -27,18 +27,20 @@ export const site = {
 
 // The community Sohan runs. Only real facts; a channel with an empty url is not shown.
 export const communityHub = {
-  name: "Power Platform Community Bangladesh",
+  name: "Microsoft Power Platform Community Bangladesh",
   role: "Organiser and host",
   members: "120+",
-  summary: "A LinkedIn community for people in Bangladesh who build on the Microsoft Power Platform. I share and reshare useful posts there, and we run live sessions as often as we can, sometimes with guest speakers.",
+  summary: "A LinkedIn community for people in Bangladesh who build on the Microsoft Power Platform. I share and reshare useful posts there and host a 30-minute live session every Sunday for developers, consultants, architects and anyone learning the platform, sometimes with a guest speaker.",
   activities: [
-    "Regular posts and reshares of Power Platform news and how-tos",
-    "Live sessions, weekly or monthly, hosted by me or a guest speaker",
+    "Regular posts and reshares of Power Platform news and how-tos on LinkedIn",
+    "Weekly Power Platform & AI Community Session: every Sunday, 10:30 to 11:00 PM Bangladesh time, on Google Meet",
+    "Topics: the latest Power Platform updates, AI adoption and use cases, code apps, Git and GitHub, Copilot and agents, then Q&A",
     "Questions and help between members on Facebook and WhatsApp",
   ],
   channels: [
-    { label: "LinkedIn community", url: "" },
-    { label: "Facebook page", url: "" },
+    { label: "Join on LinkedIn", url: "https://www.linkedin.com/groups/14245943/" },
+    { label: "Facebook page", url: "https://lnkd.in/eJAVSRDf" },
+    { label: "Join Sunday's session (Google Meet)", url: "https://lnkd.in/eKcY_VSn" },
   ],
   // WhatsApp invite links attract spam when public, so people join through LinkedIn or Facebook instead.
   joinNote: "The WhatsApp group is for members: join on LinkedIn or Facebook first.",
