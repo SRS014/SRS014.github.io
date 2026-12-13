@@ -105,6 +105,8 @@ collections:
       - { name: url, label: Public link, widget: string, hint: "Where anyone can see it. Required, so every entry can be verified." }
       - { name: reach, label: People reached, widget: number, value_type: int, min: 0, required: false, hint: "Views, attendees or reactions. Only real numbers." }
       - { name: notes, label: Notes, widget: string, required: false, hint: "Up to 240 characters." }
+      - { name: image, label: Poster or screenshot, widget: image, required: false, media_folder: /public/images/community, public_folder: /images/community }
+      - { name: imageAlt, label: Image description, widget: string, required: false, hint: "What the picture shows, for screen readers." }
       - { name: draft, label: Hide for now, widget: boolean, default: false }
 
   - name: notes
