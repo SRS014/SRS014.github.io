@@ -39,7 +39,7 @@ const summary = R.summary.replace("Developer and Team Lead", "Developer");
 
       <h2>Education</h2>
       {R.education.map(([t, d]) => <p><span set:html={t} /> ({d})</p>)}
-      <p>{R.languages}</p>
+      <p set:html={R.languages} />
     </div>
   </section>
 </Base>
