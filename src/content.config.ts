@@ -58,6 +58,7 @@ const community = defineCollection({
     notes: z.string().max(240).optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    alsoOn: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
     draft: z.boolean().default(false),
   }),
 });

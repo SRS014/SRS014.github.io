@@ -54,6 +54,7 @@ const years = [...new Set(all.map((c) => c.date.getUTCFullYear()))].sort((a, b) 
                 <a href={c.url} {...(c.own ? {} : { rel: "noopener" })}>{c.title}</a>
                 <span class="small muted"> · {formatDate(c.date)}{c.reach ? ` · ${c.reach.toLocaleString("en-GB")} reached` : ""}</span>
                 {c.notes && <span class="small muted"><br />{c.notes}</span>}
+                {c.alsoOn && <span class="small"><br />Also on: {c.alsoOn.map((l, i) => <>{i > 0 && " · "}<a href={l.url} rel="noopener">{l.label}</a></>)}</span>}
               </div>
             </li>
           ))}
