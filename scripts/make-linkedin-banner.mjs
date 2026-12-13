@@ -7,7 +7,6 @@ import { execSync } from "node:child_process";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const f = (n) => readFileSync(join(root, "public/fonts", n)).toString("base64");
 const svg = (n) => Buffer.from(readFileSync(join(root, "scripts/brand", n))).toString("base64");
-const rings = Buffer.from(readFileSync(join(root, "public/images/symbol.svg"))).toString("base64");
 let chromium;
 try { ({ chromium } = await import("playwright")); } catch {
   const { createRequire } = await import("node:module");
@@ -39,8 +38,7 @@ h1 span{background:linear-gradient(90deg,#0B5F7E,#742774);-webkit-background-cli
 <div class="d">Power Platform Developer &amp; Solution Builder</div>
 <div class="s">Power Apps · code apps · Copilot agents · Dataverse · Dynamics 365</div>
 <div class="rule"></div>
-<div class="links"><div><div class="k">Portfolio &amp; resume</div><div class="v">srs014.github.io</div></div>
-<div><div class="k"><img src="data:image/svg+xml;base64,${rings}">Blog · The Fusion Platform</div><div class="v">thefusionplatform.wordpress.com</div></div></div></div>
+<div class="links"><div><div class="k">Portfolio · blog · resume</div><div class="v">srs014.github.io</div></div></div></div></div>
 </div></body></html>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1584, height: 396 } });
