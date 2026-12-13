@@ -17,7 +17,7 @@ Runs every Monday as a scheduled task, or paste it into Claude by hand. Output i
 >    That writes `carousel.pdf` and `post.txt`.
 > 4. Open a pull request with all of it. Do not merge, publish, or post to LinkedIn.
 >
-> Send me the PDF and the post text and notify me. I review, change it into my own words, upload the PDF to LinkedIn
+> Send me the PDF, post.txt and first-comment.txt (the links go in the first comment) and notify me. I review, change it into my own words, upload the PDF to LinkedIn
 > and paste the post myself.
 
 ## Writing style (applies to the digest, the picks, the slides and the post)

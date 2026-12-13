@@ -1,0 +1,12 @@
+Quiet week for Power Apps and code apps in the official feeds. The news was Copilot and agents in Dynamics 365, plus Fabric updates. Here are the five I would look at.
+
+1. Copilot chat arrives in Dynamics 365 Finance and Supply Chain (public preview)
+2. Link to Fabric now has a monitoring dashboard (public preview)
+3. Dynamics 365 adds a new wave of agents, several in public preview
+4. Fabric Outbound Access Protection is now GA for Real-Time Intelligence
+5. Fabric data agents get query templates (preview)
+
+The PDF has a short note on why each one matters. Links to every official post are in the first comment.
+Which one affects your work most?
+
+#PowerPlatform #PowerApps #CopilotStudio #PowerBI
