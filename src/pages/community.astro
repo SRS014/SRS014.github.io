@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import { getContributions } from "../lib/contributions";
 import { formatDate } from "../lib/posts";
+import { communityHub as hub } from "../data/profile";
+const channels = hub.channels.filter((c) => c.url);
 
 const all = await getContributions();
 const yearAgo = new Date(); yearAgo.setFullYear(yearAgo.getFullYear() - 1);
@@ -25,7 +27,20 @@ const years = [...new Set(all.map((c) => c.date.getUTCFullYear()))].sort((a, b) 
       </ul>
     )}
   </div></section>
+  <section class="section" style="padding-bottom:0"><div class="wrap">
+    <article class="card hub-card">
+      <p class="eyebrow small-eyebrow">The community I run</p>
+      <h2 class="card-title">{hub.name}</h2>
+      <p class="small muted">{hub.role} · {hub.members} members on LinkedIn</p>
+      <p>{hub.summary}</p>
+      <ul class="list">{hub.activities.map((a) => <li>{a}</li>)}</ul>
+      {channels.length > 0 && <p class="hub-links">{channels.map((c) => <a class="btn btn-secondary" href={c.url} rel="noopener">{c.label}</a>)}</p>}
+      <p class="small muted">{hub.joinNote}</p>
+    </article>
+  </div></section>
+
   <section class="section"><div class="wrap">
+    <h2 class="cert-level">Sessions, talks and posts</h2>
     {all.length === 0 && <p class="muted">Contributions will appear here as they are added.</p>}
     {years.map((y) => (
       <div class="cert-group">
