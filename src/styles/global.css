@@ -301,3 +301,4 @@ button.btn { font-family: inherit; cursor: pointer; }
 .social-icons svg { width: 22px; height: 22px; }
 .hero-social { margin-top: 22px; }
 @media (prefers-reduced-motion: reduce) { .social-icons a { transition: none; } .social-icons a:hover { transform: none; } }
+.fusion-line img { display: inline-block; vertical-align: -4px; margin-right: 6px; }
