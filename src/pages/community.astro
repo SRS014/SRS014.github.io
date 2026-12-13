@@ -47,11 +47,15 @@ const years = [...new Set(all.map((c) => c.date.getUTCFullYear()))].sort((a, b) 
         <h2 class="cert-level">{y}</h2>
         <ul class="contrib-list">
           {all.filter((c) => c.date.getUTCFullYear() === y).map((c) => (
-            <li>
-              <span class="status previous">{c.type}</span>
-              <a href={c.url} {...(c.own ? {} : { rel: "noopener" })}>{c.title}</a>
-              <span class="small muted"> · {formatDate(c.date)}{c.reach ? ` · ${c.reach.toLocaleString("en-GB")} reached` : ""}</span>
-              {c.notes && <span class="small muted"><br />{c.notes}</span>}
+            <li class={c.image ? "has-image" : ""}>
+              {c.image && <a class="contrib-img" href={c.url} rel="noopener" tabindex="-1" aria-hidden="true"><img src={c.image} alt="" loading="lazy" /></a>}
+              <div>
+                <span class="status previous">{c.type}</span>
+                <a href={c.url} {...(c.own ? {} : { rel: "noopener" })}>{c.title}</a>
+                <span class="small muted"> · {formatDate(c.date)}{c.reach ? ` · ${c.reach.toLocaleString("en-GB")} reached` : ""}</span>
+                {c.notes && <span class="small muted"><br />{c.notes}</span>}
+                {c.alsoOn && <span class="small"><br />Also on: {c.alsoOn.map((l, i) => <>{i > 0 && " · "}<a href={l.url} rel="noopener">{l.label}</a></>)}</span>}
+              </div>
             </li>
           ))}
         </ul>
