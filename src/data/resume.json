@@ -59,11 +59,11 @@
   ]
  ],
  "community": [
-  "Host the weekly Power Platform & AI Adoption Session (every Sunday) for Power Platform Community Bangladesh; publish articles on LinkedIn and The Fusion Platform blog on Power Platform, D365 F&O integration, Copilot, and AI in low-code.",
+  "Host the monthly Power Platform & AI Adoption Session for Microsoft Power Platform Community Bangladesh; publish articles on LinkedIn and The Fusion Platform blog on Power Platform, D365 F&O integration, Copilot, and AI in low-code.",
   "<b>Portfolio:</b> srs014.github.io — three published case studies: Canvas Equipment Inspections, Canvas + PCF Rules-Driven Inspections, and Procurement Approvals."
  ],
  "certs": [
-  "<b>Microsoft Certified:</b> AB-100 Agentic AI Business Solutions Architect Expert | PL-600 Power Platform Solution Architect Expert | PL-500 Power Automate RPA Developer Associate | PL-400 Power Platform Developer Associate | PL-300 Power BI Data Analyst Associate | DP-600 Fabric Analytics Engineer Associate | PL-100 Power Platform App Maker Associate | PL-900 Power Platform Fundamentals | AZ-900 Azure Fundamentals | MB-920 Dynamics 365 Fundamentals (ERP)",
+  "<b>Microsoft Certified:</b> AB-100 Agentic AI Business Solutions Architect Expert | PL-600 Power Platform Solution Architect Expert | PL-500 Power Automate RPA Developer Associate | PL-400 Power Platform Developer Associate | PL-300 Power BI Data Analyst Associate | DP-700 Fabric Data Engineer Associate | DP-600 Fabric Analytics Engineer Associate | PL-900 Power Platform Fundamentals | AZ-900 Azure Fundamentals | MB-920 Dynamics 365 Fundamentals (ERP)",
   "<b>Microsoft 365 Certified:</b> Copilot and Agent Administration Fundamentals (AB-900)",
   "<b>Additional (SQLBI):</b> Power BI Dashboard Design | Data Modeling for Power BI | DAX Patterns"
  ],
@@ -73,5 +73,23 @@
    "2017 – 2021"
   ]
  ],
- "languages": "<b>Languages:</b> English (Professional Working) | Bengali (Native)"
+ "languages": "<b>Languages:</b> English (Professional Working) | Bengali (Native)",
+ "earlier": [
+  {
+   "org": "Pythonista Planet",
+   "title": "Python Programming Instructor",
+   "period": "Jan 2022 – Oct 2022",
+   "points": [
+    "Taught core Python, data structures and object-oriented programming."
+   ]
+  },
+  {
+   "org": "The Sparks Foundation (remote)",
+   "title": "Data Science and Business Analytics Intern",
+   "period": "Mar 2022",
+   "points": [
+    "Completed projects in data science, machine learning and analytics with Python."
+   ]
+  }
+ ]
 }

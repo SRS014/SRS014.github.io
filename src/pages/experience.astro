@@ -1,6 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { experience } from "../data/profile";
+import R from "../data/resume.json";
+// Same data as the resume (src/data/resume.json), so the two never disagree.
+const split = (t: string) => {
+  const [title, ...rest] = t.replace(" — Team Lead", "").split(", ");
+  return { title, where: rest.join(", ") };
+};
 ---
 <Base title="Experience" description="Sohan's experience at Data Crafters and before: Power Apps, Power Automate, Power BI, Dataverse and D365 F&O integration.">
   <section class="page-head"><div class="wrap">
@@ -12,21 +17,32 @@ import { experience } from "../data/profile";
   <section class="section">
     <div class="wrap prose">
       <ol class="timeline">
-        {experience.map((job) => (
+        <li>
+          <h2 style="font-size:1.35rem">Data Crafters</h2>
+          <p class="period" style="margin:2px 0 0">Dhaka, Bangladesh · May 2022 – present</p>
+          {R.jobs.map(([t, period, points]) => (
+            <div class="role">
+              <h3 style="font-size:1.05rem;color:var(--color-primary)">{split(t as string).title}</h3>
+              <p class="period" style="margin:2px 0 6px">{period}</p>
+              <ul class="list">{(points as string[]).map((p) => <li>{p}</li>)}</ul>
+            </div>
+          ))}
+        </li>
+        {R.earlier.map((e) => (
           <li>
-            <h2 style="font-size:1.35rem">{job.org}</h2>
-            <p class="period" style="margin:2px 0 0">{[job.place, job.period].filter(Boolean).join(" · ")}</p>
-            {job.roles.map((r) => (
-              <div class="role">
-                <h3 style="font-size:1.05rem;color:var(--color-primary)">{r.title}</h3>
-                <p class="period" style="margin:2px 0 6px">{r.period}</p>
-                <ul class="list">{r.points.map((p) => <li>{p}</li>)}</ul>
-              </div>
-            ))}
+            <h2 style="font-size:1.35rem">{e.org}</h2>
+            <div class="role">
+              <h3 style="font-size:1.05rem;color:var(--color-primary)">{e.title}</h3>
+              <p class="period" style="margin:2px 0 6px">{e.period}</p>
+              <ul class="list">{e.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
           </li>
         ))}
       </ol>
-      <div class="actions no-print"><a class="btn btn-secondary" href="/resume/">Printable resume</a></div>
+      <div class="actions no-print">
+        <a class="btn btn-primary" href="/resume.pdf" download="Sohanur-Rahman-Sohan-Resume.pdf">Download resume (PDF)</a>
+        <a class="btn btn-secondary" href="/resume/">View resume</a>
+      </div>
     </div>
   </section>
 </Base>

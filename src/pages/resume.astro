@@ -10,7 +10,12 @@ const summary = R.summary.replace("Developer and Team Lead", "Developer");
     <h1 style="font-size:2.2rem">{site.fullName}</h1>
     <p class="designation" style="margin-top:8px">{site.designation}</p>
     <p class="small">{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.links.linkedin}>{site.links.linkedinDisplay}</a> · <a href={site.links.github}>{site.links.githubDisplay}</a> · <a href={site.links.blog}>{site.links.blogDisplay}</a></p>
-    <p class="no-print"><a class="btn btn-secondary" href="/resume.pdf">Download PDF</a></p>
+    <p class="no-print actions" style="margin-top:14px">
+      <a class="btn btn-primary" href="/resume.pdf" download="Sohanur-Rahman-Sohan-Resume.pdf">Download resume (PDF)</a>
+      <button class="btn btn-secondary" type="button" id="share-resume">Share link</button>
+      <span class="small muted" id="share-status" role="status"></span>
+    </p>
+    <p class="small muted no-print">One page, black and white, ready for applications and printing.</p>
   </div></section>
 
   <section class="section" style="padding-top:8px">
@@ -39,7 +44,20 @@ const summary = R.summary.replace("Developer and Team Lead", "Developer");
 
       <h2>Education</h2>
       {R.education.map(([t, d]) => <p><span set:html={t} /> ({d})</p>)}
-      <p>{R.languages}</p>
+      <p set:html={R.languages} />
     </div>
   </section>
 </Base>
+
+<script>
+  const btn = document.getElementById("share-resume");
+  const status = document.getElementById("share-status");
+  btn?.addEventListener("click", async () => {
+    const url = location.origin + "/resume/";
+    try {
+      if (navigator.share) { await navigator.share({ title: "Sohanur Rahman Sohan - Resume", url }); return; }
+      await navigator.clipboard.writeText(url);
+      if (status) status.textContent = "Link copied";
+    } catch { if (status) status.textContent = url; }
+  });
+</script>
