@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, about, experience, education, certifications, resumeSummary } from "../data/profile";
+import { site } from "../data/profile";
+import R from "../data/resume.json";
+const summary = R.summary.replace("Developer and Team Lead", "Developer");
 ---
 <Base title="Resume" description="Printable resume of Sohanur Rahman Sohan, Power Platform Developer & Solution Builder.">
   <section class="page-head"><div class="wrap resume">
@@ -14,31 +16,30 @@ import { site, about, experience, education, certifications, resumeSummary } fro
   <section class="section" style="padding-top:8px">
     <div class="wrap resume">
       <h2>Summary</h2>
-      <p>{resumeSummary}</p>
+      <p>{summary}</p>
+
+      <h2>Core technical skills</h2>
+      {R.skills.map(([k, v]) => <p style="margin:0 0 6px"><strong>{k}:</strong> {v}</p>)}
 
       <h2>Experience</h2>
-      {experience.map((job) => job.roles.map((r) => (
+      {R.jobs.map(([title, period, points]) => (
         <div style="margin-bottom:14px">
-          <p style="margin:0"><strong>{r.title}</strong> · {job.org}{job.place ? `, ${job.place}` : ""}</p>
-          <p class="period" style="margin:0 0 4px">{r.period}</p>
-          <ul class="list">{r.points.map((p) => <li>{p}</li>)}</ul>
+          <p style="margin:0"><strong>{title.replace(" — Team Lead", "")}</strong></p>
+          <p class="period" style="margin:0 0 4px">{period}</p>
+          <ul class="list">{points.map((p) => <li>{p}</li>)}</ul>
         </div>
-      )))}
+      ))}
+
+      <h2>Community and writing</h2>
+      {R.community.map((x) => <p set:html={x} />)}
 
       <h2>Certifications</h2>
-      <p class="small muted" style="margin-bottom:6px">Active Microsoft certifications ({certifications.active.length}), verifiable on Microsoft Learn:</p>
-      <ul class="list">{certifications.active.map((c) => <li><a href={c.url}>{c.name}</a> ({c.exam}, {c.earned.split(" ").slice(1).join(" ")})</li>)}</ul>
-      <p class="small muted" style="margin-bottom:6px">Microsoft Applied Skills:</p>
-      <ul class="list">{certifications.appliedSkills.map((c) => <li><a href={c.url}>{c.name}</a></li>)}</ul>
+      {R.certs.map((x) => <p set:html={x} />)}
+      <p class="small muted" style="margin-top:8px">Each Microsoft credential can be verified on <a href="/certifications/">the certifications page</a>.</p>
 
       <h2>Education</h2>
-      {education.map((e) => <p>{e.degree}, {e.school} ({e.period}). {e.note}.</p>)}
-
-      <h2>Skills</h2>
-      <p>{about.skills.join(" · ")}</p>
-
-      <h2>Languages</h2>
-      <p>{site.languages.join(" · ")}</p>
+      {R.education.map(([t, d]) => <p><span set:html={t} /> ({d})</p>)}
+      <p>{R.languages}</p>
     </div>
   </section>
 </Base>
