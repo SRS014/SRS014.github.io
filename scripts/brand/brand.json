@@ -1,0 +1,57 @@
+{
+  "name": "The Fusion Platform",
+  "endorsement": "by Sohan",
+  "lockup": "The Fusion Platform by Sohan",
+  "tagline": "Fuse ideas. Build smarter. Integrate better.",
+  "parent": {
+    "name": "Sohan",
+    "tagline": "Think deeper. Build smarter."
+  },
+  "author": "Sohanur Rahman Sohan",
+  "author_short": "Sohan",
+  "designation": "Power Platform Developer & Solution Builder",
+  "byline": "Sohanur Rahman Sohan · Power Platform Developer & Solution Builder",
+  "blog_display": "thefusionplatform.wordpress.com",
+  "blog_url": "https://thefusionplatform.wordpress.com",
+  "linkedin_display": "linkedin.com/in/srsohan014",
+  "linkedin_url": "https://www.linkedin.com/in/srsohan014",
+  "forbidden_designations": [
+    "Architect",
+    "Team Lead"
+  ],
+  "symbol": {
+    "viewbox": 64,
+    "radius": 11.5,
+    "stroke": 5.4,
+    "stroke_favicon": 6.4,
+    "rings": [
+      {
+        "cx": 32.0,
+        "cy": 24.68,
+        "color": "primary"
+      },
+      {
+        "cx": 23.5,
+        "cy": 39.4,
+        "color": "accent"
+      },
+      {
+        "cx": 40.5,
+        "cy": 39.4,
+        "color": "secondary"
+      }
+    ]
+  },
+  "hashtags": [
+    "#PowerPlatform",
+    "#PowerApps",
+    "#Dataverse",
+    "#CopilotStudio",
+    "#Dynamics365",
+    "#LowCode",
+    "#MicrosoftFabric",
+    "#PowerPages",
+    "#PowerAutomate"
+  ],
+  "linkedin_short": "srsohan014"
+}

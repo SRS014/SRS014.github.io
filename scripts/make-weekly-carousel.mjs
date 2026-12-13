@@ -35,8 +35,11 @@ const grad = (stops, deg = 90) => `linear-gradient(${deg}deg, ${stops.join(", ")
 const logoSvg = readFileSync(join(here, "brand/fusion-logo-horizontal-gradient.svg"), "utf8").replace(/ width="\d+" height="\d+"/, "");
 const fonts = join(here, "../public/fonts");
 const total = items.length + 2;
-const foot = (n) => `<footer><span class="logo">${logoSvg}</span><span>${n} / ${total}</span></footer>`;
-const slide = (inner, cls = "") => `<section class="s ${cls}"><i class="edge"></i>${inner}</section>`;
+const B = JSON.parse(readFileSync(join(here, "brand/brand.json"), "utf8"));
+// Same frame as Sohan's one-page guides: logo and tagline on top, byline and links at the bottom.
+const head = `<header><span class="logo">${logoSvg}</span><span class="dot"></span><span class="tag">${esc(B.tagline)}</span><span class="chip">Weekly digest</span></header>`;
+const foot = (n) => `<footer><span><b>${esc(B.author)}</b> · ${esc(B.designation)}</span><span class="r">in/${esc(B.linkedin_short)} · srs014.github.io · ${n}/${total}</span></footer>`;
+const slide = (inner, cls = "") => `<section class="s ${cls}"><i class="edge"></i>${head}${inner}</section>`;
 const titleParts = ["Power Platform and AI:", "what changed"];
 const slides = [
   slide(`<p class="pill">Last 7 days</p><h1>${titleParts[0]} <em>${titleParts[1]}</em></h1><p class="lead">${esc(data.weekLabel)}</p><p class="muted">${items.length} updates worth your time</p>${foot(1)}`, "cover"),
@@ -52,21 +55,26 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @page { size: 1080px 1350px; margin: 0 }
 * { box-sizing: border-box; margin: 0 }
 body { font-family: Inter, system-ui, sans-serif; color: ${C.text}; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-.s { width: 1080px; height: 1350px; padding: 110px 96px 150px; position: relative; page-break-after: always; display: flex; flex-direction: column; justify-content: center; gap: 34px; background: ${C.surface}; overflow: hidden }
+.s { width: 1080px; height: 1350px; padding: 170px 96px 160px; position: relative; page-break-after: always; display: flex; flex-direction: column; justify-content: center; gap: 34px; background: ${C.surface}; overflow: hidden }
 .cover { background: ${grad(G.page, 160)} }
 .edge { position: absolute; left: 0; right: 0; top: 0; height: 14px; background: ${grad(G.sky)} }
 .pill { align-self: flex-start; font: 700 26px/1 Manrope, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; padding: 14px 26px; border-radius: 999px; background: ${grad(G.sky_fill)} }
 h1 { font: 800 100px/1.04 Manrope, sans-serif; letter-spacing: -.02em }
 h2 { font: 800 62px/1.12 Manrope, sans-serif; letter-spacing: -.01em }
-em { font-style: normal; background: ${grad(G.sky_fill)}; -webkit-background-clip: text; background-clip: text; color: transparent }
+em { font-style: normal; display: inline-block; padding: 0 .04em .12em; margin: 0 -.04em -.12em; background: ${grad(G.sky_fill)}; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent }
 .lead { font: 700 44px/1.2 Manrope, sans-serif; color: ${C.primary} }
 .muted { font-size: 28px; color: ${C.text_muted} }
 .why { background: ${C.background}; border-radius: 20px; padding: 40px 44px 40px 52px; position: relative; border: 2px solid ${C.border} }
 .why::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; border-radius: 20px 0 0 20px; background: ${grad(G.sky, 180)} }
 .why-label { font: 700 24px/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: ${C.primary}; margin-bottom: 16px }
 .why-text { font-size: 40px; line-height: 1.38 }
-footer { position: absolute; left: 96px; right: 96px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: ${C.text_muted} }
-.logo svg { height: 46px; width: auto; display: block }
+header { position: absolute; left: 72px; right: 72px; top: 50px; display: flex; align-items: center; gap: 14px; font-size: 21px; white-space: nowrap; color: ${C.text_muted} }
+header .logo svg { height: 50px; width: auto; display: block }
+header .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: ${C.primary} }
+header .chip { margin-left: auto; font: 700 20px/1 Manrope, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: ${C.primary}; border: 2px solid ${C.border}; background: ${C.surface}; border-radius: 999px; padding: 11px 18px }
+footer { position: absolute; left: 72px; right: 72px; bottom: 44px; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 18px; white-space: nowrap; color: ${C.text_muted} }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: ${grad(G.sky)} }
+footer b { color: ${C.text}; font-weight: 600 }
 </style></head><body>${slides}</body></html>`;
 
 const outDir = resolve(outArg ?? "weekly-pack");
