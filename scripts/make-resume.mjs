@@ -2,7 +2,7 @@
 // Usage: node scripts/make-resume.mjs <out.pdf> [--private]
 //   default   public copy for the website: no phone number, no "open to relocation" line
 //   --private full copy for job applications (adds phone and the relocation line)
-// The content is Sohan's own resume text (2026-12 one-page A4 version). Edit it here, then rebuild.
+// Content: src/data/resume.json (also used by /resume/ and /experience/). Edit it there, then rebuild.
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -28,30 +28,22 @@ const R = {
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-// Fusion Sky brand (scripts/brand/tokens.json): Manrope headings, Inter body, primary-blue section heads, line gradient at the top.
+// Plain black and white, standard fonts: the safest format for applicant tracking systems and printing. The /resume/ web page carries the brand colours.
 // The page stays single column, plain real text, no images, so applicant tracking systems read it cleanly.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const here = fileURLToPath(new URL(".", import.meta.url));
-const T = JSON.parse(readFileSync(join(here, "brand/tokens.json"), "utf8"));
-const C = T.color, G = T.gradient;
-const fonts = join(here, "../public/fonts");
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sohanur Rahman Sohan - Resume</title><style>
-@font-face { font-family: Manrope; font-weight: 700; src: url("file://${fonts}/manrope-700.woff2") }
-@font-face { font-family: Manrope; font-weight: 800; src: url("file://${fonts}/manrope-800.woff2") }
-@font-face { font-family: Inter; font-weight: 400; src: url("file://${fonts}/inter-400.woff2") }
-@font-face { font-family: Inter; font-weight: 600; src: url("file://${fonts}/inter-600.woff2") }
 @page { size: A4; margin: 0 }
 * { box-sizing: border-box; margin: 0 }
-body { font-family: Inter, Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: ${C.text}; padding: 9mm 12mm 8mm; position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.2mm; background: linear-gradient(90deg, ${G.sky.join(", ")}) }
-b { font-weight: 600 }
-h1 { text-align: center; font: 800 16pt/1.1 Manrope, Arial, sans-serif; letter-spacing: .03em; margin-top: 2mm }
-.c { text-align: center; color: ${C.text_muted} }
-h2 { font: 700 9.2pt/1.2 Manrope, Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: ${C.primary}; border-bottom: 1.2px solid ${C.secondary}; margin: 6px 0 3px; padding-bottom: 1px }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 8.6pt; line-height: 1.3; color: #000; padding: 9mm 12mm 8mm; position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+b { font-weight: 700 }
+h1 { text-align: center; font: 700 16pt/1.1 Arial, "Liberation Sans", sans-serif; letter-spacing: .03em; margin-top: 0 }
+.c { text-align: center; color: #222 }
+h2 { font: 700 9.4pt/1.2 Arial, "Liberation Sans", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #000; border-bottom: 1px solid #000; margin: 6px 0 3px; padding-bottom: 1px }
 p { margin: 0 0 2px }
-.row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; margin-top: 4px }
-.row .d { color: ${C.primary}; white-space: nowrap }
+.row { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; margin-top: 4px }
+.row .d { white-space: nowrap }
 ul { margin: 1px 0 0 14px; padding: 0 } li { margin: 0 0 .5px }
 </style></head><body>
 <h1>${R.name}</h1>

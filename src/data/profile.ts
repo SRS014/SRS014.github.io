@@ -45,9 +45,6 @@ export const communityHub = {
   joinNote: "The WhatsApp group is for members: join on LinkedIn or Facebook first.",
 };
 
-export const resumeSummary =
-  "Power Platform Developer and Solution Builder with 4+ years of designing and building connected enterprise solutions across business applications, automation, data and AI. Specialises in Power Apps, Power Automate, Power BI, Dataverse and Dynamics 365 Finance and Operations, with a focus on integrating D365 F&O with the Power Platform. Delivered a dozen or so custom apps and workflows, led a Power Apps team, mentored junior developers and worked closely with business stakeholders. Current focus: Copilot Studio and AI agents.";
-
 export const about = {
   intro: [
     "I'm Sohan, a Power Platform professional in Dhaka with 4+ years of building low-code solutions that take manual work off people's plates, keep operations running smoothly and turn data into decisions.",
@@ -68,78 +65,7 @@ export const about = {
   ],
 };
 
-export const experience = [
-  {
-    org: "Data Crafters",
-    place: "Dhaka, Bangladesh",
-    period: "May 2022 – present",
-    roles: [
-      {
-        title: "Power Platform Developer, Power Apps and D365 F&O Integration Specialist",
-        period: "January 2025 – present",
-        points: [
-          "Lead the Power Apps team; our low-code apps cut manual workload by 40%.",
-          "Build Power Automate workflows for approvals, notifications and data sync.",
-          "Integrate the Power Platform with D365 F&O and Dataverse for real-time data flow and reporting.",
-          "Work with cross-functional stakeholders to shape requirements and deliver projects.",
-          "Mentor junior developers and introduce practices for app design, testing and deployment.",
-        ],
-      },
-      {
-        title: "Associate Power Platform Developer, Power Apps and Automation Analyst",
-        period: "May 2023 – December 2024",
-        points: [
-          "Built scalable Power Apps for request tracking and operational workflows.",
-          "Automated data flows and approval chains with Power Automate cloud flows.",
-          "Integrated D365 F&O with the Power Platform for secure, consistent data exchange.",
-          "Designed and tuned Dataverse tables and relationships.",
-          "Supported Power BI reporting with clean data models and real-time integration.",
-        ],
-      },
-      {
-        title: "Junior Data Analyst, Power BI and Data Modeling",
-        period: "November 2022 – June 2023",
-        points: [
-          "Built Power BI dashboards on SQL Server, Dataverse and Excel sources.",
-          "Cleaned and shaped data with Power Query and DAX.",
-          "Built Power Apps data sources from SharePoint and Dataverse for embedded reporting.",
-          "Automated approvals and alerts with Power Automate.",
-        ],
-      },
-      {
-        title: "Data Analyst Intern, Excel and Power BI Trainee",
-        period: "May 2022 – October 2022",
-        points: [
-          "Prepared datasets and built Power BI dashboards for sales and operations trends while learning Power Query, DAX and visualisation principles.",
-        ],
-      },
-    ],
-  },
-  {
-    org: "Pythonista Planet",
-    place: "",
-    period: "January 2022 – October 2022",
-    roles: [
-      {
-        title: "Python Programming Instructor",
-        period: "January 2022 – October 2022",
-        points: ["Taught core Python, data structures and object-oriented programming."],
-      },
-    ],
-  },
-  {
-    org: "The Sparks Foundation",
-    place: "Remote",
-    period: "March 2022",
-    roles: [
-      {
-        title: "Data Science and Business Analytics Intern",
-        period: "March 2022",
-        points: ["Completed projects in data science, machine learning and analytics with Python."],
-      },
-    ],
-  },
-];
+// Experience and the resume summary live in src/data/resume.json: one source for /experience/, /resume/ and resume.pdf.
 
 export const education = [
   { degree: "B.Sc. in Computer Science and Engineering", school: "Varendra University", period: "2017 – 2021", note: "CGPA 3.78 / 4.00" },

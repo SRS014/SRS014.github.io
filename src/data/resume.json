@@ -73,5 +73,23 @@
    "2017 – 2021"
   ]
  ],
- "languages": "<b>Languages:</b> English (Professional Working) | Bengali (Native)"
+ "languages": "<b>Languages:</b> English (Professional Working) | Bengali (Native)",
+ "earlier": [
+  {
+   "org": "Pythonista Planet",
+   "title": "Python Programming Instructor",
+   "period": "Jan 2022 – Oct 2022",
+   "points": [
+    "Taught core Python, data structures and object-oriented programming."
+   ]
+  },
+  {
+   "org": "The Sparks Foundation (remote)",
+   "title": "Data Science and Business Analytics Intern",
+   "period": "Mar 2022",
+   "points": [
+    "Completed projects in data science, machine learning and analytics with Python."
+   ]
+  }
+ ]
 }
