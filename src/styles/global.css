@@ -279,3 +279,6 @@ dl.fields dd { margin: 0 0 6px; color: var(--color-text-muted); font-size: 0.92r
 .update-points { margin: 6px 0 0; font-size: 0.92rem; }
 .update-points summary { cursor: pointer; color: var(--color-primary); font-weight: 600; }
 .update-points ul { margin: 6px 0 0; padding-left: 20px; }
+
+.hub-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--color-secondary), var(--color-purple), #E3008C); }
+.hub-links { display: flex; flex-wrap: wrap; gap: 10px; }
