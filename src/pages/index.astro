@@ -1,11 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
+import SocialIcons from "../components/SocialIcons.astro";
 import CredentialsStrip from "../components/CredentialsStrip.astro";
-import { site, about } from "../data/profile";
+import { site, about, projects } from "../data/profile";
+import { getCollection } from "astro:content";
 import { getCredentials } from "../lib/credentials";
 import { getFeed, formatDate } from "../lib/posts";
 const certifications = getCredentials();
-const latest = (await getFeed()).slice(0, 3);
+const feed = await getFeed();
+const latest = feed.slice(0, 3);
+const sessions = (await getCollection("community", ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const lastSession = sessions[0];
+// Every number counts itself from the site's own data, so it stays right as things are added.
+const numbers = [
+  { n: projects.length, label: "projects with source code and test notes", href: "/projects/" },
+  { n: feed.length, label: "articles on the Power Platform and AI", href: "/writing/" },
+  { n: sessions.length, label: "community sessions, talks and podcasts", href: "/community/" },
+  { n: certifications.active.length, label: `active Microsoft certifications, ${certifications.active.filter((c) => c.level === "Expert").length} at Expert level`, href: "/certifications/" },
+];
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -38,6 +51,7 @@ const person = {
           <a class="btn btn-primary" href="/projects/">See my work</a>
           <a class="btn btn-secondary" href="/resume.pdf" download="Sohanur-Rahman-Sohan-Resume.pdf">Download resume</a>
         </div>
+        <SocialIcons class="hero-social" />
       </div>
       <div class="hero-photo">
         <picture>
@@ -62,10 +76,40 @@ const person = {
   <section class="section alt" aria-labelledby="numbers-title">
     <div class="wrap">
       <div class="section-head"><h2 id="numbers-title">In numbers</h2></div>
-      <div class="grid three">
-        <div class="card"><p class="h-num grad-text" style="font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;margin:0 0 8px">4+</p><p class="muted" style="margin:0">years building on the Power Platform at Data Crafters</p></div>
-        <div class="card"><p class="grad-text" style="font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;margin:0 0 8px">12+</p><p class="muted" style="margin:0">custom apps and workflows delivered</p></div>
-        <div class="card"><p class="grad-text" style="font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;margin:0 0 8px">{certifications.active.length}</p><p class="muted" style="margin:0">active Microsoft certifications, {certifications.active.filter((c) => c.level === "Expert").length} at Expert level</p></div>
+      <div class="grid four">
+        {numbers.map((x) => (
+          <a class="card stat-card" href={x.href}>
+            <span class="stat-num grad-text">{x.n}</span>
+            <span class="muted">{x.label}</span>
+            <span class="stat-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="grid two">
+        <article class="card now-card">
+          <h2 id="now-title" class="card-title">Working on now</h2>
+          <ul class="list">
+            <li>Copilot Studio agents and AI agents connected to Dynamics 365 and Dataverse</li>
+            <li>Power Apps code apps: React and TypeScript on the Power Platform</li>
+            <li>A weekly digest of Power Platform and AI updates, on this site and LinkedIn</li>
+            <li>Monthly sessions for Microsoft Power Platform Community Bangladesh</li>
+          </ul>
+          <p class="small muted" style="margin:0">Updated December 2026</p>
+        </article>
+        {lastSession && (
+          <article class="card session-card">
+            <h2 class="card-title" style="margin-bottom:12px">Latest community session</h2>
+            {lastSession.data.image && <img src={lastSession.data.image} alt={lastSession.data.imageAlt ?? ""} loading="lazy" />}
+            <p style="margin:12px 0 4px"><a href={lastSession.data.url} rel="noopener"><strong>{lastSession.data.title}</strong></a></p>
+            <p class="small muted" style="margin:0">{fmt(lastSession.data.date)} · {lastSession.data.type}</p>
+            <div class="actions"><a class="btn btn-secondary" href="/community/">All sessions and talks</a></div>
+          </article>
+        )}
       </div>
     </div>
   </section>
@@ -78,6 +122,18 @@ const person = {
         {latest.map((w) => <article class="card post-card"><p class="small muted post-meta">{formatDate(w.date)}{w.category ? ` · ${w.category}` : ""}</p><h3 class="card-title"><a href={w.href}>{w.title}</a></h3></article>)}
       </div>
       <div class="actions"><a class="btn btn-secondary" href="/writing/">All writing</a></div>
+    </div>
+  </section>
+
+  <section class="section cta-strip" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Have a process to automate? <span class="grad-text">Let's build it.</span></h2>
+      <p class="lead">Questions, project ideas or a speaking invite: email or LinkedIn reach me fastest.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn-secondary" href={site.links.linkedin} rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-secondary" href="/resume.pdf" download="Sohanur-Rahman-Sohan-Resume.pdf">Download resume</a>
+      </div>
     </div>
   </section>
 </Base>

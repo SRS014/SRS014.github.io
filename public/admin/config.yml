@@ -7,7 +7,7 @@ backend:
 
 site_url: https://srs014.github.io
 display_url: https://srs014.github.io
-logo_url: https://srs014.github.io/images/symbol.svg
+logo_url: https://srs014.github.io/images/sohan-mark.svg
 
 media_folder: public/images/posts
 public_folder: /images/posts
