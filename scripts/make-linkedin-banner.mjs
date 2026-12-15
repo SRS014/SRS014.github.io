@@ -36,7 +36,7 @@ h1 span{background:linear-gradient(90deg,#0B5F7E,#742774);-webkit-background-cli
 <img class="mark" src="data:image/svg+xml;base64,${svg("sohan-mark.svg")}">
 <div class="c"><h1>Think deeper. <span>Build smarter.</span></h1>
 <div class="d">Power Platform Developer &amp; Solution Builder</div>
-<div class="s">Power Apps · code apps · Copilot agents · Dataverse · Dynamics 365</div>
+<div class="s">Power Apps · Code Apps · Copilot agents · Dataverse · Dynamics 365</div>
 <div class="rule"></div>
 <div class="links"><div><div class="k">Portfolio · blog · resume</div><div class="v">srs014.github.io</div></div></div></div></div>
 </div></body></html>`;
