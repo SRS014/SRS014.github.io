@@ -11,6 +11,7 @@ The Fusion rings stay the mark for **The Fusion Platform** (content brand); the 
 | `sohan-mark-mono.svg`, `sohan-mark-mono-on-dark.png` | One-colour version for dark backgrounds and print |
 | `sohan-lockup.png` | Mark plus name and title, for email signatures and slides |
 | `favicon-16/32/48.png` | Small sizes |
+| `linkedin-banner.png` | LinkedIn profile banner, 1584 x 396 (rebuild: `node scripts/make-linkedin-banner.mjs`) |
 
 Colours: tile gradient #0B5F7E to #742774; S in white and #8FDCEB. Name in Manrope Bold.
 Rebuild everything (site favicons, app icons, social image and this folder): `node scripts/make-brand-assets.mjs`.
