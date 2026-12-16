@@ -89,6 +89,7 @@ collections:
           - { name: poster, label: Poster image path, widget: string }
           - { name: captions, label: Captions file path (.vtt), widget: string }
           - { name: title, label: Caption under the video, widget: string }
+          - { name: note, label: Note after the caption, widget: string, required: false, hint: "For example, how the narration was made." }
       - { name: clientApproved, label: Client agreed to be named, widget: boolean, default: false, hint: "Leave OFF unless you have written permission. The site then shows 'Client name withheld'." }
       - { name: clientName, label: Client name, widget: string, required: false, hint: "Only used when the client agreed to be named." }
       - { name: repoUrl, label: Source code link, widget: string, required: false }

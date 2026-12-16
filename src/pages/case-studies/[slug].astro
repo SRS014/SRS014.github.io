@@ -30,7 +30,7 @@ const client = d.clientApproved && d.clientName ? d.clientName : "Client name wi
           <track kind="captions" src={d.video.captions} srclang="en" label="English" />
           <a href={d.video.src}>Download the demo video</a>
         </video>
-        <figcaption class="small muted">{d.video.title}</figcaption>
+        <figcaption class="small muted">{d.video.title}{d.video.note && <> {d.video.note}</>}</figcaption>
       </figure>
     </div></section>
   )}
