@@ -11,15 +11,29 @@ export async function getStaticPaths() {
 const { study } = Astro.props;
 const { Content } = await render(study);
 const d = study.data;
+const personal = d.kind === "personal";
 const client = d.clientApproved && d.clientName ? d.clientName : "Client name withheld";
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} ogType="article" image={d.coverImage} published={d.pubDate}>
   <section class="page-head"><div class="wrap">
-    <p class="eyebrow"><a href="/projects/#case-studies">Case study</a>{d.industry ? ` · ${d.industry}` : ""}</p>
+    <p class="eyebrow"><a href="/projects/#case-studies">{personal ? "Personal reference build" : "Case study"}</a>{d.industry ? ` · ${d.industry}` : ""}</p>
     <h1>{d.title}</h1>
     <p class="lead-muted">{d.summary}</p>
     {d.draft && <p class="small muted">DRAFT, not published</p>}
   </div></section>
+  {d.video && (
+    <section class="section alt" aria-labelledby="demo-video"><div class="wrap">
+      <div class="section-head"><h2 id="demo-video">Demo video</h2></div>
+      <figure class="video">
+        <video controls preload="metadata" poster={d.video.poster} width="1920" height="1080">
+          <source src={d.video.src} type="video/mp4" />
+          <track kind="captions" src={d.video.captions} srclang="en" label="English" />
+          <a href={d.video.src}>Download the demo video</a>
+        </video>
+        <figcaption class="small muted">{d.video.title}</figcaption>
+      </figure>
+    </div></section>
+  )}
   <section class="section"><div class="wrap">
     <div class="case">
       <div class="case-main post-body">
@@ -32,7 +46,9 @@ const client = d.clientApproved && d.clientName ? d.clientName : "Client name wi
       </div>
       <aside class="card" aria-label="Project facts">
         <dl class="fields">
-          <dt>Client</dt><dd>{client}</dd>
+          {personal
+            ? <><dt>Type</dt><dd>Personal reference build, not client work</dd>{d.company && <><dt>Company</dt><dd>{d.company}</dd></>}</>
+            : <><dt>Client</dt><dd>{client}</dd></>}
           <dt>My role</dt><dd>{d.role}</dd>
           {d.duration && <><dt>Duration</dt><dd>{d.duration}</dd></>}
           <dt>Published</dt><dd>{formatDate(d.pubDate)}</dd>

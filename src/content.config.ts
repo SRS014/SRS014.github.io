@@ -25,11 +25,14 @@ const posts = defineCollection({
   }).refine((p) => !p.coverImage || !!p.coverAlt, { message: "coverAlt is required when coverImage is set", path: ["coverAlt"] }),
 });
 
-// Delivery stories from real work. Client names stay hidden unless clientApproved is true.
+// Two kinds. `client`: delivery stories from real work; the client's name stays hidden unless clientApproved is true.
+// `personal`: reference builds made on my own with a fictional company and sample data; never shown as client work.
 const caseStudies = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/case-studies" }),
   schema: z.object({
     title: z.string().min(5),
+    kind: z.enum(["client", "personal"]).default("client"),
+    company: z.string().optional(),
     summary: z.string().min(20).max(220),
     pubDate: z.coerce.date(),
     industry: z.string().optional(),
@@ -41,8 +44,14 @@ const caseStudies = defineCollection({
     clientApproved: z.boolean().default(false),
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
+    video: z.object({ src: z.string(), poster: z.string(), captions: z.string(), title: z.string() }).optional(),
     draft: z.boolean().default(true),
-  }).refine((c) => !c.clientName || c.clientApproved, { message: "clientName needs clientApproved: true (written permission to name the client)", path: ["clientName"] }),
+  }).refine((c) => !c.coverImage || !!c.coverAlt, { message: "coverAlt is required when coverImage is set", path: ["coverAlt"] })
+    .refine((c) => c.kind === "client" || !c.clientName, { message: "a personal build has no client; use company for the fictional company", path: ["clientName"] })
+    .refine((c) => c.kind === "personal" || !c.company, { message: "company is for personal builds only; use clientName for a client", path: ["company"] })
+    .refine((c) => !c.clientName || c.clientApproved, { message: "clientName needs clientApproved: true (written permission to name the client)", path: ["clientName"] }),
 });
 
 // One row per public community contribution. Evidence for the Microsoft MVP path.

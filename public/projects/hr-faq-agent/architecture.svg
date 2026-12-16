@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title>HR FAQ agent: architecture</title>
+  <desc>An employee asks the HR agent. Policy questions get a generative answer, grounded only in approved SharePoint policies and a reviewed Dataverse FAQ. Questions with a fixed path go to a classic topic. Sensitive messages go to an escalation topic with a fixed reply that points to a person in HR.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#209CCB"/><stop offset="0.5" stop-color="#742774"/><stop offset="1" stop-color="#E3008C"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0B5F7E"/>
+    </marker>
+    <style>
+      .h { font-family: Manrope, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #0F2530; }
+      .m { fill: #51646E; font-size: 16px; }
+      .l { fill: #742774; font-size: 15px; font-weight: 600; }
+      .card { fill: #FFFFFF; stroke: #CBE2EC; stroke-width: 1.5; }
+      .flow { fill: #F3E9F3; stroke: #742774; stroke-width: 1.5; }
+      .app { fill: #E3F0F5; stroke: #0B5F7E; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #209CCB; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .a { fill: none; stroke: #0B5F7E; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="720" height="800" fill="#EDF7FB"/>
+  <rect width="720" height="6" fill="url(#brand)"/>
+
+  <rect x="220" y="32" width="280" height="62" rx="10" class="card"/>
+  <text x="360" y="70" class="h" text-anchor="middle">Employee</text>
+  <path class="a" d="M360 94 V126" marker-end="url(#arr)"/>
+
+  <rect x="220" y="128" width="280" height="62" rx="10" class="app"/>
+  <text x="360" y="166" class="h" text-anchor="middle">HR agent</text>
+  <path class="a" d="M360 190 V222" marker-end="url(#arr)"/>
+
+  <rect x="200" y="224" width="320" height="62" rx="31" class="card"/>
+  <text x="360" y="262" class="h" text-anchor="middle">What kind of question?</text>
+
+  <path class="a" d="M360 286 V314 H126 V346" marker-end="url(#arr)"/>
+  <path class="a" d="M360 286 V346" marker-end="url(#arr)"/>
+  <path class="a" d="M360 314 H594 V346" marker-end="url(#arr)"/>
+
+  <rect x="16" y="348" width="220" height="112" rx="10" class="flow"/>
+  <text x="32" y="376" class="l">Policy question</text>
+  <text x="32" y="406" class="h">Generative answer</text>
+  <text x="32" y="436" class="m">Flexible wording</text>
+
+  <rect x="250" y="348" width="220" height="112" rx="10" class="app"/>
+  <text x="266" y="376" class="l">Known, fixed path</text>
+  <text x="266" y="406" class="h">Classic topic</text>
+  <text x="266" y="436" class="m">Same steps each time</text>
+
+  <rect x="484" y="348" width="220" height="112" rx="10" class="app"/>
+  <text x="500" y="376" class="l">Sensitive message</text>
+  <text x="500" y="406" class="h">Escalation topic</text>
+  <text x="500" y="436" class="m">Same reply each time</text>
+
+  <path class="a" d="M126 460 V506" marker-end="url(#arr)"/>
+  <path class="a" d="M594 460 V506" marker-end="url(#arr)"/>
+
+  <rect x="16" y="508" width="454" height="268" rx="14" class="zone"/>
+  <text x="36" y="540" class="l">Approved sources only</text>
+  <rect x="36" y="556" width="414" height="92" rx="10" class="card"/>
+  <text x="54" y="594" class="h">SharePoint</text>
+  <text x="54" y="624" class="m">Approved HR policies</text>
+  <rect x="36" y="664" width="414" height="92" rx="10" class="card"/>
+  <text x="54" y="702" class="h">Dataverse</text>
+  <text x="54" y="732" class="m">Reviewed FAQ answers</text>
+
+  <rect x="484" y="508" width="220" height="92" rx="10" class="card"/>
+  <text x="500" y="546" class="h">HR team member</text>
+  <text x="500" y="576" class="m">The employee contacts HR</text>
+</svg>

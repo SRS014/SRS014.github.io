@@ -63,6 +63,8 @@ collections:
     summary: "{{title}} · {{industry}}"
     fields:
       - { name: title, label: Title, widget: string }
+      - { name: kind, label: Type, widget: select, options: [{ label: Client work, value: client }, { label: Personal reference build, value: personal }], default: client, hint: "Personal builds are listed separately and never shown as client work." }
+      - { name: company, label: Fictional company, widget: string, required: false, hint: "Personal builds only. For example: Example Ltd (fictional, sample data only)" }
       - { name: summary, label: Summary, widget: text, hint: "One or two sentences, 20 to 220 characters.", pattern: ['^[\s\S]{20,220}$', "Use between 20 and 220 characters"] }
       - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { name: industry, label: Industry, widget: string, required: false }
@@ -77,10 +79,22 @@ collections:
         fields:
           - { name: value, label: Value, widget: string, hint: "For example: 40%" }
           - { name: label, label: What it measures, widget: string }
+      - name: video
+        label: Demo video
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: src, label: Video file path, widget: string, hint: "For example: /projects/my-build/demo.mp4" }
+          - { name: poster, label: Poster image path, widget: string }
+          - { name: captions, label: Captions file path (.vtt), widget: string }
+          - { name: title, label: Caption under the video, widget: string }
       - { name: clientApproved, label: Client agreed to be named, widget: boolean, default: false, hint: "Leave OFF unless you have written permission. The site then shows 'Client name withheld'." }
       - { name: clientName, label: Client name, widget: string, required: false, hint: "Only used when the client agreed to be named." }
       - { name: repoUrl, label: Source code link, widget: string, required: false }
       - { name: demoUrl, label: Demo link, widget: string, required: false }
+      - { name: coverImage, label: Cover image, widget: image, required: false, hint: "1200 x 630. Used on the Projects card and in LinkedIn previews." }
+      - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "Required if there is a cover image." }
       - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn OFF to publish. Check with your employer and client first. No confidential data, screenshots or names." }
       - { name: body, label: Story, widget: markdown, default: "## The problem\n\nWhat was broken or missing, and for whom.\n\n## Architecture\n\nWhat I built and why. Apps, flows, Dataverse, integrations, security.\n\n## Outcome\n\nWhat changed. Only numbers I can stand behind.\n\n## What I would do differently\n\nHonest lessons.\n", hint: "Keep this order: problem, architecture, outcome, what you would do differently." }
 

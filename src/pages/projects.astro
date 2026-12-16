@@ -5,6 +5,10 @@ import { getCollection } from "astro:content";
 const showDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
 const studies = (await getCollection("caseStudies", ({ data }) => showDrafts || !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const groups = [
+  { title: "Reference builds", intro: "Built on my own for a fictional company, with sample data only. They show how I approach a design.", items: studies.filter((s) => s.data.kind === "personal") },
+  { title: "Client case studies", intro: "Delivery stories from real work. Clients are named only where they have agreed.", items: studies.filter((s) => s.data.kind === "client") },
+].filter((g) => g.items.length > 0);
 ---
 <Base title="Projects" description="Power Platform projects by Sohan: what was built, why, and what the tests showed.">
   <section class="page-head"><div class="wrap">
@@ -29,13 +33,14 @@ const studies = (await getCollection("caseStudies", ({ data }) => showDrafts || 
           </article>
         ))}
       </div>
-      {studies.length > 0 && (
-        <div id="case-studies" style="margin-top:48px">
-          <div class="section-head"><h2>Client case studies</h2></div>
-          <p class="muted prose">Delivery stories from real work. Clients are named only where they have agreed.</p>
+      {groups.map((g, i) => (
+        <div id={i === 0 ? "case-studies" : undefined} style="margin-top:48px">
+          <div class="section-head"><h2>{g.title}</h2></div>
+          <p class="muted prose">{g.intro}</p>
           <div class="grid two">
-            {studies.map((c) => (
+            {g.items.map((c) => (
               <article class="card project-card">
+                {c.data.coverImage && <img class="card-thumb" src={c.data.coverImage} alt="" width="1200" height="630" loading="lazy" />}
                 <p class="eyebrow small-eyebrow">{c.data.industry ?? "Case study"}</p>
                 <h3 class="card-title"><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></h3>
                 <p>{c.data.summary}</p>
@@ -45,7 +50,7 @@ const studies = (await getCollection("caseStudies", ({ data }) => showDrafts || 
             ))}
           </div>
         </div>
-      )}
+      ))}
       <div class="callout" style="margin-top:28px">
         <p class="label">Want the details?</p>
         <p style="margin:0">Happy to walk you through any of these in a conversation. <a href="/contact/">Get in touch</a>.</p>

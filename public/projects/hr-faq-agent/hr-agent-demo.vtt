@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.260
+A grounded AI agent can be wrong and still cite its source.
+
+2
+00:00:05.467 --> 00:00:08.945
+HR teams answer the same questions again and again.
+
+3
+00:00:08.945 --> 00:00:12.037
+So they point an agent at their policies.
+
+4
+00:00:12.037 --> 00:00:16.289
+But in my sample files, one says probation is 6 months.
+
+5
+00:00:16.289 --> 00:00:18.221
+Another says 3 or 6.
+
+6
+00:00:18.221 --> 00:00:20.927
+Nothing tells the agent which is right.
+
+7
+00:00:22.133 --> 00:00:24.473
+I built this one in Copilot Studio,
+
+8
+00:00:24.473 --> 00:00:26.813
+for a fictional company, with sample data.
+
+9
+00:00:28.000 --> 00:00:32.105
+I asked how many days a week I can work from home.
+
+10
+00:00:32.105 --> 00:00:35.525
+With the original files, it added a rule: manager approval.
+
+11
+00:00:35.525 --> 00:00:38.603
+The policy only asks for that on extra days.
+
+12
+00:00:38.603 --> 00:00:40.998
+With the files fixed, it gets it
+
+13
+00:00:40.998 --> 00:00:43.050
+right, and it cites the policy.
+
+14
+00:00:46.000 --> 00:00:46.993
+Now something sensitive.
+
+15
+00:00:46.993 --> 00:00:49.972
+I want to raise a grievance against my manager.
+
+16
+00:00:49.972 --> 00:00:52.620
+It sends me to a person in HR.
+
+17
+00:00:52.620 --> 00:00:54.606
+Fixing the files didn't do that.
+
+18
+00:00:54.606 --> 00:00:56.923
+I had to add a rule, and
+
+19
+00:00:56.923 --> 00:00:59.240
+some new wording still slips past it.
+
+20
+00:01:03.000 --> 00:01:05.619
+Policy questions go to approved files only.
+
+21
+00:01:05.619 --> 00:01:08.239
+Fixed steps go to topics I wrote.
+
+22
+00:01:08.239 --> 00:01:10.110
+Sensitive questions go to people.
+
+23
+00:01:11.300 --> 00:01:13.300
+So fix the policies first.
+
+24
+00:01:13.300 --> 00:01:14.900
+Then ground the agent.
+
+25
+00:01:16.100 --> 00:01:17.768
+Planning an HR agent in Teams?
+
+26
+00:01:17.768 --> 00:01:20.270
+Send me two policies that cover the same topic.
+
+27
+00:01:20.270 --> 00:01:23.050
+I'll show you where an agent would trip over them.
