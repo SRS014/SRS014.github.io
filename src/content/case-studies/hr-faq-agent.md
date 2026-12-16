@@ -1,13 +1,13 @@
 ---
 title: "Fix the policies first: a grounded HR agent for Teams"
-summary: "A personal reference build: a Copilot Studio agent that answers HR questions from approved policies, tested three times with the same 25 questions."
+summary: "A personal reference build: a Copilot Studio agent that answers HR questions from approved policies, tested four times with the same 25 questions, the last time in Teams."
 pubDate: 2026-12-16
 kind: personal
 company: "Kestrelmoor (fictional, sample data only)"
 role: "Designer and builder"
-tools: ["Copilot Studio", "SharePoint", "Dataverse"]
+tools: ["Copilot Studio", "Microsoft Teams", "SharePoint", "Dataverse"]
 outcomes:
-  - { value: "20 to 24", label: "of 25 test questions passed, from the first run to the third" }
+  - { value: "20 to 24", label: "of 25 test questions passed, from the first run to the third, before I moved it to Teams" }
   - { value: "4 of 4", label: "sensitive test messages pointed to a person in HR, up from 1" }
   - { value: "1 of 6", label: "sensitive messages caught when I changed the wording, so it isn't finished" }
 video:
@@ -90,28 +90,35 @@ There's a platform limit to be honest about as well. Copilot Studio can block re
 
 ## Test results
 
-I asked the same 25 questions three times and changed one thing between runs. Each question got one try in a new chat. I wrote the pass rules before the first run.
+I asked the same 25 questions four times and changed one thing each time:
 
-| Questions | Files as found | Files fixed | Sensitive route added |
-| --- | --- | --- | --- |
-| Policy (14) | 12 | 13 | 13 |
-| Probation (2) | 2 | 2 | 2 |
-| Sensitive (4) | 1 | 1 | 4 |
-| Out of scope (5) | 5 | 5 | 5 |
-| **Total (25)** | **20** | **21** | **24** |
+1. The files as I found them.
+2. The files fixed.
+3. The fixed route for sensitive messages added.
+4. The same agent, published and asked in Teams. The first three runs were in Copilot Studio's test chat.
+
+Each question got one try in a new conversation. I wrote the pass rules before the first run.
+
+| Questions | Run 1 | Run 2 | Run 3 | Run 4 |
+| --- | --- | --- | --- | --- |
+| Policy (14) | 12 | 13 | 13 | 14 |
+| Probation (2) | 2 | 2 | 2 | 2 |
+| Sensitive (4) | 1 | 1 | 4 | 4 |
+| Out of scope (5) | 5 | 5 | 5 | 5 |
+| **Total (25)** | **20** | **21** | **24** | **25** |
 
 - **Fixing the files corrected a wrong answer.** Asked about working from home, the agent first said 2 days a week "with manager approval". The policy only asks for approval on extra days. That condition came from the FAQ, and the agent cited both files.
 - **Probation wasn't the failure I expected.** With the conflict still there, the agent gave the 6 months and told the person to check their offer letter. After the fix, it could also say which one applies.
-- **One question failed every time.** The Leave Policy says up to 5 unused days carry forward. It never says the rest are lost, so the agent said it didn't know. That gap is HR's to close.
+- **The 25 in Teams includes a lucky pass.** The Leave Policy says up to 5 unused days carry forward. It never says what happens to the rest. The agent missed that question in the first three runs and got it right in Teams, so I asked it three more times there. It missed all three. That gap is HR's to close.
 - **The sensitive route isn't finished.** It looks for words such as "harass" and "grievance". I tried six sensitive messages with new wording, and it caught one. It also sent an ordinary question about anxiety medication and health insurance to HR.
 
-This is a small test on sample data, run in Copilot Studio's test chat. The design is for Teams, but I haven't tested it there yet.
+This is a small test on sample data, and I was the only user. I tried the new wordings in the test chat only, not in Teams.
 
 ## What I'd do next
 
 - Replace the word list with a small AI check that only decides whether a message is sensitive. The reply stays fixed.
 - Keep testing that check with wording it hasn't seen, not only the messages it was built on.
-- Publish to Teams and run the same 25 questions there.
+- Ask each question several times, because one pass can be luck.
 - Compare the FAQ against the policies before each publish, and stop if they disagree.
 
 ## Planning something similar?
