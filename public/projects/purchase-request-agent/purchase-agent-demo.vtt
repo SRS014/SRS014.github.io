@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.450
+An agent for purchase requests, and the part it isn't allowed to do.
+
+00:00:05.500 --> 00:00:13.450
+Three laptops, please. What do they cost? Who has to approve that?
+
+00:00:13.500 --> 00:00:17.950
+The model reads the message.
+
+00:00:18.000 --> 00:00:22.450
+A flow adds up and picks the approvers. A person decides.
+
+00:00:22.500 --> 00:00:30.493
+A complete message goes straight to the confirmation, with the total.
+
+00:00:30.543 --> 00:00:38.536
+After a yes, the flow says who has to approve: the manager, then Finance.
+
+00:00:38.586 --> 00:00:50.028
+A vague message. The agent asks what the person wants before anything else.
+
+00:00:50.077 --> 00:01:01.661
+Another request is submitted, and the manager's rejection is recorded.
+
+00:01:01.711 --> 00:01:13.295
+The agent reports the rejection, with the approver's reason.
+
+00:01:13.345 --> 00:01:17.795
+Ten vague messages: the item was the first question in none of them, then in all ten after the change.
+
+00:01:17.845 --> 00:01:22.295
+Fourteen scenarios, three runs on the final build: 14, 13 and 14 passed.
+
+00:01:22.345 --> 00:01:29.295
+Planning a purchase agent? Send me your approval rules.

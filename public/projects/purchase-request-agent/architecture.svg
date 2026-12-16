@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1010" viewBox="0 0 720 1010" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title>Purchase request agent: architecture</title>
+  <desc>A person asks for something in chat. The model collects six details. A fixed step shows them with the total and asks for a yes. The submit flow checks the values, works out the total and the route, and saves the request in Dataverse. The cost centre manager decides first. If the total is over the manager's limit, Finance decides next. A second flow reacts to each decision and updates the request.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#209CCB"/><stop offset="0.5" stop-color="#742774"/><stop offset="1" stop-color="#E3008C"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0B5F7E"/>
+    </marker>
+    <style>
+      .h { font-family: Manrope, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #0F2530; }
+      .m { fill: #51646E; font-size: 16px; }
+      .l { fill: #742774; font-size: 15px; font-weight: 600; }
+      .card { fill: #FFFFFF; stroke: #CBE2EC; stroke-width: 1.5; }
+      .flow { fill: #F3E9F3; stroke: #742774; stroke-width: 1.5; }
+      .app { fill: #E3F0F5; stroke: #0B5F7E; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #209CCB; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .a { fill: none; stroke: #0B5F7E; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="720" height="1010" fill="#EDF7FB"/>
+  <rect width="720" height="6" fill="url(#brand)"/>
+  <rect x="150" y="28" width="420" height="100" rx="10" class="flow"/>
+  <text x="168" y="56" class="l">The model does this</text>
+  <text x="168" y="85" class="h">Collects six details</text>
+  <text x="168" y="112" class="m">Asks for anything missing or vague</text>
+  <path class="a" d="M360 128 V158" marker-end="url(#arr)"/>
+  <rect x="150" y="160" width="420" height="100" rx="10" class="app"/>
+  <text x="168" y="188" class="l">Fixed step in the topic</text>
+  <text x="168" y="217" class="h">Confirms with the total</text>
+  <text x="168" y="244" class="m">Nothing is sent without a yes</text>
+  <path class="a" d="M360 260 V290" marker-end="url(#arr)"/>
+  <rect x="150" y="292" width="420" height="123" rx="10" class="app"/>
+  <text x="168" y="320" class="l">Submit flow</text>
+  <text x="168" y="349" class="h">Checks, adds up, routes</text>
+  <text x="168" y="376" class="m">Cost centre, quantity, price and date</text>
+  <text x="168" y="399" class="m">Total against the manager's limit</text>
+  <path class="a" d="M360 415 V445" marker-end="url(#arr)"/>
+  <rect x="150" y="447" width="420" height="100" rx="10" class="card"/>
+  <text x="168" y="475" class="l">Dataverse</text>
+  <text x="168" y="504" class="h">Request and approval step</text>
+  <text x="168" y="531" class="m">Keeps the limit that applied that day</text>
+  <path class="a" d="M360 547 V577" marker-end="url(#arr)"/>
+  <rect x="150" y="579" width="420" height="100" rx="10" class="card"/>
+  <text x="168" y="607" class="l">A person decides</text>
+  <text x="168" y="636" class="h">Cost centre manager</text>
+  <text x="168" y="663" class="m">Approves or rejects, with a note</text>
+  <path class="a" d="M250 679 V744" marker-end="url(#arr)"/>
+  <path class="a" d="M470 679 V744" marker-end="url(#arr)"/>
+  <text x="238" y="718" class="m" text-anchor="end">Over the limit, approved</text>
+  <text x="482" y="718" class="m">Within it, or rejected</text>
+  <rect x="24" y="746" width="320" height="100" rx="10" class="card"/>
+  <text x="42" y="774" class="l">A person decides</text>
+  <text x="42" y="803" class="h">Finance</text>
+  <text x="42" y="830" class="m">Only opens after the manager</text>
+  <rect x="376" y="746" width="320" height="100" rx="10" class="app"/>
+  <text x="394" y="774" class="l">Decision flow</text>
+  <text x="394" y="803" class="h">Updates the request</text>
+  <text x="394" y="830" class="m">Approved or Rejected</text>
+  <path class="a" d="M344 796 H374" marker-end="url(#arr)"/>
+  <path class="a" d="M536 846 V876" marker-end="url(#arr)"/>
+  <rect x="150" y="878" width="546" height="100" rx="10" class="flow"/>
+  <text x="168" y="906" class="l">Back in the chat</text>
+  <text x="168" y="935" class="h">The person asks for the status</text>
+  <text x="168" y="962" class="m">Only for requests they raised themselves</text>
+</svg>
