@@ -1,7 +1,7 @@
 ---
 title: "A purchase request agent that can't approve anything"
 summary: "A personal reference build: a Copilot Studio agent collects the request in chat, a flow does the sums and picks the approvers, and a person makes the decision."
-pubDate: 2026-12-16
+pubDate: 2026-12-22
 kind: personal
 company: "Kestrelmoor (fictional, sample data only)"
 role: "Designer and builder"

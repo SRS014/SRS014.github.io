@@ -1,7 +1,7 @@
 ---
 title: "The model can fill in your form. Let the topic run it."
 description: "My Copilot Studio agent kept asking for the price before it knew the item. Better instructions didn't fix it. Moving the questions did."
-pubDate: 2026-12-16
+pubDate: 2026-12-22
 category: "Copilot Studio and AI"
 tags: ["Copilot Studio", "Generative orchestration", "Topics", "Power Automate", "Dataverse"]
 coverImage: "/projects/purchase-request-agent/cover.png"
