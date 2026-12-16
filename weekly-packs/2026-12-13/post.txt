@@ -1,0 +1,12 @@
+Two busy weeks for agents in Dynamics 365 and Microsoft 365, and a quiet stretch for Power Apps itself. Here are the five updates I would look at first as a Power Platform developer.
+
+1. Copilot chat arrives in Dynamics 365 Finance and Supply Chain (public preview)
+2. The Dynamics 365 ERP MCP server is generally available
+3. Dynamics 365 adds a new wave of agents, several in public preview
+4. Service Agent in Microsoft 365 is in Frontier public preview
+5. Link to Fabric now has a monitoring dashboard (public preview)
+
+The PDF has a short note on why each one matters. Links to every official post are in the first comment.
+Which one affects your work most?
+
+#PowerPlatform #Dynamics365 #CopilotStudio #AIAgents

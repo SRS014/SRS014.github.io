@@ -37,14 +37,14 @@ const fonts = join(here, "../public/fonts");
 const total = items.length + 2;
 const B = JSON.parse(readFileSync(join(here, "brand/brand.json"), "utf8"));
 // Same frame as Sohan's one-page guides: logo and tagline on top, byline and links at the bottom.
-const head = `<header><span class="logo">${logoSvg}</span><span class="dot"></span><span class="tag">${esc(B.tagline)}</span><span class="chip">Weekly digest</span></header>`;
+const head = `<header><span class="logo">${logoSvg}</span><span class="dot"></span><span class="tag">${esc(B.tagline)}</span><span class="chip">${esc(data.chip ?? "Bi-weekly")}</span></header>`;
 const foot = (n) => `<footer><span><b>${esc(B.author)}</b> · ${esc(B.designation)}</span><span class="r">in/${esc(B.linkedin_short)} · srs014.github.io · ${n}/${total}</span></footer>`;
 const slide = (inner, cls = "") => `<section class="s ${cls}"><i class="edge"></i>${head}${inner}</section>`;
 const titleParts = ["Power Platform and AI:", "what changed"];
 const slides = [
-  slide(`<p class="pill">Last 7 days</p><h1>${titleParts[0]} <em>${titleParts[1]}</em></h1><p class="lead">${esc(data.weekLabel)}</p><p class="muted">${items.length} updates worth your time</p>${foot(1)}`, "cover"),
+  slide(`<p class="pill">${esc(data.period ?? "Last 2 weeks")}</p><h1>${titleParts[0]} <em>${titleParts[1]}</em></h1><p class="lead">${esc(data.weekLabel)}</p><p class="muted">${items.length} updates worth your time</p>${foot(1)}`, "cover"),
   ...items.map((it, i) => slide(`<p class="pill">Update ${i + 1} of ${items.length}</p><h2>${esc(it.title)}</h2><div class="why"><p class="why-label">Why it matters</p><p class="why-text">${esc(it.why)}</p></div><p class="muted">Source: ${esc(it.source)}</p>${foot(i + 2)}`)),
-  slide(`<h2>Want the <em>links?</em></h2><p class="why-text">Every item links to the official Microsoft post in the first comment. The full weekly digest is on my site.</p><p class="lead">srs014.github.io/digest</p><p class="muted">Follow for the next one. Tell me what I missed.</p>${foot(total)}`, "cover"),
+  slide(`<h2>Want the <em>links?</em></h2><p class="why-text">Every item links to the official Microsoft post in the first comment. More of my work is on my site.</p><p class="lead">srs014.github.io</p><p class="muted">Follow for the next one. Tell me what I missed.</p>${foot(total)}`, "cover"),
 ].join("\n");
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -106,7 +106,7 @@ const post = [
   "The PDF has a short note on why each one matters. Links to every official post are in the first comment.",
   "Which one affects your work most?",
   "",
-  "#PowerPlatform #PowerApps #CopilotStudio #PowerBI",
+  data.hashtags ?? "#PowerPlatform #PowerApps #CopilotStudio #PowerBI",
 ].join("\n");
 const comment = ["Official sources:", "", ...items.map((it, i) => `${i + 1}. ${it.title}\n${it.url}`)].join("\n");
 writeFileSync(join(outDir, "post.txt"), post + "\n");

@@ -1,5 +1,7 @@
 # Weekly digest and LinkedIn pack prompt
 
+> Cadence: bi-weekly (the 1st and 15th of each month). Each edition covers the 14 days since the last one and skips anything already in an earlier `weekly-packs/*/picks.json`. Set `period`, `hashtags` and `weekLabel` in picks.json.
+
 Runs every Monday as a scheduled task, or paste it into Claude by hand. Output is drafts only. Nothing is posted.
 
 > Research what changed in the last 7 days in Power Platform, Power Apps (including code apps), Power BI, Copilot Studio
