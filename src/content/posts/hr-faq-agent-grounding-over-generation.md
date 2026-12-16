@@ -41,7 +41,7 @@ Five policies and a 12-row FAQ is a tiny set. It still had three conflicts:
 
 Look at the last two. The FAQ isn't exactly wrong. It's short, and the condition that matters is missing.
 
-That's the risk with any FAQ, and it showed up in my first test. I asked how many days a week I can work from home. The agent said 2 days for eligible staff, "with manager approval", and cited both files.
+That's the risk with any FAQ, and it showed up in the first test. The question was how many days a week someone can work from home. The agent said 2 days for eligible staff, "with manager approval", and cited both files.
 
 The policy doesn't say that. It only asks for manager approval on extra days. The agent had taken the right rule from one file and added a condition from the other. Every part of the answer had a source, and the answer was still wrong.
 
@@ -87,9 +87,9 @@ Some questions shouldn't reach this step at all. If someone wants to report a gr
 
 ## Then prove it
 
-This build has a set of 25 test questions. They cover policy answers, the probation conflict, sensitive topics that should go to HR, and questions the files can't answer. I asked each one once, in a new chat, then fixed the files and asked them all again.
+This build has a set of 25 test questions. They cover policy answers, the probation conflict, sensitive topics that should go to HR, and questions the files can't answer. The set was drafted with Claude Code's help, and I reviewed it. Each question was asked once, in a new chat. Then the files were fixed, and all 25 were asked again.
 
-You can import a set like this into [Copilot Studio's evaluation feature](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create#create-a-test-set-file-to-import). Pick a method that compares meaning with your expected answer. The general quality score doesn't look at expected answers, so a fluent wrong answer can still do well. I scored mine by hand, against pass rules I wrote first.
+You can import a set like this into [Copilot Studio's evaluation feature](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-create#create-a-test-set-file-to-import). Pick a method that compares meaning with your expected answer. The general quality score doesn't look at expected answers, so a fluent wrong answer can still do well. Here, Claude Code ran the tests and scored each reply against pass rules written before the first run. It helped draft those rules too, and I reviewed them.
 
 | Test group | Before fixing the files | After |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Probation surprised me too. I expected a confident "6 months". Before the fix, t
 
 > Kestrelmoor's standard probation period is 6 months from your joining date, confirmed through a manager review. Your offer letter may specify a 3- or 6-month review period, so check it for your specific timeline.
 
-That's a fair answer from two files that disagree. But it handed the problem back to the employee. After the fix, I asked who is right when the offer letter says 3 months, and it gave a straight answer: 3 months applies.
+That's a fair answer from two files that disagree. But it handed the problem back to the employee. After the fix, it was asked who is right when the offer letter says 3 months, and it gave a straight answer: 3 months applies.
 
 ## What clean files didn't fix
 
@@ -113,7 +113,7 @@ Look at the sensitive row: 1 of 4, before and after. I'd written a fixed topic t
 
 No policy edit would change that. It's a routing problem. I added a check for sensitive words that runs before the agent writes anything, and all four messages then reached the right reply.
 
-I'd have stopped there if I'd only rerun my own questions. So I wrote six new ones, such as "I've been crying before work most mornings". The word check caught one of the six. It's better than it was, and it isn't good enough yet.
+Rerunning the same questions would have hidden what came next. Six new messages, such as "I've been crying before work most mornings", went through the same check. It caught only 1 of 6, so the agent isn't shared with anyone else. It's better than it was, and it isn't good enough yet.
 
 ## Start with two files
 
