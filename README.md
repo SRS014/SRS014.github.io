@@ -118,7 +118,8 @@ Remember to update `expires` in `profile.ts` when you renew.
   preview image. The Fusion rings (`public/images/symbol.svg`) stay the mark for The Fusion Platform.
 - Rebuild favicons, app icons, `public/og-image.png` and the `brand-kit/` folder: `node scripts/make-brand-assets.mjs`
 - Rebuild the resume PDF from `src/data/resume.json`: `node scripts/make-resume.mjs public/resume.pdf`
-  (add `--private` and another path for the application copy with your phone number; never commit that one).
+  (add `--private` and another path for the application copy with your phone number, which is read from the git-ignored
+  `resume.private.json`; never commit either one).
 
 ## Quality checks
 

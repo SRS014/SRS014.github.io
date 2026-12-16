@@ -16,12 +16,18 @@ import { readFileSync as rf } from "node:fs";
 const J = JSON.parse(rf(new URL("../src/data/resume.json", import.meta.url), "utf8"));
 // Public copy shows the site designation ("Power Platform Developer"); the private copy keeps the exact job title.
 const pub = (t) => (full ? t : t.replace(" — Team Lead", "").replace("Developer and Team Lead", "Developer"));
+// The phone number stays out of this public repo: it is read from resume.private.json (git-ignored), only for --private.
+let phone;
+if (full) {
+  try { phone = JSON.parse(rf(new URL("../resume.private.json", import.meta.url), "utf8")).phone; } catch { /* handled below */ }
+  if (!phone) { console.error('--private needs resume.private.json in the project folder: { "phone": "..." }'); process.exit(1); }
+}
 const R = {
   ...J,
   summary: pub(J.summary),
   jobs: J.jobs.map(([t, d, b]) => [pub(t), d, b]),
   contact: [
-    ["Dhaka, Bangladesh", ...(full ? ["+880 1773-008535"] : []), "srsohan014@gmail.com"].join(" | "),
+    ["Dhaka, Bangladesh", ...(full ? [phone] : []), "srsohan014@gmail.com"].join(" | "),
     "linkedin.com/in/srsohan014 | github.com/SRS014 | srs014.github.io",
     ...(full ? ["Open to Relocation & International Roles"] : []),
   ],
