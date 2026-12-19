@@ -38,7 +38,7 @@ Northlift, a fictional elevator installer. Every site, person, material code and
 | Keep a photo with it | The approver has to see the part |
 | The approver decides in a browser and gives a reason for a rejection | The installer must know why |
 
-## What I built
+## What was built
 
 Five approaches, compared on one problem:
 

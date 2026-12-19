@@ -20,7 +20,7 @@ This is a personal reference build for Northlift, a fictional elevator installer
 
 Here's the moment it's built for. An installer at Riverside Tower opens a delivery, and the guide rail brackets are the wrong size. The crew stops. The installer needs to send a replacement request right now, with a photo. They're in a concrete lift shaft, and the phone shows no bars.
 
-I compared five ways to build it: a canvas app and a model-driven app, both on Dataverse mobile offline, Microsoft Forms with a SharePoint list, a code app and a native mobile app (preview). Claude Code built the first three through the Power Apps tools and ran the browser tests. I designed the build and reviewed it.
+The build compares five ways to do it: a canvas app and a model-driven app, both on Dataverse mobile offline, Microsoft Forms with a SharePoint list, a code app and a native mobile app (preview). Claude Code built the first three through the Power Apps tools and ran the browser tests. I designed the build and reviewed it.
 
 ## Start with the cheap option
 
