@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="880" viewBox="0 0 720 880" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title>Offline site requests: architecture</title>
+  <desc>The installer saves a request in the Power Apps mobile app, which writes it to a local store on the phone with an ID made on the phone. When signal returns and the app is open, the phone syncs with Dataverse, which gives the request its number. Server rejections go to the Sync Error table. The approver decides in a browser, online. The phone picks up the decision at the next sync. The approval flow is designed but not built. Microsoft Forms is shown as the baseline: it needs signal to open and to submit.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#209CCB"/><stop offset="0.5" stop-color="#742774"/><stop offset="1" stop-color="#E3008C"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0B5F7E"/>
+    </marker>
+    <style>
+      .h { font-family: Manrope, 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #0F2530; }
+      .m { fill: #51646E; font-size: 16px; }
+      .l { fill: #742774; font-size: 15px; font-weight: 600; }
+      .card { fill: #FFFFFF; stroke: #CBE2EC; stroke-width: 1.5; }
+      .app { fill: #E3F0F5; stroke: #0B5F7E; stroke-width: 1.5; }
+      .data { fill: #F3E9F3; stroke: #742774; stroke-width: 1.5; }
+      .zone { fill: none; stroke: #209CCB; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .line { stroke: #0B5F7E; stroke-width: 2; fill: none; }
+      .dash { stroke: #8A9BA3; stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+      .t { fill: #0F2530; font-size: 15px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="6" fill="url(#brand)"/>
+
+  <rect class="zone" x="30" y="40" width="660" height="190" rx="14"/>
+  <text class="t" x="50" y="68">On site, often no signal</text>
+  <rect class="app" x="60" y="86" width="600" height="124" rx="12"/>
+  <text class="h" x="84" y="122">Installer's phone</text>
+  <text class="m" x="84" y="150">Power Apps mobile app (canvas A1 or model-driven A2)</text>
+  <text class="m" x="84" y="174">Saves the request to a local store on the phone,</text>
+  <text class="m" x="84" y="196">with an ID made on the phone (Client Reference)</text>
+
+  <path class="line" d="M300,214 L300,318" marker-end="url(#arr)"/>
+  <path class="line" d="M420,318 L420,214" marker-end="url(#arr)"/>
+  <text class="l" x="80" y="262">Up: new request</text>
+  <text class="l" x="440" y="262">Down: decision</text>
+  <text class="m" x="80" y="286">Every 5 min while online,</text>
+  <text class="m" x="440" y="286">at the next sync</text>
+  <text class="m" x="80" y="306">app open, screen unlocked</text>
+
+  <rect class="data" x="60" y="322" width="600" height="150" rx="12"/>
+  <text class="h" x="84" y="358">Dataverse</text>
+  <text class="m" x="84" y="386">Site Request, Site, Material, Staff Profile</text>
+  <text class="m" x="84" y="410">The server gives each request its SR number.</text>
+  <text class="m" x="84" y="434">Client Reference has an alternate key, so a retry</text>
+  <text class="m" x="84" y="456">can't create a second copy. Rejections: Sync Error table</text>
+
+  <path class="line" d="M360,476 L360,548" marker-end="url(#arr)"/>
+  <path class="line" d="M330,548 L330,476" marker-end="url(#arr)"/>
+
+  <rect class="card" x="60" y="552" width="600" height="100" rx="12"/>
+  <text class="h" x="84" y="588">Approver, in a browser</text>
+  <text class="m" x="84" y="616">Always online, so the queue is live.</text>
+  <text class="m" x="84" y="638">A comment is required to reject or ask for more information</text>
+
+  <rect class="card" x="60" y="690" width="290" height="150" rx="12" stroke-dasharray="6 5"/>
+  <text class="t" x="80" y="722">Approval flow</text>
+  <text class="m" x="80" y="750">Designed, not built.</text>
+  <text class="m" x="80" y="774">Flows don't run offline;</text>
+  <text class="m" x="80" y="798">it would start after sync</text>
+
+  <rect class="card" x="370" y="690" width="290" height="150" rx="12"/>
+  <text class="t" x="390" y="722">Baseline: Microsoft Forms</text>
+  <text class="m" x="390" y="750">Needs signal to open and</text>
+  <text class="m" x="390" y="774">to submit. No local store.</text>
+  <text class="m" x="390" y="798">Tested in a desktop browser</text>
+  <text class="m" x="390" y="820">with the network cut</text>
+</svg>

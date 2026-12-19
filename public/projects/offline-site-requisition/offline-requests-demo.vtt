@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.950
+Northlift is fictional. Every name and request is sample data.
+
+00:00:06.000 --> 00:00:13.950
+A1, canvas app: the installer's home screen, shown in Power Apps Studio.
+
+00:00:14.000 --> 00:00:21.950
+New request: what's wrong, material, quantity, site, description and a photo.
+
+00:00:22.000 --> 00:00:29.950
+The approver's screen. The comment box says it's required for Reject and Needs info.
+
+00:00:30.000 --> 00:00:36.950
+A2, model-driven app on the same Dataverse tables. No requests in it yet.
+
+00:00:37.000 --> 00:00:45.950
+A2 can be used offline, with the profile NL Installer MDA Offline.
+
+00:00:46.000 --> 00:00:53.950
+Client Reference is made on the phone. An alternate key on it is there to stop a retry creating a second copy.
+
+00:00:54.000 --> 00:00:59.950
+The baseline: Microsoft Forms, tested in a desktop browser with the network cut. Not a phone.
+
+00:01:00.000 --> 00:01:08.950
+Submit with no network: no error, it just spins. The photo picked offline was never uploaded.
+
+00:01:09.000 --> 00:01:16.950
+A 3-minute drop: after about 90 seconds, not saved. It didn't resend on its own.
+
+00:01:17.000 --> 00:01:23.950
+Back online, Submit pressed again: sent.
+
+00:01:24.000 --> 00:01:31.950
+Tab closed with no signal, reopened online: the answers came back as a draft, not sent.
+
+00:01:32.000 --> 00:01:40.950
+Phone results are not verified. A request made offline on my phone test didn't appear in the environment. Cause not confirmed.
+
+00:01:41.000 --> 00:01:46.950
+Offline canvas apps can't use SharePoint or run flows offline. Built with Claude Code, reviewed by me.
