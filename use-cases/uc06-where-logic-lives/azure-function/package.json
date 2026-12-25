@@ -1,0 +1,8 @@
+{
+  "name": "uc6-allocate",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "allocate.js",
+  "scripts": { "test": "node allocate.test.js", "start": "func start" },
+  "dependencies": { "@azure/functions": "^4.0.0" }
+}

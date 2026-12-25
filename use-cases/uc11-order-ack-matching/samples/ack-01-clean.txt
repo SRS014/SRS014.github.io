@@ -1,0 +1,10 @@
+ORDER ACKNOWLEDGMENT
+Kestrel Fasteners Ltd
+Your PO: PO-50101
+Date: 2027-01-08
+
+Line  Item                       Qty   Unit price
+1     M12 anchor bolt            400   0.85
+2     Guide rail bracket GRB-90   60   14.20
+
+Confirmed delivery: 2027-02-10

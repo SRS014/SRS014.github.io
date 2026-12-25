@@ -1,0 +1,54 @@
+# Export the solution from dev, unpack it, and open a pull request with the diff.
+# Action names and inputs from Microsoft Learn: "Available GitHub Actions for Microsoft Power Platform development".
+name: Export and unpack solution
+on:
+  workflow_dispatch:
+    inputs:
+      solution:
+        description: Solution name (not display name)
+        default: SRSServiceOrders
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  export:
+    runs-on: windows-latest
+    env:
+      SOLUTION: ${{ inputs.solution }}
+      FOLDER: solution/${{ inputs.solution }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Export unmanaged
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION }}
+          solution-output-file: out/${{ env.SOLUTION }}.zip
+          managed: false
+      - name: Clear the old unpacked copy
+        shell: bash
+        run: rm -rf "$FOLDER"
+      - name: Unpack
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: out/${{ env.SOLUTION }}.zip
+          solution-folder: ${{ env.FOLDER }}
+          solution-type: Unmanaged
+      - name: Open pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="export/${SOLUTION}-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "$FOLDER"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Export ${SOLUTION} (run ${GITHUB_RUN_NUMBER})"
+          git push origin "$BRANCH"
+          gh pr create --title "Export ${SOLUTION}" --body "Exported from dev by run ${GITHUB_RUN_NUMBER}. Review the diff before merging." --head "$BRANCH" --base main

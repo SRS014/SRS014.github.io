@@ -1,0 +1,67 @@
+{
+  "ack-01-clean.txt": {
+    "poNumber": "PO-50101",
+    "confirmedDelivery": "2027-02-10",
+    "lines": [
+      [
+        "M12 anchor bolt",
+        400,
+        0.85
+      ],
+      [
+        "Guide rail bracket GRB-90",
+        60,
+        14.2
+      ]
+    ]
+  },
+  "ack-02-clean.txt": {
+    "poNumber": "PO-50102",
+    "confirmedDelivery": "2027-02-12",
+    "lines": [
+      [
+        "Travelling cable 24-core (m)",
+        120,
+        9.4
+      ]
+    ]
+  },
+  "ack-03-price.txt": {
+    "poNumber": "PO-50103",
+    "confirmedDelivery": "2027-02-18",
+    "lines": [
+      [
+        "T89 guide rail 5m",
+        24,
+        190.19
+      ]
+    ]
+  },
+  "ack-04-date.txt": {
+    "poNumber": "PO-50104",
+    "confirmedDelivery": "2027-02-21",
+    "lines": [
+      [
+        "Door hanger roller",
+        80,
+        6.75
+      ]
+    ]
+  },
+  "ack-05-messy.txt": {
+    "poNumber": "PO-50105",
+    "confirmedDelivery": "2027-02-26",
+    "lines": [
+      [
+        "Landing push button",
+        36,
+        22.5
+      ],
+      [
+        "Car operating panel",
+        2,
+        640.0
+      ]
+    ]
+  }
+}

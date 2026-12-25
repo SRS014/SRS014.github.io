@@ -1,0 +1,177 @@
+{
+  "solution": "SRSServiceOrders",
+  "publisherPrefix": "srs",
+  "tables": [
+    {
+      "logicalName": "srs_serviceorder",
+      "displayName": "Service order",
+      "ownership": "UserOwned",
+      "primaryName": "srs_ordernumber",
+      "columns": [
+        {
+          "name": "srs_ordernumber",
+          "type": "Autonumber",
+          "format": "SO-{SEQNUM:4}"
+        },
+        {
+          "name": "srs_title",
+          "type": "String",
+          "maxLength": 200
+        },
+        {
+          "name": "srs_customer",
+          "type": "Lookup",
+          "target": "account"
+        },
+        {
+          "name": "srs_status",
+          "type": "Choice",
+          "options": [
+            "Draft",
+            "Submitted",
+            "Approved",
+            "Rejected",
+            "Active",
+            "Closed"
+          ]
+        },
+        {
+          "name": "srs_contractvalue",
+          "type": "Currency",
+          "note": "column security profile in UC5"
+        },
+        {
+          "name": "srs_submittedon",
+          "type": "DateOnly"
+        }
+      ]
+    },
+    {
+      "logicalName": "srs_sla",
+      "displayName": "SLA",
+      "ownership": "UserOwned",
+      "primaryName": "srs_slanumber",
+      "columns": [
+        {
+          "name": "srs_slanumber",
+          "type": "Autonumber",
+          "format": "SLA-{SEQNUM:4}"
+        },
+        {
+          "name": "srs_serviceorder",
+          "type": "Lookup",
+          "target": "srs_serviceorder",
+          "relationship": "1:N, cascade delete restrict"
+        },
+        {
+          "name": "srs_startdate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "srs_enddate",
+          "type": "DateOnly",
+          "default": "start + 18 months (formula column or business rule)"
+        },
+        {
+          "name": "srs_status",
+          "type": "Choice",
+          "options": [
+            "Active",
+            "Expiring",
+            "Expired",
+            "Terminated"
+          ]
+        }
+      ]
+    },
+    {
+      "logicalName": "srs_terminationrequest",
+      "displayName": "Termination request",
+      "ownership": "UserOwned",
+      "primaryName": "srs_name",
+      "columns": [
+        {
+          "name": "srs_name",
+          "type": "String",
+          "maxLength": 100
+        },
+        {
+          "name": "srs_sla",
+          "type": "Lookup",
+          "target": "srs_sla",
+          "relationship": "1:N, at most one active per SLA (enforce with a plug-in or flow check, not schema)"
+        },
+        {
+          "name": "srs_reason",
+          "type": "Memo",
+          "maxLength": 2000
+        },
+        {
+          "name": "srs_requestedend",
+          "type": "DateOnly"
+        },
+        {
+          "name": "srs_status",
+          "type": "Choice",
+          "options": [
+            "Requested",
+            "Approved",
+            "Rejected",
+            "Done"
+          ]
+        }
+      ]
+    },
+    {
+      "logicalName": "srs_approvaltask",
+      "displayName": "Approval task",
+      "ownership": "UserOwned",
+      "primaryName": "srs_name",
+      "columns": [
+        {
+          "name": "srs_name",
+          "type": "String",
+          "maxLength": 100
+        },
+        {
+          "name": "srs_serviceorder",
+          "type": "Lookup",
+          "target": "srs_serviceorder",
+          "required": false
+        },
+        {
+          "name": "srs_terminationrequest",
+          "type": "Lookup",
+          "target": "srs_terminationrequest",
+          "required": false
+        },
+        {
+          "name": "srs_tasktype",
+          "type": "Choice",
+          "options": [
+            "Commercial review",
+            "Primary approval"
+          ]
+        },
+        {
+          "name": "srs_outcome",
+          "type": "Choice",
+          "options": [
+            "Pending",
+            "Approved",
+            "Rejected"
+          ]
+        },
+        {
+          "name": "srs_comment",
+          "type": "Memo",
+          "maxLength": 2000
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Name the task table srs_approvaltask so it doesn't clash with the built-in Task activity.",
+    "Expiring is shown by a view filter (end date within 30 days), not a stored flag."
+  ]
+}
