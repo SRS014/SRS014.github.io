@@ -1,0 +1,56 @@
+{
+  "tolerances": {
+    "quantity": "exact",
+    "unitPricePercent": 2,
+    "deliveryDaysLate": 5
+  },
+  "extractionSchema": {
+    "type": "object",
+    "required": [
+      "poNumber",
+      "supplier",
+      "lines",
+      "confirmedDelivery",
+      "confidence"
+    ],
+    "properties": {
+      "poNumber": {
+        "type": "string"
+      },
+      "supplier": {
+        "type": "string"
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "item",
+            "quantity",
+            "unitPrice"
+          ],
+          "properties": {
+            "item": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "unitPrice": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "confirmedDelivery": {
+        "type": "string",
+        "format": "date"
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

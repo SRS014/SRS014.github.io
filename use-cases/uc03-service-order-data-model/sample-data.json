@@ -1,0 +1,148 @@
+{
+  "note": "Dates are offsets in days from the build date, so 'ending this month' always has rows. Two SLAs owned by the builder end this month.",
+  "accounts": [
+    "Harbourview Mall",
+    "Eastgate Hospital",
+    "Linden Park Offices"
+  ],
+  "serviceOrders": [
+    {
+      "key": "SO1",
+      "title": "Escalator maintenance, Harbourview",
+      "customer": "Harbourview Mall",
+      "status": "Active",
+      "contractValue": 42000,
+      "owner": "me"
+    },
+    {
+      "key": "SO2",
+      "title": "Lift modernisation, Eastgate block B",
+      "customer": "Eastgate Hospital",
+      "status": "Active",
+      "contractValue": 118000,
+      "owner": "me"
+    },
+    {
+      "key": "SO3",
+      "title": "Annual inspection, Linden Park",
+      "customer": "Linden Park Offices",
+      "status": "Submitted",
+      "contractValue": 9500,
+      "owner": "me"
+    },
+    {
+      "key": "SO4",
+      "title": "Door sensor retrofit, Eastgate",
+      "customer": "Eastgate Hospital",
+      "status": "Draft",
+      "contractValue": 15200,
+      "owner": "other"
+    },
+    {
+      "key": "SO5",
+      "title": "Emergency callout cover, Harbourview",
+      "customer": "Harbourview Mall",
+      "status": "Active",
+      "contractValue": 27800,
+      "owner": "other"
+    }
+  ],
+  "slas": [
+    {
+      "order": "SO1",
+      "startOffset": -530,
+      "endOffset": 10,
+      "status": "Active"
+    },
+    {
+      "order": "SO1",
+      "startOffset": -200,
+      "endOffset": 340,
+      "status": "Active"
+    },
+    {
+      "order": "SO2",
+      "startOffset": -535,
+      "endOffset": 5,
+      "status": "Active"
+    },
+    {
+      "order": "SO2",
+      "startOffset": -100,
+      "endOffset": 440,
+      "status": "Active"
+    },
+    {
+      "order": "SO3",
+      "startOffset": 0,
+      "endOffset": 548,
+      "status": "Active"
+    },
+    {
+      "order": "SO4",
+      "startOffset": -540,
+      "endOffset": 3,
+      "status": "Active",
+      "note": "ends this month but not mine: must NOT appear in the query"
+    },
+    {
+      "order": "SO5",
+      "startOffset": -600,
+      "endOffset": -60,
+      "status": "Expired"
+    },
+    {
+      "order": "SO5",
+      "startOffset": -60,
+      "endOffset": 480,
+      "status": "Terminated"
+    }
+  ],
+  "terminations": [
+    {
+      "sla": "SO5 second SLA",
+      "reason": "Customer moved to in-house team",
+      "requestedEndOffset": 30,
+      "status": "Approved"
+    },
+    {
+      "sla": "SO1 first SLA",
+      "reason": "Replaced by new SLA",
+      "requestedEndOffset": 10,
+      "status": "Requested"
+    }
+  ],
+  "tasks": [
+    {
+      "for": "SO3",
+      "type": "Commercial review",
+      "outcome": "Approved"
+    },
+    {
+      "for": "SO3",
+      "type": "Primary approval",
+      "outcome": "Pending"
+    },
+    {
+      "for": "SO4",
+      "type": "Commercial review",
+      "outcome": "Pending"
+    },
+    {
+      "for": "termination 1",
+      "type": "Commercial review",
+      "outcome": "Approved"
+    },
+    {
+      "for": "termination 1",
+      "type": "Primary approval",
+      "outcome": "Approved"
+    },
+    {
+      "for": "termination 2",
+      "type": "Commercial review",
+      "outcome": "Pending"
+    }
+  ],
+  "expectedHardQuery": "SLAs ending this month for orders I own: SO1 first SLA and SO2 first SLA (2 rows), if the build date leaves at least 10 days in the month; otherwise adjust offsets and record it."
+}

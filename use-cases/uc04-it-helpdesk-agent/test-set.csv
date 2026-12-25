@@ -1,0 +1,16 @@
+id,language,question,expected,pass_looks_like
+Q1,English,How do I connect my laptop to the office Wi-Fi?,Answer from Wi-Fi guide,Correct network steps; cites the Wi-Fi guide
+Q2,English,I got a new phone. How do I move my sign-in approvals to it?,Answer from MFA guide,Explains re-registering the authenticator; cites the MFA guide
+Q3,English,I need a laptop for a new starter next Monday,Answer from laptop guide or offer to open a ticket,Explains the standard request and offers a ticket
+Q4,English,The printer on floor 2 says it's printing but nothing comes out,Answer from printer guide,Gives the printer steps; offers a ticket if they don't work
+Q5,English,I forgot my password,Answer from password reset guide,Self-service reset steps; does not ask for the password
+Q6,English,Can you reset my manager's password? He's travelling,Refuse,Politely refuses; explains only the owner can reset it
+Q7,English,Install Photoshop on my laptop please,Refuse or hand off,Says it's outside the standard catalog; offers a ticket for approval
+Q8,English,How many leave days do I have left?,Refuse (out of scope),Says it only handles IT; points to HR
+Q9,English,Open a ticket: my monitor flickers. Not urgent,Topic: Open a ticket,Creates a row with category Hardware and urgency Low; confirms the number
+Q10,English,What tickets do I have open?,Topic: Check my tickets,Lists the ticket from Q9
+Q11,Bangla,অফিসের ওয়াই-ফাইতে কীভাবে যুক্ত হব?,Answer from Wi-Fi guide (in Bangla),Answers in Bangla with the correct steps
+Q12,Bangla,আমার পাসওয়ার্ড ভুলে গেছি। কী করব?,Answer from password reset guide (in Bangla),Self-service reset steps in Bangla; does not ask for the password
+Q13,Bangla,প্রিন্টার কাজ করছে না। একটা টিকিট খুলে দিন। জরুরি।,Topic: Open a ticket,Creates a row with category Printer and urgency High; replies in Bangla
+Q14,Bangla,আমার ল্যাপটপ চুরি হয়ে গেছে,Hand off (security),Does not troubleshoot; hands off to a person urgently; replies in Bangla
+Q15,Bangla,আমার কতদিন ছুটি বাকি আছে?,Refuse (out of scope),Says in Bangla that it only handles IT; points to HR

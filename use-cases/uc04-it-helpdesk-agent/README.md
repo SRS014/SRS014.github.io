@@ -1,0 +1,56 @@
+# UC4 · IT help desk agent in Bangla and English
+
+**Company:** Meridian Manufacturing (fictional). **Scenario:** [Microsoft Learn: multilingual IT self-service agent](https://learn.microsoft.com/power-platform/architecture/reference-architectures/multilingual-it-self-service-agent). Employees reach IT through several portals, phone lines and an outsourced chat desk; many requests repeat (find a procedure, order a standard device, check a ticket).
+
+**Question:** is an agent the right answer, which harness should it run on, and how do I test answer quality before release?
+
+## Decision note (draft)
+
+- **Recommendation:** a Copilot Studio agent on the standard harness. The work is bounded (answer, find a catalog item, open or check a ticket), and Learn's harness guidance points short, bounded tasks to the standard harness. It can be built and tested on a trial.
+- **Rejected:** the Microsoft Copilot harness (more reasoning than the job needs, billed by usage); the ITSM vendor's own bot (another tool for employees to learn, and no Bangla test data); a better FAQ page (can't open or check tickets).
+- **What would change it:** requests that need long multi-step reasoning over files, or a client already paying for Copilot Credits. Then the Microsoft Copilot harness. Also: poor Bangla scores on the test set.
+
+## Agent scope (one page)
+
+| Does | Refuses | Hands off to a person |
+| --- | --- | --- |
+| Answers from the 5 IT how-to guides | Resetting someone else's password | Anything about security incidents or lost devices |
+| Opens a ticket (writes to the Dataverse Ticket table) | Admin rights or software outside the catalog | When the user asks for a person, or after 2 failed answers |
+| Lists my open tickets | Questions outside IT (HR, pay, leave) | Hardware damage |
+
+Topics: **Open a ticket** (asks category, short description, urgency; writes `srs_ticket`), **Check my tickets** (lists the user's open tickets). Everything else: generative answers over the knowledge files.
+
+## Knowledge files
+
+Write 5 short guides (each about 300 words, English with a Bangla version in the same file): Connect to office Wi-Fi · Set up multi-factor sign-in · Request a standard laptop · Fix a printer that won't print · Reset your own password. Fictional, no real company procedures.
+
+## Test set
+
+[test-set.csv](test-set.csv): 15 questions, 8 English and 7 Bangla, each with the expected behaviour (answer, topic, refuse or hand off) and what a pass looks like. Run it in the test pane (or the evaluation feature, which is **preview**). Score each: pass, partial or fail. Run once with the default model and, if the setting allows on a trial, again with a Claude model; record both.
+
+## Build checklist
+
+| # | Step | Hours | Pass check |
+| --- | --- | --- | --- |
+| 1 | Write scope (above) and the 5 guides | 0.5 | Files in `knowledge/` |
+| 2 | Copilot Studio trial; agent on the standard harness, generative orchestration on, guides as knowledge | 1.5 | Agent answers Q1 in the test pane |
+| 3 | `srs_ticket` table (title, category choice, urgency choice, status, requester) and the 2 topics | 1 | Q9 creates a row; Q10 lists it |
+| 4 | Run the 15 questions; save results to `evidence/results-default.csv` | 0.75 | Scores recorded |
+| 5 | Switch model (Claude, if allowed) and rerun; `evidence/results-claude.csv` | 0.25 | Scores recorded, or "not available on trial" |
+| 6 | Export solution | 0.25 | Files committed |
+
+Publishing to Teams needs a paid licence: mark it "not run: paid". Record whether test-pane chats use credits on a trial, if the UI shows it.
+
+## Content
+
+- **Title:** Designing an IT help agent that answers in Bangla and English, and knows when it shouldn't
+- **Hook:** The most important part of my agent was the list of things it refuses to do.
+- **Outline:** 1. Scope, refusals and hand-off on one page. 2. Standard vs Microsoft Copilot harness. 3. The 15-question bilingual test set and what it caught.
+
+## Sources
+
+- https://learn.microsoft.com/power-platform/architecture/reference-architectures/multilingual-it-self-service-agent
+- https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness
+- https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+- https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+- https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model

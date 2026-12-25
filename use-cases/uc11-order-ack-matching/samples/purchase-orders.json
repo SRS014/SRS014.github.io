@@ -1,0 +1,72 @@
+[
+  {
+    "poNumber": "PO-50101",
+    "supplier": "Kestrel Fasteners",
+    "requestedDelivery": "2027-02-10",
+    "lines": [
+      {
+        "item": "M12 anchor bolt",
+        "quantity": 400,
+        "unitPrice": 0.85
+      },
+      {
+        "item": "Guide rail bracket GRB-90",
+        "quantity": 60,
+        "unitPrice": 14.2
+      }
+    ]
+  },
+  {
+    "poNumber": "PO-50102",
+    "supplier": "Altura Cables",
+    "requestedDelivery": "2027-02-14",
+    "lines": [
+      {
+        "item": "Travelling cable 24-core (m)",
+        "quantity": 120,
+        "unitPrice": 9.4
+      }
+    ]
+  },
+  {
+    "poNumber": "PO-50103",
+    "supplier": "Norvik Steel",
+    "requestedDelivery": "2027-02-20",
+    "lines": [
+      {
+        "item": "T89 guide rail 5m",
+        "quantity": 24,
+        "unitPrice": 182.0
+      }
+    ]
+  },
+  {
+    "poNumber": "PO-50104",
+    "supplier": "Kestrel Fasteners",
+    "requestedDelivery": "2027-02-12",
+    "lines": [
+      {
+        "item": "Door hanger roller",
+        "quantity": 80,
+        "unitPrice": 6.75
+      }
+    ]
+  },
+  {
+    "poNumber": "PO-50105",
+    "supplier": "Brightway Electrics",
+    "requestedDelivery": "2027-03-01",
+    "lines": [
+      {
+        "item": "Landing push button",
+        "quantity": 36,
+        "unitPrice": 22.5
+      },
+      {
+        "item": "Car operating panel",
+        "quantity": 2,
+        "unitPrice": 640.0
+      }
+    ]
+  }
+]
