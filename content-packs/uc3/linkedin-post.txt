@@ -1,0 +1,19 @@
+If you can't answer your hardest question with the data model, a screen won't fix it.
+
+I rebuilt a scenario from Microsoft's public reference architecture: service orders, SLAs and termination requests, moving off a custom workflow engine. Fictional company, sample data.
+
+Before any screen, I wrote the schema as a file and let a script build it in Dataverse. Four tables. Three choices mattered:
+
+1. Status is a choice column. A fixed list that drives the process.
+2. Approval steps are their own table. Each has an owner, a date and a comment.
+3. "Expiring" is a view filter, not a stored flag. A filter can't go stale.
+
+The test was one question: which SLAs end this month on orders I own? It returned exactly the 2 rows I expected, and left out the one owned by another team.
+
+What didn't work: the business process flow. Its designer needed a sign-in I couldn't do unattended, and my workaround was rejected twice. It's written up as a fail, not hidden.
+
+I also wrote up the same query on SharePoint lists. The owner sits on the other list, and that's where it gets awkward.
+
+Full write-up in the first comment.
+
+#PowerPlatform #Dataverse #DataModeling #SolutionArchitecture

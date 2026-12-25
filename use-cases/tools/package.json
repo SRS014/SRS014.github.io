@@ -1,0 +1,8 @@
+{
+  "name": "srs-use-case-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build scripts for the architecture use cases. Dataverse Web API with a device-code sign-in; the token cache lives outside the repo.",
+  "dependencies": { "@azure/msal-node": "7.0.0" },
+  "engines": { "node": ">=20" }
+}
