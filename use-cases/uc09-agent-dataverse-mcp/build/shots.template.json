@@ -1,0 +1,14 @@
+[
+  {
+    "name": "01-build",
+    "url": "https://copilotstudio.microsoft.com/environments/${PP_ENV_ID}/agents/${BOT_ID}",
+    "wait": 50000
+  },
+  {
+    "name": "02-preview",
+    "click": [
+      "Preview"
+    ],
+    "wait": 8000
+  }
+]
