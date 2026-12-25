@@ -21,14 +21,14 @@ dev (trial env A) ──export + unpack──▶ GitHub (pull request, readable 
                              target env (trial env B) ◀── import
 ```
 
-Two workflows, written and ready in [workflows/](workflows/):
+The workflows live in the public repo [SRS014/power-platform-alm-template](https://github.com/SRS014/power-platform-alm-template), so this portfolio repo never runs them. Copies are in [workflows/](workflows/) (taken from the template's `fix/export-both` branch):
 
-- **export-unpack.yml** (manual run): exports `SRSServiceOrders` unmanaged from dev, unpacks it into `use-cases/uc07-git-alm/solution/`, and opens a pull request with the diff.
-- **pack-deploy.yml** (on merge to main touching the solution folder, or manual): packs it as managed and imports into the target.
+- **who-am-i.yml** (manual): checks the service principal can sign in to dev.
+- **export-unpack.yml** (manual): exports `SRSServiceOrders` from dev twice (unmanaged and managed), unpacks both into `solution/SRSServiceOrders/` with `solution-type: Both`, and opens a pull request.
+- **pack-deploy.yml** (on merge to main touching `solution/`, or manual): packs as managed and imports into the target.
+- **dependabot.yml**: keeps the pinned action SHAs current.
 
-They use service principal auth. **Secrets to create** (never in the repo): `PP_APP_ID`, `PP_CLIENT_SECRET`, `PP_TENANT_ID`, and variables `PP_DEV_URL`, `PP_TARGET_URL`. The app registration needs an application user in both environments with System Customizer (or System Administrator on a trial).
-
-Copy them to `.github/workflows/` in a **separate public repo** for the template, so this portfolio repo doesn't run them.
+Actions are pinned to commit SHAs. Service principal auth. **Repo secrets** (never in the repo): `PP_APP_ID`, `PP_CLIENT_SECRET`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_TARGET_URL`. The URLs are secrets, not variables, so GitHub masks them in the public run logs. The app registration needs an application user in each environment (System Administrator on a trial).
 
 ## Build checklist
 
@@ -40,7 +40,19 @@ Copy them to `.github/workflows/` in a **separate public repo** for the template
 | 4 | Merge; pack-deploy imports managed into target | 1 | Solution shows as managed in target |
 | 5 | Change one column in dev; export again; read the diff | 0.5 | Diff shows only that column |
 
-**The open question:** the target. One trial per user, so either a managed developer environment on a trial premium licence (not verified) or trial env B after A expires. Record what worked.
+**The open question:** the target. One trial per user, so either a managed developer environment on a trial premium licence (not verified) or trial env B after A expires. What happened: `pac admin create --type Developer` failed with "New Developer environments must be Managed Environments", and pac has no option to make it managed. No second trial was available. So step 4 stops after the pack.
+
+## Results (26 Dec 2026)
+
+| # | Result | Evidence |
+| --- | --- | --- |
+| 1 | **Pass** on the second run. Run 1 failed: I had stored the wrong text as the client secret. | [who-am-i run 2](https://github.com/SRS014/power-platform-alm-template/actions/runs/51855943579) |
+| 2 | **Pass.** Public repo, four secrets (the target URL waits for a target), workflow write permission for pull requests. | [the repo](https://github.com/SRS014/power-platform-alm-template) |
+| 3 | **Pass.** 71 unpacked XML files in [PR #6](https://github.com/SRS014/power-platform-alm-template/pull/6). No environment URL or email address in the files. | [export run 1](https://github.com/SRS014/power-platform-alm-template/actions/runs/51856193803) |
+| 4 | **Not run: no target environment.** The pack half ran locally. First try **failed**: an unmanaged-only export can't pack as managed. Fixed in [PR #8](https://github.com/SRS014/power-platform-alm-template/pull/8) (export both, unpack Both); after that the managed pack passed. Import never ran. | [evidence/pack-managed.log](evidence/pack-managed.log) |
+| 5 | **Pass.** `srs_title` MaxLength 200 to 250 through the Web API. The diff between exports 1 and 2 is one file, two lines (MaxLength and Length). | [evidence/export1-vs-export2.diff](evidence/export1-vs-export2.diff), [compare](https://github.com/SRS014/power-platform-alm-template/compare/export/SRSServiceOrders-1..export/SRSServiceOrders-2) |
+
+The unpacked solution in [solution/](solution/) is from export run 3 (both types). Details in [evidence/build-results.md](evidence/build-results.md).
 
 ## Content
 

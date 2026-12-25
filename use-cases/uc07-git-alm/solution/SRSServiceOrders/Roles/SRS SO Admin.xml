@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{7a5a7ae1-a500-f211-a2d0-6045bd002a84}" name="SRS SO Admin" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>UC5 matrix: everything at organization level on the four tables and accounts.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendAccount" level="Global" />
+    <RolePrivilege name="prvAppendsrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvAppendsrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvAppendsrs_sla" level="Global" />
+    <RolePrivilege name="prvAppendsrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvAppendToAccount" level="Global" />
+    <RolePrivilege name="prvAppendTosrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvAppendTosrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvAppendTosrs_sla" level="Global" />
+    <RolePrivilege name="prvAppendTosrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvAssignsrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvAssignsrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvAssignsrs_sla" level="Global" />
+    <RolePrivilege name="prvAssignsrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvCreateAccount" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvCreatesrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvCreatesrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvCreatesrs_sla" level="Global" />
+    <RolePrivilege name="prvCreatesrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvDeleteAccount" level="Global" />
+    <RolePrivilege name="prvDeletesrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvDeletesrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvDeletesrs_sla" level="Global" />
+    <RolePrivilege name="prvDeletesrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvReadAccount" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadsrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvReadsrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvReadsrs_sla" level="Global" />
+    <RolePrivilege name="prvReadsrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvReadTransactionCurrency" level="Global" />
+    <RolePrivilege name="prvReadUser" level="Global" />
+    <RolePrivilege name="prvSharesrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvSharesrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvSharesrs_sla" level="Global" />
+    <RolePrivilege name="prvSharesrs_terminationrequest" level="Global" />
+    <RolePrivilege name="prvWriteAccount" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+    <RolePrivilege name="prvWritesrs_approvaltask" level="Global" />
+    <RolePrivilege name="prvWritesrs_serviceorder" level="Global" />
+    <RolePrivilege name="prvWritesrs_sla" level="Global" />
+    <RolePrivilege name="prvWritesrs_terminationrequest" level="Global" />
+  </RolePrivileges>
+</Role>

@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{dc4fbb48-c265-40d7-bb4f-92988e78490e}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="false" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{00000123-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" IsUserDefined="1" expanded="true" showlabel="false">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{0000011f-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Termination" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0000011a-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="srs_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="srs_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0000011b-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="srs_sla" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="srs_sla" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0000011c-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="srs_reason" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="srs_reason" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0000011d-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="srs_requestedend" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="srs_requestedend" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0000011e-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="srs_status" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="srs_status" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{00000122-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Approval tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000120-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" rowspan="6" colspan="1" auto="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="tasks" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{00000121-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                          <parameters>
+                            <TargetEntityType>srs_approvaltask</TargetEntityType>
+                            <RelationshipName>srs_terminationrequest_approvaltask_terminationrequest</RelationshipName>
+                            <ViewId>{c1c2f9bb-1944-4df1-be30-884bcb3c878e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RecordsPerPage>5</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

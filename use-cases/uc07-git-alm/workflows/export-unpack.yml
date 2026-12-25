@@ -17,27 +17,39 @@ jobs:
       SOLUTION: ${{ inputs.solution }}
       FOLDER: solution/${{ inputs.solution }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
       - name: Export unmanaged
-        uses: microsoft/powerplatform-actions/export-solution@v1
+        uses: microsoft/powerplatform-actions/export-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
         with:
-          environment-url: ${{ vars.PP_DEV_URL }}
+          environment-url: ${{ secrets.PP_DEV_URL }}
           app-id: ${{ secrets.PP_APP_ID }}
           client-secret: ${{ secrets.PP_CLIENT_SECRET }}
           tenant-id: ${{ secrets.PP_TENANT_ID }}
           solution-name: ${{ env.SOLUTION }}
           solution-output-file: out/${{ env.SOLUTION }}.zip
           managed: false
+      # SolutionPackager can't turn an unmanaged export into a managed one, so export
+      # the managed copy too and unpack both into one folder (Microsoft Learn: SolutionPackager tool).
+      - name: Export managed
+        uses: microsoft/powerplatform-actions/export-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
+        with:
+          environment-url: ${{ secrets.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION }}
+          solution-output-file: out/${{ env.SOLUTION }}_managed.zip
+          managed: true
       - name: Clear the old unpacked copy
         shell: bash
         run: rm -rf "$FOLDER"
       - name: Unpack
-        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        uses: microsoft/powerplatform-actions/unpack-solution@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1
         with:
           solution-file: out/${{ env.SOLUTION }}.zip
           solution-folder: ${{ env.FOLDER }}
-          solution-type: Unmanaged
+          solution-type: Both
       - name: Open pull request
         shell: bash
         env:

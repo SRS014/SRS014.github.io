@@ -1,0 +1,8 @@
+[
+  { "name": "01-repo", "url": "https://github.com/SRS014/power-platform-alm-template", "wait": 6000 },
+  { "name": "02-runs", "url": "https://github.com/SRS014/power-platform-alm-template/actions", "wait": 6000 },
+  { "name": "03-export-run", "url": "https://github.com/SRS014/power-platform-alm-template/actions/runs/51857048381", "wait": 7000 },
+  { "name": "04-export-pr", "url": "https://github.com/SRS014/power-platform-alm-template/pull/9", "wait": 6000 },
+  { "name": "05-column-diff", "url": "https://github.com/SRS014/power-platform-alm-template/compare/export/SRSServiceOrders-1..export/SRSServiceOrders-2", "wait": 8000, "scrollTo": "text=<MaxLength>250</MaxLength>" },
+  { "name": "06-fix-pr", "url": "https://github.com/SRS014/power-platform-alm-template/pull/8/files", "wait": 8000, "scrollTo": "text=Export managed" }
+]
