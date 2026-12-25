@@ -1,29 +1,30 @@
 {
  "name": "SOHANUR RAHMAN SOHAN",
- "summary": "Power Platform Developer and Team Lead with 4+ years of experience building and governing enterprise solutions across Power Apps, Power Automate, Dataverse, Power BI, Microsoft Fabric, and Dynamics 365 F&O. Delivered multiple production applications, dozens of automated cloud flows, and an end-to-end Power Platform governance rollout covering DLP policies and Center of Excellence. Hands-on with ALM on Azure DevOps and AI-driven solutions using Copilot Studio, Copilot Agent Builder, and AI Builder. 11 Microsoft certifications including PL-600, PL-400, AB-100, and DP-600.",
+ "summary": "Power Platform Developer and Team Lead with 4+ years of experience building and governing enterprise solutions across Power Apps, Power Automate, Dataverse, Power BI, Microsoft Fabric, and Dynamics 365 F&O. Delivered multiple production applications, dozens of automated cloud flows, and an end-to-end Power Platform governance rollout covering DLP policies and Center of Excellence. Hands-on with ALM on Azure DevOps and AI-driven solutions using Copilot Studio, Copilot Agent Builder, and AI Builder. {certCount} active certifications, including PL-600, AB-100, PL-400, DP-600 and GitHub Copilot (GH-300).",
  "skills": [
-  [
-   "Power Platform & AI",
-   "Power Apps (Canvas & Model-Driven), Power Apps Code Apps (React / TypeScript), Power Automate (Cloud, Desktop & Business Process Flows), Dataverse, Power BI, Power Pages, Power Fx, Copilot Studio, Copilot Agent Builder, AI Builder"
-  ],
-  [
-   "ALM, Governance, Security & Delivery",
-   "Power Platform ALM, Azure DevOps Pipelines, Managed & Unmanaged Solutions, Environment Strategy, DLP Policies, Center of Excellence (CoE) Starter Kit, Dataverse Security Roles, Microsoft Entra ID, Agile / Scrum, Business Process Automation"
-  ],
-  [
-   "Data & Fabric",
-   "Microsoft Fabric (Lakehouse, Data Factory, OneLake), Power Query (M), DAX, SQL Server, Data Modeling, ETL, Dashboard Design"
-  ],
-  [
-   "Microsoft Ecosystem & Integration",
-   "Dynamics 365 F&O, SharePoint Online, Microsoft 365, Microsoft Teams Integration, Azure, REST APIs, Custom Connectors, F&O Premium Connector, Python, JSON"
-  ]
+  {
+   "label": "Power Platform & AI",
+   "items": "Power Apps (Canvas & Model-Driven), Power Apps Code Apps (React / TypeScript), Power Automate (Cloud, Desktop & Business Process Flows), Dataverse, Power BI, Power Pages, Power Fx, Copilot Studio, Copilot Agent Builder, AI Builder, GitHub Copilot"
+  },
+  {
+   "label": "ALM, Governance, Security & Delivery",
+   "items": "Power Platform ALM, Azure DevOps Pipelines, Managed & Unmanaged Solutions, Environment Strategy, DLP Policies, Center of Excellence (CoE) Starter Kit, Dataverse Security Roles, Microsoft Entra ID, Agile / Scrum, Business Process Automation"
+  },
+  {
+   "label": "Data & Fabric",
+   "items": "Microsoft Fabric (Lakehouse, Data Factory, OneLake), Power Query (M), DAX, SQL Server, Data Modeling, ETL, Dashboard Design"
+  },
+  {
+   "label": "Microsoft Ecosystem & Integration",
+   "items": "Dynamics 365 F&O, SharePoint Online, Microsoft 365, Microsoft Teams Integration, Azure, REST APIs, Custom Connectors, F&O Premium Connector, Python, JSON"
+  }
  ],
  "jobs": [
-  [
-   "Power Platform Developer — Team Lead, Dhaka, Bangladesh",
-   "Jan 2025 – Present",
-   [
+  {
+   "title": "Power Platform Developer — Team Lead",
+   "location": "Dhaka, Bangladesh",
+   "period": "Jan 2025 – Present",
+   "points": [
     "Lead a Power Platform team delivering low-code applications integrated with D365 F&O and Dataverse; mentor 3 junior developers on Power Fx, model-driven design, and testing standards",
     "Partner with stakeholders to translate ambiguous business needs into scalable technical solutions",
     "Built enterprise apps with Power Apps code apps (pro-code) using Dataverse and other Power Platform connectors",
@@ -33,47 +34,34 @@
     "Architected dozens of Power Automate flows for approvals, notifications, and bi-directional data sync between D365 F&O and Dataverse via the Finance & Operations premium connector",
     "Configured security with Entra ID groups, role-based access control, and Dataverse security roles"
    ]
-  ],
-  [
-   "Associate Power Platform Developer, Dhaka, Bangladesh",
-   "May 2023 – Dec 2024",
-   [
+  },
+  {
+   "title": "Associate Power Platform Developer",
+   "location": "Dhaka, Bangladesh",
+   "period": "May 2023 – Dec 2024",
+   "points": [
     "Built multiple Canvas and Model-Driven Power Apps automating request tracking, approvals, and operational workflows, plus dozens of cloud flows integrating SharePoint, Dataverse, and D365 F&O",
     "Modeled Dataverse tables and business rules; built scheduled-refresh Power BI dashboards for operations and finance"
    ]
-  ],
-  [
-   "Junior Data Analyst — Power BI & Data Modeling, Dhaka, Bangladesh",
-   "Nov 2022 – Jun 2023",
-   [
+  },
+  {
+   "title": "Junior Data Analyst — Power BI & Data Modeling",
+   "location": "Dhaka, Bangladesh",
+   "period": "Nov 2022 – Jun 2023",
+   "points": [
     "Designed Power BI dashboards sourced from SQL Server, Dataverse, and Excel for sales, finance, and operations reporting, with star-schema models in Power Query (M) and DAX that improved report performance",
     "Automated approval and alerting logic with Power Automate and embedded reporting in Power Apps"
    ]
-  ],
-  [
-   "Data Analyst Intern — Excel & Power BI, Dhaka, Bangladesh",
-   "May 2022 – Oct 2022",
-   [
+  },
+  {
+   "title": "Data Analyst Intern — Excel & Power BI",
+   "location": "Dhaka, Bangladesh",
+   "period": "May 2022 – Oct 2022",
+   "points": [
     "Cleaned and transformed Excel and CSV datasets and built Power BI dashboards on sales and operational KPIs"
    ]
-  ]
+  }
  ],
- "community": [
-  "Host the monthly Power Platform & AI Adoption Session for Microsoft Power Platform Community Bangladesh; publish articles on LinkedIn and The Fusion Platform blog on Power Platform, D365 F&O integration, Copilot, and AI in low-code.",
-  "<b>Portfolio:</b> srs014.github.io — three published case studies: Canvas Equipment Inspections, Canvas + PCF Rules-Driven Inspections, and Procurement Approvals."
- ],
- "certs": [
-  "<b>Microsoft Certified:</b> AB-100 Agentic AI Business Solutions Architect Expert | PL-600 Power Platform Solution Architect Expert | PL-500 Power Automate RPA Developer Associate | PL-400 Power Platform Developer Associate | PL-300 Power BI Data Analyst Associate | DP-700 Fabric Data Engineer Associate | DP-600 Fabric Analytics Engineer Associate | PL-900 Power Platform Fundamentals | AZ-900 Azure Fundamentals | MB-920 Dynamics 365 Fundamentals (ERP)",
-  "<b>Microsoft 365 Certified:</b> Copilot and Agent Administration Fundamentals (AB-900)",
-  "<b>Additional (SQLBI):</b> Power BI Dashboard Design | Data Modeling for Power BI | DAX Patterns"
- ],
- "education": [
-  [
-   "<b>B.Sc. in Computer Science and Engineering</b>, Varendra University, Rajshahi. CGPA: 3.78 / 4.00",
-   "2017 – 2021"
-  ]
- ],
- "languages": "<b>Languages:</b> English (Professional Working) | Bengali (Native)",
  "earlier": [
   {
    "org": "Pythonista Planet",
@@ -91,5 +79,21 @@
     "Completed projects in data science, machine learning and analytics with Python."
    ]
   }
- ]
+ ],
+ "community": [
+  "Host the monthly Power Platform & AI Adoption Session for Microsoft Power Platform Community Bangladesh; publish articles on LinkedIn and on my site about Power Platform, D365 F&O integration, Copilot, and AI in low-code.",
+  "Portfolio: srs014.github.io, with published case studies and reference builds on Power Apps, Copilot Studio agents and Dataverse."
+ ],
+ "extraCertLines": [
+  "Additional (SQLBI): Power BI Dashboard Design | Data Modeling for Power BI | DAX Patterns"
+ ],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Science and Engineering",
+   "school": "Varendra University, Rajshahi",
+   "details": "CGPA: 3.78 / 4.00",
+   "period": "2017 – 2021"
+  }
+ ],
+ "languages": "English (Professional Working) | Bengali (Native)"
 }

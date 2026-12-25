@@ -170,3 +170,142 @@ collections:
       - { name: summary, label: Summary, widget: text, hint: "20 to 240 characters." }
       - { name: draft, label: Draft (not published), widget: boolean, default: true }
       - { name: body, label: Digest, widget: markdown }
+
+  # ---- Site content: data files that drive several pages. Save = the site rebuilds itself. ----
+  - name: site
+    label: Site content
+    files:
+      - name: certifications
+        label: Certifications
+        file: src/data/certifications.json
+        description: "New certification? Add it under Active. Expired ones move to Previously held by themselves. The resume updates too."
+        fields:
+          - name: active
+            label: Active certifications
+            label_singular: certification
+            widget: list
+            summary: "{{fields.exam}} · {{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string, hint: "As on the certificate, e.g. Microsoft Certified: Power Platform Developer Associate" }
+              - { name: exam, label: Exam code, widget: string, hint: "e.g. PL-400 or GH-300" }
+              - { name: level, label: Level, widget: select, options: [Expert, Associate, Specialty, Fundamentals] }
+              - { name: issuer, label: Issuer, widget: string, default: Microsoft, hint: "Microsoft, GitHub, ..." }
+              - { name: earned, label: Earned, widget: string, pattern: ['^\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$', "Write it like 24 December 2026"] }
+              - { name: expires, label: Valid until, widget: string, required: false, hint: "Like 24 December 2027. Leave empty if it doesn't expire." }
+              - { name: verifier, label: Verify on, widget: select, options: ["Microsoft Learn", "Credly", "Other"], default: "Microsoft Learn" }
+              - { name: url, label: Verification link, widget: string, hint: "Microsoft Learn: Credentials > the certification > Share > Copy link" }
+          - name: previous
+            label: Previously held (expired)
+            label_singular: expired certification
+            widget: list
+            summary: "{{fields.exam}} · {{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: exam, label: Exam code, widget: string }
+              - { name: level, label: Level, widget: select, options: [Expert, Associate, Specialty, Fundamentals] }
+              - { name: issuer, label: Issuer, widget: string, default: Microsoft }
+              - { name: earned, label: Earned, widget: string }
+              - { name: expired, label: Expired on, widget: string }
+              - { name: verifier, label: Verify on, widget: select, options: ["Microsoft Learn", "Credly", "Other"] }
+              - { name: url, label: Verification link, widget: string }
+          - name: otherCredentials
+            label: Other certificates (courses and programmes)
+            label_singular: certificate
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.issuer}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: issuer, label: Given by, widget: string }
+              - { name: earned, label: Earned, widget: string, hint: "Like 24 December 2026" }
+              - { name: url, label: Certificate link, widget: string, required: false }
+              - { name: notes, label: Short note, widget: string, required: false }
+          - name: appliedSkills
+            label: Applied Skills
+            label_singular: Applied Skill
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: earned, label: Earned, widget: string }
+              - { name: verifier, label: Verify on, widget: string, default: "Microsoft Learn" }
+              - { name: url, label: Verification link, widget: string }
+          - name: training
+            label: Training
+            label_singular: provider
+            widget: list
+            summary: "{{fields.provider}}"
+            fields:
+              - { name: provider, label: Provider, widget: string }
+              - { name: courses, label: Courses, widget: list, field: { name: course, label: Course, widget: string } }
+
+      - name: now
+        label: Working on now (home page)
+        file: src/data/now.json
+        fields:
+          - { name: updated, label: Updated, widget: string, hint: "Month and year, e.g. January 2027" }
+          - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: string } }
+
+      - name: community
+        label: Community I run
+        file: src/data/community.json
+        fields:
+          - { name: name, label: Community name, widget: string }
+          - { name: role, label: My role, widget: string }
+          - { name: members, label: Members, widget: string, hint: "e.g. 150+" }
+          - { name: summary, label: Summary, widget: text }
+          - { name: activities, label: What we do, widget: list, field: { name: activity, label: Activity, widget: string } }
+          - name: channels
+            label: Join buttons
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Button text, widget: string }
+              - { name: url, label: Link, widget: string }
+          - { name: joinNote, label: Note under the buttons, widget: string }
+
+      - name: resume
+        label: Resume and experience
+        file: src/data/resume.json
+        description: "Feeds /resume/, /experience/ and the downloadable PDF. Your phone number is never stored here."
+        fields:
+          - { name: name, label: Name on the resume, widget: string }
+          - { name: summary, label: Professional summary, widget: text, hint: "{certCount} is replaced with your number of active certifications." }
+          - name: skills
+            label: Skills
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Group, widget: string }
+              - { name: items, label: Skills, widget: text }
+          - name: jobs
+            label: Jobs (newest first)
+            label_singular: job
+            widget: list
+            summary: "{{fields.title}} · {{fields.period}}"
+            fields:
+              - { name: title, label: Job title, widget: string }
+              - { name: location, label: Location, widget: string }
+              - { name: period, label: Period, widget: string, hint: "e.g. Jan 2025 – Present" }
+              - { name: points, label: What I did, widget: list, field: { name: point, label: Point, widget: text } }
+          - name: earlier
+            label: Earlier roles (Experience page only)
+            widget: list
+            summary: "{{fields.title}} · {{fields.org}}"
+            fields:
+              - { name: org, label: Organisation, widget: string }
+              - { name: title, label: Role, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: points, label: What I did, widget: list, field: { name: point, label: Point, widget: text } }
+          - { name: community, label: Community lines, widget: list, field: { name: line, label: Line, widget: text } }
+          - { name: extraCertLines, label: Extra certification lines, widget: list, required: false, hint: "Certifications come from Site content > Certifications. Use this only for extras, like Label: text", field: { name: line, label: Line, widget: string } }
+          - name: education
+            label: Education
+            widget: list
+            summary: "{{fields.degree}}"
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string }
+              - { name: details, label: Details, widget: string, required: false }
+              - { name: period, label: Period, widget: string }
+          - { name: languages, label: Languages, widget: string }

@@ -15,7 +15,9 @@ const full = flag === "--private";
 import { readFileSync as rf } from "node:fs";
 const J = JSON.parse(rf(new URL("../src/data/resume.json", import.meta.url), "utf8"));
 // Public copy shows the site designation ("Power Platform Developer"); the private copy keeps the exact job title.
-const pub = (t) => (full ? t : t.replace(" — Team Lead", "").replace("Developer and Team Lead", "Developer"));
+const { certLines, publicTitle, publicSummary, fillSummary } = await import("../src/lib/resume-view.mjs");
+const C = JSON.parse(rf(new URL("../src/data/certifications.json", import.meta.url), "utf8"));
+const pub = (t) => (full ? t : publicSummary(publicTitle(t)));
 // The phone number stays out of this public repo: it is read from resume.private.json (git-ignored), only for --private.
 let phone;
 if (full) {
@@ -24,8 +26,9 @@ if (full) {
 }
 const R = {
   ...J,
-  summary: pub(J.summary),
-  jobs: J.jobs.map(([t, d, b]) => [pub(t), d, b]),
+  summary: pub(fillSummary(J.summary, C)),
+  jobs: J.jobs.map((j) => [pub(j.title) + (j.location ? `, ${j.location}` : ""), j.period, j.points]),
+  certs: certLines(C, J.extraCertLines),
   contact: [
     ["Dhaka, Bangladesh", ...(full ? [phone] : []), "srsohan014@gmail.com"].join(" | "),
     "linkedin.com/in/srsohan014 | github.com/SRS014 | srs014.github.io",
@@ -55,11 +58,11 @@ ul { margin: 1px 0 0 14px; padding: 0 } li { margin: 0 0 .5px }
 <h1>${R.name}</h1>
 ${R.contact.map((l) => `<p class="c">${esc(l)}</p>`).join("")}
 <h2>Professional Summary</h2><p>${esc(R.summary)}</p>
-<h2>Core Technical Skills</h2>${R.skills.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
+<h2>Core Technical Skills</h2>${R.skills.map((s) => `<p><b>${esc(s.label)}:</b> ${esc(s.items)}</p>`).join("")}
 <h2>Professional Experience</h2>${R.jobs.map(([t, d, b]) => `<div class="row"><span>${esc(t)}</span><span class="d">${esc(d)}</span></div><ul>${b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
-<h2>Community &amp; Thought Leadership</h2>${R.community.map((x) => `<p>${x.startsWith("<b>") ? x.replace(/&/g, "&amp;") : esc(x)}</p>`).join("")}
-<h2>Certifications</h2>${R.certs.map((x) => `<p>${x.replace(/&/g, "&amp;")}</p>`).join("")}
-<h2>Education</h2>${R.education.map(([t, d]) => `<div class="row" style="font-weight:400"><span>${t}</span><span class="d">${d}</span></div>`).join("")}<p>${R.languages}</p>
+<h2>Community &amp; Thought Leadership</h2>${R.community.map((x) => `<p>${esc(x).replace(/^(Portfolio:)/, "<b>$1</b>")}</p>`).join("")}
+<h2>Certifications</h2>${R.certs.map((l) => `<p>${l.label ? `<b>${esc(l.label)}:</b> ` : ""}${esc(l.text)}</p>`).join("")}
+<h2>Education</h2>${R.education.map((e) => `<div class="row" style="font-weight:400"><span><b>${esc(e.degree)}</b>, ${esc(e.school)}${e.details ? `. ${esc(e.details)}` : ""}</span><span class="d">${esc(e.period)}</span></div>`).join("")}<p><b>Languages:</b> ${esc(R.languages)}</p>
 </body></html>`;
 
 let chromium;
