@@ -1,0 +1,22 @@
+@page { size: A4; margin: 16mm 16mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+h1 { font-family: Manrope, Inter, Arial, sans-serif; font-size: 20pt; margin: 0 0 2mm; color: #0B5F7E; letter-spacing: -0.01em; }
+h2 { font-family: Manrope, Inter, Arial, sans-serif; font-size: 12.5pt; color: #0B5F7E; margin: 6mm 0 2mm; border-bottom: 1.5px solid #209CCB; padding-bottom: 1mm; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+li { margin: 0 0 0.8mm; }
+.meta { color: #5b6675; font-size: 9pt; margin-bottom: 4mm; }
+.band { height: 3px; background: linear-gradient(90deg, #0B5F7E, #209CCB, #742774, #E3008C); margin: 0 0 5mm; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 9.3pt; break-inside: avoid; }
+th, td { border: 1px solid #cfd8e3; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+th { background: #eef5f9; color: #0B5F7E; font-weight: 600; }
+.rec { border-left: 4px solid #0B5F7E; background: #f2f8fb; padding: 3mm 4mm; margin: 2mm 0 3mm; break-inside: avoid; }
+.rec p:last-child { margin: 0; }
+.note { color: #5b6675; font-size: 8.6pt; }
+.sign td { height: 11mm; }
+.q { margin-bottom: 3mm; break-inside: avoid; }
+.q b { color: #0B5F7E; }
+.lines { border-bottom: 1px dotted #9aa7b6; height: 6mm; }
+footer { margin-top: 6mm; color: #5b6675; font-size: 8pt; border-top: 1px solid #cfd8e3; padding-top: 2mm; }

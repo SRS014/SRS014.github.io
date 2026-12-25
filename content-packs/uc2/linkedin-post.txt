@@ -1,0 +1,18 @@
+The best automation decision I made this month happened before I opened Power Automate.
+
+The scenario (from Microsoft's public reference architecture): a utility gets 100+ bill copy requests a day. Each takes a rep 10 to 30 minutes in a bank-provided web app.
+
+The easy answer is "build a bot". But the app has no API, so the bot would click through screens. That's a business decision, not a technical one.
+
+So I wrote the paperwork a client actually signs:
+
+1. A one-page discovery guide. 45 minutes, 5 sections, one rule: don't suggest a tool during the call.
+2. Ten requirements: 5 about what it does, 5 about how it behaves.
+3. A two-page options memo with 3 options, one of them not Power Platform at all.
+
+My recommendation: automate the screens now as a bridge, and push the bank for an API.
+The one thing that would change it: an API date within a quarter.
+
+Both templates are free on my site. Link in the first comment.
+
+#PowerPlatform #PowerAutomate #SolutionArchitecture #RPA #Requirements
