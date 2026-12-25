@@ -1,0 +1,5 @@
+[
+  { "name": "01-home-harness", "url": "https://copilotstudio.microsoft.com/environments/${PP_ENV_ID}/home", "wait": 25000},
+  { "name": "02-standard-licence", "click": ["Explore what else is possible with agents"], "wait": 9000 },
+  { "name": "03-ticket-table", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_ticket", "wait": 30000 }
+]

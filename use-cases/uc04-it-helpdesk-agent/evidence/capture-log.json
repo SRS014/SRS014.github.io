@@ -1,0 +1,26 @@
+[
+  {
+    "name": "01-home-harness",
+    "status": "captured",
+    "start": 0,
+    "end": 25.774,
+    "title": "Home"
+  },
+  {
+    "name": "02-standard-licence",
+    "status": "captured",
+    "start": 25.776,
+    "end": 37.556,
+    "title": "Home"
+  },
+  {
+    "name": "03-ticket-table",
+    "status": "captured",
+    "start": 37.558,
+    "end": 68.125,
+    "title": "Power Apps | Tables | Ticket"
+  },
+  {
+    "video": "C:\\Users\\hp\\AppData\\Local\\Temp\\claude\\s\\650223147125\\scratchpad\\uc4\\cap\\_video\\page@8336590ab268cf6bf1157c64764253c3.webm"
+  }
+]
