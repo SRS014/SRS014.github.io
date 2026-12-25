@@ -154,6 +154,10 @@ To prove any of it, I'd compare the time from finding a problem to the approver'
 - A4 and A5 weren't built. Code app offline support isn't documented on Microsoft Learn, and native apps are a preview feature that [Microsoft says isn't meant for production](https://learn.microsoft.com/power-apps/mobile/native-apps/overview).
 - No prices are quoted. Licensing for offline wasn't verified.
 
+## Status: closed
+
+I closed this build on 26 December 2026 without the phone retest. The trial environment ends in early January, and the decision this case study set out to make was already clear: offline capture belongs in Dataverse, not Forms. The open phone finding above stays open and is reported as it is.
+
 ## What I'd improve
 
 - Find out why the phone's request didn't reach the environment: turn on auditing, repeat the test, and compare the phone's environment with the server.
