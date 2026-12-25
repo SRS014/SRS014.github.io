@@ -1,0 +1,9 @@
+function outputs: 15,29,43,57,71,85,100,114,128,142
+{"mode":"fx","run":1,"tag":"fx-run1","ms":12268,"requests":10,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:28:43.689Z"}
+{"mode":"replay","run":1,"tag":"replay-run1","ms":110745,"requests":323,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:30:43.918Z"}
+function outputs: 15,29,43,57,71,85,100,114,128,142
+{"mode":"fx","run":2,"tag":"fx-run2","ms":12745,"requests":10,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:31:07.844Z"}
+{"mode":"replay","run":2,"tag":"replay-run2","ms":109543,"requests":323,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:33:07.467Z"}
+function outputs: 15,29,43,57,71,85,100,114,128,142
+{"mode":"fx","run":3,"tag":"fx-run3","ms":12790,"requests":10,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:33:31.548Z"}
+{"mode":"replay","run":3,"tag":"replay-run3","ms":92102,"requests":323,"assignments":142,"expected":142,"unassigned":28,"skillMatches":true,"sameTaskSet":true,"result":"pass","at":"2026-12-25T21:35:14.027Z"}

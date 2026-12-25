@@ -1,0 +1,12 @@
+{
+  "fxexpression": {
+    "@uniquename": "srs_AllocateLocation",
+    "category": "0",
+    "context": "{\"Tables\":[\"srs_worktask\",\"srs_location\",\"srs_resource\",\"srs_assignment\"],\"CustomApis\":[],\"ConnectionReferences\":[],\"TabularConnectionReferences\":[],\"ActionConnectorConnectionReferences\":[]}",
+    "iscustomizable": "1",
+    "name": "AllocateLocation",
+    "parameters": "{\"InputParameter\":[{\"type\":10,\"name\":\"LocationName\",\"required\":true,\"entityLogicalName\":null},{\"type\":10,\"name\":\"RunTag\",\"required\":true,\"entityLogicalName\":null}],\"OutputParameter\":[{\"type\":7,\"name\":\"Assigned\",\"required\":true,\"entityLogicalName\":null}]}",
+    "statecode": "0",
+    "statuscode": "1"
+  }
+}

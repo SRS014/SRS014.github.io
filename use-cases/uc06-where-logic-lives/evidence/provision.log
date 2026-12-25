@@ -1,0 +1,19 @@
+Connected.
++ solution SRSAllocation
++ table srs_resource
+  + srs_resource.srs_skill
++ table srs_location
++ table srs_worktask
+  + srs_worktask.srs_requiredskill
+  + srs_worktask.srs_hours
++ table srs_assignment
+  + srs_assignment.srs_hours
+  + srs_assignment.srs_run
++ relationship srs_location_worktask
++ relationship srs_resource_assignment
++ relationship srs_worktask_assignment
+Published.
++ 20 resources
++ 10 locations
++ 170 work tasks
+{ resources: 20, locations: 10, worktasks: 170, assignments: 0 } PASS

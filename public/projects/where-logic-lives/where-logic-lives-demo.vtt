@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.516
+The SRSAllocation solution: four tables and the AllocateLocation function. Saving the function also created a custom API.
+
+2
+00:00:12.516 --> 00:00:15.166
+A plain canvas app with two buttons. Both do the same allocation for all 170 tasks.
+
+3
+00:00:15.166 --> 00:00:32.787
+Nested ForAll: one Filter and one Patch per task, sent from the app. Shown at 3x speed.
+
+4
+00:00:32.787 --> 00:00:34.287
+52 seconds for 142 assignments in this recorded run.
+
+5
+00:00:33.789 --> 00:00:37.853
+Dataverse function: the app calls it once per location, 10 calls in all.
+
+6
+00:00:37.853 --> 00:00:39.353
+12 seconds, same 142 assignments. Trial environment timings, not production numbers.
+

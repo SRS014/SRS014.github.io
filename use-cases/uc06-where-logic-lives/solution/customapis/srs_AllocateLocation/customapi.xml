@@ -1,0 +1,21 @@
+<customapi uniquename="srs_AllocateLocation">
+  <allowedcustomprocessingsteptype>1</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="UC6: assigns the first resource with the matching skill to every task at one location, server-side, in one call.">
+    <label description="UC6: assigns the first resource with the matching skill to every task at one location, server-side, in one call." languagecode="1033" />
+  </description>
+  <displayname default="AllocateLocation">
+    <label description="AllocateLocation" languagecode="1033" />
+  </displayname>
+  <fxexpressionid>
+    <uniquename>srs_AllocateLocation</uniquename>
+  </fxexpressionid>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>AllocateLocation</name>
+  <plugintypeid>
+    <plugintypeexportkey>462b3e8f-beb4-4981-9b87-a60c2162a9f7</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>
