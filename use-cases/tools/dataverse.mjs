@@ -4,7 +4,7 @@
 //
 //   DATAVERSE_URL=https://yourorg.crm.dynamics.com node <script>.mjs
 import { PublicClientApplication } from "@azure/msal-node";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -27,8 +27,10 @@ const cachePlugin = {
   },
   async afterCacheAccess(ctx) {
     if (!ctx.cacheHasChanged) return;
-    mkdirSync(dirname(CACHE_FILE), { recursive: true });
-    writeFileSync(CACHE_FILE, ctx.tokenCache.serialize());
+    // Owner-only permissions (mode applies on creation, so tighten an existing file first).
+    mkdirSync(dirname(CACHE_FILE), { recursive: true, mode: 0o700 });
+    if (existsSync(CACHE_FILE)) chmodSync(CACHE_FILE, 0o600);
+    writeFileSync(CACHE_FILE, ctx.tokenCache.serialize(), { mode: 0o600 });
   },
 };
 
