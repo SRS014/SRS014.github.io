@@ -1,0 +1,24 @@
+The safest access change is the one a Dataverse admin never has to make.
+
+I built an access model for a fictional company on Dataverse, following Microsoft's reference architecture: Entra security groups, mapped to teams, holding the roles. No role on a person.
+
+What I did:
+
+1. Wrote an access matrix first. One row per table, one column per persona.
+2. Turned it into 3 roles on 3 teams.
+3. Put contract value behind column security. Requesters never see it.
+
+The one setting that matters: Member's privilege inheritance. Set it to "Direct User (Basic) access level and Team privileges", or a requester's own orders quietly disappear.
+
+Then I tested it with a second user, through the Web API:
+As requester: saw only their own order, no contract value.
+As approver: saw all 6 orders, with values.
+Removed: refused 0.4 seconds later.
+
+The best moment was a failure. My first test had the requester send a contract value on create. Column security blocked it. The rule was right, my test was wrong.
+
+What I couldn't test: the Entra groups themselves. My sign-in could read groups, not create them. That half is next.
+
+Write-up in the first comment.
+
+#PowerPlatform #Dataverse #MicrosoftEntra #Security #SolutionArchitecture

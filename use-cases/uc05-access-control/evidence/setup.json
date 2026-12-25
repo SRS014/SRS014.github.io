@@ -1,0 +1,21 @@
+{
+  "ranAt": "2026-12-25T20:59:45.646Z",
+  "roles": [
+    "SRS SO Requester",
+    "SRS SO Approver",
+    "SRS SO Admin"
+  ],
+  "teams": [
+    "SO Requesters",
+    "SO Approvers",
+    "SO Admins"
+  ],
+  "teamType": "Owner team (stand-in)",
+  "columnSecurity": {
+    "column": "srs_contractvalue",
+    "profiles": {
+      "Contract value readers": "SO Approvers: read",
+      "Contract value editors": "SO Admins: read, update, create"
+    }
+  }
+}

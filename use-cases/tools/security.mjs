@@ -6,7 +6,12 @@ export async function rootBusinessUnit(api) {
 }
 
 // privileges: [{ name: "prvReadsrs_serviceorder", depth: "user" | "bu" | "deep" | "org" }]
-export async function ensureRole(api, { name, description, privileges, solution }) {
+const rank = { user: 1, bu: 2, deep: 3, org: 4 };
+export async function ensureRole(api, { name, description, privileges: input, solution }) {
+  // One entry per privilege, keeping the deepest access level asked for.
+  const byName = new Map();
+  for (const p of input) if (!byName.has(p.name) || rank[p.depth] > rank[byName.get(p.name).depth]) byName.set(p.name, p);
+  const privileges = [...byName.values()];
   const bu = await rootBusinessUnit(api);
   let role = (await api("GET", `roles?$select=roleid&$filter=name eq '${name}' and _businessunitid_value eq ${bu}`)).value[0];
   if (!role) {

@@ -106,7 +106,7 @@ Everything below ran on 26 December 2026 in a Dataverse trial environment. The e
 | 6 | Hard query, view and Web API | Pass: 2 rows, the 2 expected, in FetchXML and OData. The order owned by the team was left out | `query-result.json` |
 | 7 | Same query on SharePoint lists | Written up, not built (as planned) | `sharepoint-note.md` |
 | 8 | Export and unpack | Pass, after taking the draft process flow out of the solution | `solution/` |
-| — | Does auditing work in a trial? | Yes. Two update rows appeared, but not in the first read 5 seconds after the change | `audit-check.json` |
+| Extra | Does auditing work in a trial? | Yes. Two update rows appeared, but not in the first read 5 seconds after the change | `audit-check.json` |
 
 Two things I changed and wrote down:
 

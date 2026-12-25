@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{3c837591-deda-4fea-a4d5-1b57595dfaa0}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="srs_ordernumber" select="1" icon="1" preview="1">
+        <row name="result" id="srs_serviceorderid">
+          <cell name="srs_ordernumber" width="150" />
+          <cell name="srs_title" width="150" />
+          <cell name="srs_customer" width="150" />
+          <cell name="srs_status" width="150" />
+          <cell name="srs_contractvalue" width="150" />
+          <cell name="ownerid" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="srs_serviceorder">
+          <attribute name="srs_ordernumber" />
+          <attribute name="srs_title" />
+          <attribute name="srs_customer" />
+          <attribute name="srs_status" />
+          <attribute name="srs_contractvalue" />
+          <attribute name="ownerid" />
+          <attribute name="srs_serviceorderid" />
+          <order attribute="srs_ordernumber" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Service orders" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
