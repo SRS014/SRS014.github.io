@@ -51,7 +51,7 @@ Record whether test-pane MCP calls use credits on a trial, if the UI shows it. D
 
 | # | Result |
 | --- | --- |
-| 1 | **Pass on the second try.** Agent "Corvane Service Desk" with the Dataverse MCP server, end user authentication, 4 of 17 tools on. The first trim didn't survive a reload; the second did, and the export shows `allowedTools`. |
+| 1 | **Pass on the second try**, but on the **Microsoft Copilot harness**, not the standard harness planned above (the new experience's default). Agent "Corvane Service Desk" with the Dataverse MCP server, end user authentication, 4 of 17 tools on. The first trim didn't survive a reload; the second did, and the export shows `allowedTools`. |
 | 2 | **Not run: paid.** "This agent can't respond because its environment is out of Copilot Credits." Tenant has 0 credits and no billing plan. |
 | 3 | **Not run: paid.** Same block; Dataverse knowledge also needs Dataverse search, which adds capacity cost. |
 | 4 | **Agent test not run.** Stand-in **passed**: the same three asks as Web API calls impersonating the UC5 test user. Row security held. |

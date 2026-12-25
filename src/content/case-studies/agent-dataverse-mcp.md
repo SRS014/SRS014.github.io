@@ -39,7 +39,7 @@ The first question only reads. The second one writes a record. Once an agent can
 
 ## What was built
 
-- **An agent, Corvane Service Desk,** in Copilot Studio's new authoring experience. Its instructions name the three tables and the columns to use, tell it to answer only from the tools, and forbid updates, deletes and table changes.
+- **An agent, Corvane Service Desk,** in Copilot Studio's new authoring experience, which builds on the **Microsoft Copilot harness**. I'd planned the standard harness and only noticed afterwards: the agent has Skills and Memory settings, which Learn lists as Copilot harness features, and its exported configuration names a Copilot recognizer. Its instructions name the three tables and the columns to use, tell it to answer only from the tools, and forbid updates, deletes and table changes.
 - **One tool: the Dataverse MCP server.** It's in Copilot Studio's MCP catalogue. Adding it created a Dataverse connection. Authentication is set to the end user, so the tool runs as whoever is chatting.
 - **A trimmed tool list.** The server offers 17 tools. I left four on: `read_query`, `describe`, `search` (which searches table definitions) and `create_record`. The other 13, including update, delete, the table tools, custom API calls and file transfer, are off.
 - **Defaults removed.** A new agent starts with the Work IQ tool and a "Search all websites" knowledge source. Neither belongs here.
@@ -125,6 +125,7 @@ Expected, not measured:
 - **The knowledge-only comparison wasn't built.**
 - **The first tool trim didn't save,** with no error. I don't know why. The second, with a longer wait before saving, did.
 - **`search_data` wasn't offered.** Learn says it only appears when Dataverse search is on. It isn't here.
+- **It's on the Microsoft Copilot harness, not the standard harness I planned.** The new experience creates Copilot harness agents unless you open the classic experience first. Learn says Copilot harness agents use usage-based Copilot Credits and that, for simple work, it "may introduce unnecessary reasoning, latency, and Copilot Credit consumption". For three short questions, the standard harness is the better fit.
 - **The agent was made outside a solution,** so its names use the default publisher prefix. I added it to a solution afterwards.
 - **The tool list might change.** Learn notes that the server's tools were renamed once already, and that allow-lists by name need reviewing when that happens.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
@@ -133,12 +134,12 @@ Expected, not measured:
 
 - Get credits, run the three questions as me and as the requester, and record the tool calls in debug mode.
 - Build the knowledge-only agent and ask it the same three questions.
-- Create the agent inside the solution from the start, so it uses the `srs` prefix and moves with the tables.
+- Rebuild it on the standard harness from the classic experience, inside the solution from the start, so it uses the `srs` prefix and moves with the tables.
 - Add a check to the export pull request that fails if `allowedTools` is missing or grows.
 
 ## Tools used
 
-Copilot Studio (new authoring experience), the Dataverse MCP server, Dataverse and its Web API for the security check, Power Platform CLI (`pac`) for the export, Claude Code, and Playwright to drive the browser and take the screen captures.
+Copilot Studio (new authoring experience, Microsoft Copilot harness), the Dataverse MCP server, Dataverse and its Web API for the security check, Power Platform CLI (`pac`) for the export, Claude Code, and Playwright to drive the browser and take the screen captures.
 
 ## Planning something similar?
 

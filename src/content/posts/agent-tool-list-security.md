@@ -52,6 +52,8 @@ I clicked Done, then Save. "Your agent has been saved." Then I reloaded the page
 
 No error. Just a save message and a setting that didn't stick. The second time I waited longer before saving, and it held. When I exported the agent's solution afterwards, the tool definition had a new line: `allowedTools: [read_query, create_record, search, describe]`. The export from before the second save didn't have it. That agent would have shipped with delete switched on.
 
+One more thing I only noticed later: the new Copilot Studio experience had put the agent on the Microsoft Copilot harness, the heavier one built for long, reasoning-heavy work. For three short questions I'd meant the standard harness. That's a setting worth checking before you start, not after.
+
 Then I asked my first question, and got this: "This agent can't respond because its environment is out of Copilot Credits."
 
 The trial tenant had no credits and no billing plan. Getting them means buying them or linking an Azure subscription, and I don't spend money on these builds. So the agent is built, trimmed and secured, and it has never answered a question.

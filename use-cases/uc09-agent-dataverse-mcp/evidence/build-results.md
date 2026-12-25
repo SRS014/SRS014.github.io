@@ -1,6 +1,6 @@
 # UC9 build results
 
-Built 26 Dec 2026 (Asia/Dhaka) in the Northlift Trial environment, using the UC3 tables and the UC5 roles and test user. The agent was built in the new Copilot Studio authoring experience.
+Built 26 Dec 2026 (Asia/Dhaka) in the Northlift Trial environment, using the UC3 tables and the UC5 roles and test user. The agent was built in the new Copilot Studio authoring experience, which creates agents on the **Microsoft Copilot harness**, not the standard harness the README planned. I noticed afterwards: the agent has Skills, Memory and Computer use settings (Copilot harness features in Learn's harness comparison), and `configuration.json` names `CLICopilotRecognizer`. Learn: standard harness agents are created from the classic experience.
 
 ## What was built
 
