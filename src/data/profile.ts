@@ -335,7 +335,7 @@ export const projects: Project[] = [
   },
 ];
 
-// Published posts on The Fusion Platform (from the blog archive). Add new posts at the top.
+// Older posts that still live on the earlier WordPress blog (thefusionplatform.wordpress.com). New posts go in src/content/posts via /admin/.
 export const writing = [
   {
     title: "When to Use Code Components in Canvas Apps",

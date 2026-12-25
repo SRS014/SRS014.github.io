@@ -78,7 +78,7 @@ const codeParts = (s: string) => s.split("`").map((text, i) => ({ text, code: i 
             {related && <li><a href={`/projects/${related.slug}/`}>{related.title}</a></li>}
             {p.blog
               ? <li>Blog post: <a href={p.blog.url}>{p.blog.title}</a></li>
-              : <li>Blog post: coming soon on <a href={site.links.blog}>The Fusion Platform</a></li>}
+              : <li>Blog post: coming soon</li>}
           </ul>
         </div>
       </aside>
