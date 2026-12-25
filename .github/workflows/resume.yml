@@ -1,0 +1,42 @@
+# Rebuilds public/resume.pdf whenever the resume or certifications data changes (for example after an edit in /admin/),
+# commits it, then starts the site deploy so the new PDF goes live. The application copy with the phone number is
+# never built here: run `node scripts/make-resume.mjs <file> --private` on your own machine for that.
+name: Rebuild resume PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/resume.json
+      - src/data/certifications.json
+      - src/lib/resume-view.mjs
+      - scripts/make-resume.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: resume-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/make-resume.mjs public/resume.pdf
+      - name: Commit the PDF if it changed
+        run: |
+          if git diff --quiet -- public/resume.pdf; then echo "PDF unchanged"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Rebuild resume PDF" -- public/resume.pdf
+          git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

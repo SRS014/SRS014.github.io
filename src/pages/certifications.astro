@@ -7,19 +7,21 @@ const certifications = getCredentials();
 const badge = {
   Expert: "/images/badges/expert.svg",
   Associate: "/images/badges/associate.svg",
+  Specialty: "/images/badges/specialty.svg",
   Fundamentals: "/images/badges/fundamentals.svg",
 };
+const time = (d: string) => { const t = Date.parse(d); return Number.isNaN(t) ? 0 : t; };
 const activeByLevel = certLevels
-  .map((level) => ({ level, items: certifications.active.filter((c) => c.level === level) }))
+  .map((level) => ({ level, items: certifications.active.filter((c) => c.level === level).sort((a, b) => time(b.earned) - time(a.earned)) }))
   .filter((g) => g.items.length);
 const id = (level: string) => `level-${level.toLowerCase()}`;
 const counts = activeByLevel.map((g) => `${g.items.length} ${g.level}`).join(", ");
 ---
-<Base title="Certifications" description="Sohan's Microsoft certifications by level (Expert, Associate, Fundamentals) and Applied Skills credentials, each verifiable on Microsoft Learn or Credly.">
+<Base title="Certifications" description="Sohan's certifications by level (Expert, Associate, Specialty, Fundamentals), Applied Skills and other certificates, each verifiable online.">
   <section class="page-head"><div class="wrap">
     <p class="eyebrow">Certifications</p>
-    <h1>Microsoft <span class="grad-text">certifications</span></h1>
-    <p>{certifications.active.length} active Microsoft certifications ({counts}) and {certifications.appliedSkills.length} Applied Skills credentials. Each one links to its record on Microsoft Learn or Credly, so anyone can verify it.</p>
+    <h1>My <span class="grad-text">certifications</span></h1>
+    <p>{certifications.active.length} active certifications ({counts}) and {certifications.appliedSkills.length} Applied Skills credentials. Each one links to its public record, so anyone can verify it.</p>
     <ul class="badge-summary" aria-label="Active credentials by level">
       {activeByLevel.map((g) => (
         <li><a href={`#${id(g.level)}`}><img src={badge[g.level]} alt="" width="56" height="56" /><span><strong>{g.items.length}</strong> {g.level}</span></a></li>
@@ -37,10 +39,10 @@ const counts = activeByLevel.map((g) => `${g.items.length} ${g.level}`).join(", 
           <div class="grid two">
             {g.items.map((c) => (
               <article class="card cert">
-                <img class="cert-badge" src={badge[c.level]} alt={`Microsoft Certified ${c.level} badge`} width="84" height="84" loading="lazy" />
+                <img class="cert-badge" src={badge[c.level]} alt={`${c.issuer ?? "Microsoft"} ${c.level} certification badge`} width="84" height="84" loading="lazy" />
                 <div>
                   <h4>{c.name}</h4>
-                  <p class="small muted">Exam {c.exam} · Earned {c.earned}<br />{c.expires ? `Valid until ${c.expires}` : "Doesn't expire"}</p>
+                  <p class="small muted">{c.issuer && c.issuer !== "Microsoft" ? `${c.issuer} · ` : ""}Exam {c.exam} · Earned {c.earned}{c.expires ? <><br />Valid until {c.expires}</> : c.level === "Fundamentals" ? <><br />Doesn't expire</> : null}</p>
                   <div class="cert-meta">
                     <span class="status active">Active</span>
                     <a class="verify" href={c.url} target="_blank" rel="noopener" aria-label={`Verify ${c.name} on ${c.verifier} (opens in a new tab)`}>Verify on {c.verifier}</a>
@@ -94,6 +96,26 @@ const counts = activeByLevel.map((g) => `${g.items.length} ${g.level}`).join(", 
       </div>
     </div>
   </section>
+
+  {certifications.otherCredentials.length > 0 && <section class="section" aria-labelledby="other-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="other-title">Other certificates</h2></div>
+      <p class="muted prose">Certificates from courses and programmes.</p>
+      <div class="grid two">
+        {[...certifications.otherCredentials].sort((a, b) => time(b.earned) - time(a.earned)).map((c) => (
+          <article class="card cert">
+            <img class="cert-badge" src="/images/badges/specialty.svg" alt="" width="84" height="84" loading="lazy" />
+            <div>
+              <h4>{c.name}</h4>
+              <p class="small muted">{c.issuer} · Earned {c.earned}</p>
+              {c.notes && <p class="small">{c.notes}</p>}
+              {c.url && <div class="cert-meta"><a class="verify" href={c.url} target="_blank" rel="noopener" aria-label={`View ${c.name} (opens in a new tab)`}>View certificate</a></div>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>}
 
   <section class="section alt" aria-labelledby="training-title">
     <div class="wrap">

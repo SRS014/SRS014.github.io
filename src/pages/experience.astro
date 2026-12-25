@@ -2,10 +2,7 @@
 import Base from "../layouts/Base.astro";
 import R from "../data/resume.json";
 // Same data as the resume (src/data/resume.json), so the two never disagree.
-const split = (t: string) => {
-  const [title, ...rest] = t.replace(" — Team Lead", "").split(", ");
-  return { title, where: rest.join(", ") };
-};
+import { publicTitle } from "../lib/resume-view.mjs";
 ---
 <Base title="Experience" description="Sohan's experience building on the Microsoft Power Platform: Power Apps, Power Automate, Power BI, Dataverse and D365 F&O integration.">
   <section class="page-head"><div class="wrap">
@@ -20,11 +17,11 @@ const split = (t: string) => {
         <li>
           <h2 style="font-size:1.35rem">Power Platform and data roles</h2>
           <p class="period" style="margin:2px 0 0">Dhaka, Bangladesh · May 2022 – present</p>
-          {R.jobs.map(([t, period, points]) => (
+          {R.jobs.map((j) => (
             <div class="role">
-              <h3 style="font-size:1.05rem;color:var(--color-primary)">{split(t as string).title}</h3>
-              <p class="period" style="margin:2px 0 6px">{period}</p>
-              <ul class="list">{(points as string[]).map((p) => <li>{p}</li>)}</ul>
+              <h3 style="font-size:1.05rem;color:var(--color-primary)">{publicTitle(j.title)}</h3>
+              <p class="period" style="margin:2px 0 6px">{j.period}</p>
+              <ul class="list">{j.points.map((p) => <li>{p}</li>)}</ul>
             </div>
           ))}
         </li>

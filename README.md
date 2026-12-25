@@ -18,15 +18,15 @@ npm run check:links  # after a build: fails if any internal link or image is bro
 
 ## Edit the content
 
-Almost everything lives in **`src/data/profile.ts`**:
+**Most day-to-day content is edited at `/admin/`** (certifications, sessions and events, posts, case studies,
+"Working on now", the community card, the resume). See [docs/managing-the-site.md](docs/managing-the-site.md).
+Those editors write to `src/data/*.json` and `src/content/`. The rest lives in **`src/data/profile.ts`**:
 
 | What | Where in `profile.ts` |
 |---|---|
 | Name, designation, tagline, positioning, email, links | `site` |
 | About text, "What I build" cards, skills | `about` |
-| Jobs and bullet points | `experience` |
 | Education, honours | `education`, `honors` |
-| Certifications (active / expired / Applied Skills / training), each with its Microsoft Learn share link | `certifications` |
 | Projects (currently **placeholders**) | `projects` |
 | Older WordPress posts (links only) | `writing` (remove an entry once the post is moved to Markdown) |
 | New blog posts | `src/content/posts/*.md`, or the editor at `/admin/` (see "Write a post") |
@@ -109,7 +109,7 @@ After publishing, paste the post's LinkedIn link into the post's `linkedinUrl` f
 
 `src/lib/credentials.ts` compares each certification's `expires` date with the build date and moves anything past it to
 "Previously held". The deploy workflow also rebuilds every Monday, so the site corrects itself without an edit.
-Remember to update `expires` in `profile.ts` when you renew.
+Remember to update "Valid until" in /admin/ (Site content → Certifications) when you renew.
 
 ## Images, social preview and resume PDF
 

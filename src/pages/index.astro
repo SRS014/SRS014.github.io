@@ -4,6 +4,7 @@ import SocialIcons from "../components/SocialIcons.astro";
 import CredentialsStrip from "../components/CredentialsStrip.astro";
 import { site, about, projects } from "../data/profile";
 import { getCollection } from "astro:content";
+import now from "../data/now.json";
 import { getCredentials } from "../lib/credentials";
 import { getFeed, formatDate } from "../lib/posts";
 const certifications = getCredentials();
@@ -16,7 +17,7 @@ const numbers = [
   { n: projects.length, label: "projects with source code and test notes", href: "/projects/" },
   { n: feed.length, label: "articles on the Power Platform and AI", href: "/writing/" },
   { n: sessions.length, label: "community sessions, talks and podcasts", href: "/community/" },
-  { n: certifications.active.length, label: `active Microsoft certifications, ${certifications.active.filter((c) => c.level === "Expert").length} at Expert level`, href: "/certifications/" },
+  { n: certifications.active.length, label: `active certifications, ${certifications.active.filter((c) => c.level === "Expert").length} at Expert level`, href: "/certifications/" },
 ];
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const person = {
@@ -34,7 +35,7 @@ const person = {
     name: c.name,
     url: c.url,
     credentialCategory: "certification",
-    recognizedBy: { "@type": "Organization", name: "Microsoft" },
+    recognizedBy: { "@type": "Organization", name: c.issuer ?? "Microsoft" },
   })),
 };
 ---
@@ -93,13 +94,8 @@ const person = {
       <div class="grid two">
         <article class="card now-card">
           <h2 id="now-title" class="card-title">Working on now</h2>
-          <ul class="list">
-            <li>Copilot Studio agents and AI agents connected to Dynamics 365 and Dataverse</li>
-            <li>Power Apps code apps: React and TypeScript on the Power Platform</li>
-            <li>A weekly digest of Power Platform and AI updates, on this site and LinkedIn</li>
-            <li>Monthly sessions for Microsoft Power Platform Community Bangladesh</li>
-          </ul>
-          <p class="small muted" style="margin:0">Updated December 2026</p>
+          <ul class="list">{now.items.map((i) => <li>{i}</li>)}</ul>
+          <p class="small muted" style="margin:0">Updated {now.updated}</p>
         </article>
         {lastSession && (
           <article class="card session-card">

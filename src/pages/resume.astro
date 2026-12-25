@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 import { site } from "../data/profile";
 import R from "../data/resume.json";
-const summary = R.summary.replace("Developer and Team Lead", "Developer");
+import C from "../data/certifications.json";
+import { certLines, publicTitle, publicSummary } from "../lib/resume-view.mjs";
+const certs = certLines(C as any, R.extraCertLines);
+const summary = publicSummary(R.summary);
 ---
 <Base title="Resume" description="Printable resume of Sohanur Rahman Sohan, Power Platform Developer & Solution Builder.">
   <section class="page-head"><div class="wrap resume">
@@ -24,27 +27,27 @@ const summary = R.summary.replace("Developer and Team Lead", "Developer");
       <p>{summary}</p>
 
       <h2>Core technical skills</h2>
-      {R.skills.map(([k, v]) => <p style="margin:0 0 6px"><strong>{k}:</strong> {v}</p>)}
+      {R.skills.map((s) => <p style="margin:0 0 6px"><strong>{s.label}:</strong> {s.items}</p>)}
 
       <h2>Experience</h2>
-      {R.jobs.map(([title, period, points]) => (
+      {R.jobs.map((j) => (
         <div style="margin-bottom:14px">
-          <p style="margin:0"><strong>{title.replace(" — Team Lead", "")}</strong></p>
-          <p class="period" style="margin:0 0 4px">{period}</p>
-          <ul class="list">{points.map((p) => <li>{p}</li>)}</ul>
+          <p style="margin:0"><strong>{publicTitle(j.title)}</strong>{j.location && `, ${j.location}`}</p>
+          <p class="period" style="margin:0 0 4px">{j.period}</p>
+          <ul class="list">{j.points.map((p) => <li>{p}</li>)}</ul>
         </div>
       ))}
 
       <h2>Community and writing</h2>
-      {R.community.map((x) => <p set:html={x} />)}
+      {R.community.map((x) => <p>{x}</p>)}
 
       <h2>Certifications</h2>
-      {R.certs.map((x) => <p set:html={x} />)}
+      {certs.map((l) => <p>{l.label && <strong>{l.label}: </strong>}{l.text}</p>)}
       <p class="small muted" style="margin-top:8px">Each Microsoft credential can be verified on <a href="/certifications/">the certifications page</a>.</p>
 
       <h2>Education</h2>
-      {R.education.map(([t, d]) => <p><span set:html={t} /> ({d})</p>)}
-      <p set:html={R.languages} />
+      {R.education.map((e) => <p><strong>{e.degree}</strong>, {e.school}{e.details ? `. ${e.details}` : ""} ({e.period})</p>)}
+      <p><strong>Languages:</strong> {R.languages}</p>
     </div>
   </section>
 </Base>

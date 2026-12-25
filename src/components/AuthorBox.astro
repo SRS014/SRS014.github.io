@@ -10,7 +10,7 @@ const { active, expert } = getCredentials();
   </picture>
   <div>
     <p class="author-name"><strong>{site.fullName}</strong> · {site.designation}</p>
-    <p class="small muted">Writing as The Fusion Platform by Sohan. {active.length} active Microsoft certifications, including {expert.map((c) => shortName(c.name)).join(" and ")}.</p>
+    <p class="small muted">Writing as The Fusion Platform by Sohan. {active.length} active certifications, including {expert.map((c) => shortName(c.name)).join(" and ")}.</p>
     <p class="small"><a href="/certifications/">View certifications</a> · <a href={site.links.linkedin}>LinkedIn</a> · <a href="/rss.xml">RSS</a></p>
   </div>
 </aside>
