@@ -62,4 +62,4 @@ Copy them, swap in your client's numbers, and keep the third option honest.
 
 One caveat: I haven't run the guide in a live call yet. That's next, with a community member playing the client. I'll update this post with what it missed.
 
-The full write-up is in the [case study](/projects/bill-copy-discovery-options-memo/).
+The full write-up is in the [case study](/case-studies/bill-copy-discovery-options-memo/).
