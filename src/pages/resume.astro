@@ -3,9 +3,9 @@ import Base from "../layouts/Base.astro";
 import { site } from "../data/profile";
 import R from "../data/resume.json";
 import C from "../data/certifications.json";
-import { certLines, publicTitle, publicSummary } from "../lib/resume-view.mjs";
+import { certLines, publicTitle, publicSummary, fillSummary } from "../lib/resume-view.mjs";
 const certs = certLines(C as any, R.extraCertLines);
-const summary = publicSummary(R.summary);
+const summary = publicSummary(fillSummary(R.summary, C as any));
 ---
 <Base title="Resume" description="Printable resume of Sohanur Rahman Sohan, Power Platform Developer & Solution Builder.">
   <section class="page-head"><div class="wrap resume">

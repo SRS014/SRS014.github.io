@@ -270,7 +270,7 @@ collections:
         description: "Feeds /resume/, /experience/ and the downloadable PDF. Your phone number is never stored here."
         fields:
           - { name: name, label: Name on the resume, widget: string }
-          - { name: summary, label: Professional summary, widget: text }
+          - { name: summary, label: Professional summary, widget: text, hint: "{certCount} is replaced with your number of active certifications." }
           - name: skills
             label: Skills
             widget: list

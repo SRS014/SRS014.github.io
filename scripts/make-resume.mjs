@@ -15,7 +15,7 @@ const full = flag === "--private";
 import { readFileSync as rf } from "node:fs";
 const J = JSON.parse(rf(new URL("../src/data/resume.json", import.meta.url), "utf8"));
 // Public copy shows the site designation ("Power Platform Developer"); the private copy keeps the exact job title.
-const { certLines, publicTitle, publicSummary } = await import("../src/lib/resume-view.mjs");
+const { certLines, publicTitle, publicSummary, fillSummary } = await import("../src/lib/resume-view.mjs");
 const C = JSON.parse(rf(new URL("../src/data/certifications.json", import.meta.url), "utf8"));
 const pub = (t) => (full ? t : publicSummary(publicTitle(t)));
 // The phone number stays out of this public repo: it is read from resume.private.json (git-ignored), only for --private.
@@ -26,7 +26,7 @@ if (full) {
 }
 const R = {
   ...J,
-  summary: pub(J.summary),
+  summary: pub(fillSummary(J.summary, C)),
   jobs: J.jobs.map((j) => [pub(j.title) + (j.location ? `, ${j.location}` : ""), j.period, j.points]),
   certs: certLines(C, J.extraCertLines),
   contact: [

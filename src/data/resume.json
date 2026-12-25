@@ -1,10 +1,10 @@
 {
  "name": "SOHANUR RAHMAN SOHAN",
- "summary": "Power Platform Developer and Team Lead with 4+ years of experience building and governing enterprise solutions across Power Apps, Power Automate, Dataverse, Power BI, Microsoft Fabric, and Dynamics 365 F&O. Delivered multiple production applications, dozens of automated cloud flows, and an end-to-end Power Platform governance rollout covering DLP policies and Center of Excellence. Hands-on with ALM on Azure DevOps and AI-driven solutions using Copilot Studio, Copilot Agent Builder, and AI Builder. 11 Microsoft certifications including PL-600, PL-400, AB-100, and DP-600.",
+ "summary": "Power Platform Developer and Team Lead with 4+ years of experience building and governing enterprise solutions across Power Apps, Power Automate, Dataverse, Power BI, Microsoft Fabric, and Dynamics 365 F&O. Delivered multiple production applications, dozens of automated cloud flows, and an end-to-end Power Platform governance rollout covering DLP policies and Center of Excellence. Hands-on with ALM on Azure DevOps and AI-driven solutions using Copilot Studio, Copilot Agent Builder, and AI Builder. {certCount} active certifications, including PL-600, AB-100, PL-400, DP-600 and GitHub Copilot (GH-300).",
  "skills": [
   {
    "label": "Power Platform & AI",
-   "items": "Power Apps (Canvas & Model-Driven), Power Apps Code Apps (React / TypeScript), Power Automate (Cloud, Desktop & Business Process Flows), Dataverse, Power BI, Power Pages, Power Fx, Copilot Studio, Copilot Agent Builder, AI Builder"
+   "items": "Power Apps (Canvas & Model-Driven), Power Apps Code Apps (React / TypeScript), Power Automate (Cloud, Desktop & Business Process Flows), Dataverse, Power BI, Power Pages, Power Fx, Copilot Studio, Copilot Agent Builder, AI Builder, GitHub Copilot"
   },
   {
    "label": "ALM, Governance, Security & Delivery",

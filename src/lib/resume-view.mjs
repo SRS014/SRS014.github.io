@@ -25,3 +25,9 @@ export function certLines(C, extra = [], now = new Date()) {
 /** The public copy drops the "Team Lead" title; the private (application) copy keeps it. */
 export const publicTitle = (t) => t.replace(" — Team Lead", "");
 export const publicSummary = (s) => s.replace("Developer and Team Lead", "Developer");
+
+/** Fills {certCount} in the summary with the number of active certifications, so the summary never goes stale. */
+export function fillSummary(summary, C, now = new Date()) {
+  const n = C.active.filter((c) => !c.expires || time(c.expires) >= now.getTime()).length;
+  return summary.replace("{certCount}", String(n));
+}
