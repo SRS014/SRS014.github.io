@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Options memo: bill copy requests</title><link rel="stylesheet" href="memo.css"></head>
+<body>
+<h1>Options memo: bill copy requests</h1>
+<div class="meta">Brightgrid Energy (fictional, sample scenario) · Prepared by Sohanur Rahman Sohan · 26 December 2026 · Version 1, for discussion · Figures from Microsoft's public reference architecture; the company is invented</div>
+<div class="band"></div>
+
+<h2>1. The ask</h2>
+<p>Customers ask for copies of old bills more than 100 times a day. Each request takes an account representative 10 to 30 minutes in a bank-provided web application. Brightgrid wants requests handled faster, without adding staff, and wants leadership to see volumes and success rates.</p>
+
+<h2>2. What we heard</h2>
+<ul>
+<li><b>Effort:</b> open the account, filter by date, find each invoice, send it. 10 to 30 minutes each.</li>
+<li><b>System:</b> a bank-provided web application with no API, webhooks or connector. Everything happens on its screens.</li>
+<li><b>Security:</b> no passwords stored locally or in flows; a dedicated account may only read and send email.</li>
+<li><b>Visibility:</b> leadership can't see volumes, success rates or demand trends.</li>
+</ul>
+<h2>3. Requirements</h2>
+<h3>Functional</h3>
+<ol>
+<li>A representative logs a request in one place (customer, account, dates, email).</li>
+<li>Requests are processed without a person clicking through the bank application.</li>
+<li>The representative is told when a request succeeds or fails.</li>
+<li>Failed or half-finished requests are picked up again automatically.</li>
+<li>Leadership sees daily, weekly and monthly volumes and success rates.</li>
+</ol>
+<h3>Non-functional</h3>
+<ol>
+<li><b>Capacity:</b> handle at least 100 requests a day, with room to double.</li>
+<li><b>Security:</b> credentials kept in a central vault, never visible to developers.</li>
+<li><b>Least privilege:</b> the automation account can read and send email only.</li>
+<li><b>Audit:</b> every request, attempt and error is logged.</li>
+<li><b>Maintainability:</b> a change to the bank application's screens is found quickly and fixed in one place.</li>
+</ol>
+
+<h2>4. Three options</h2>
+<table>
+<tr><th style="width:17%"></th><th>A. Robotic automation now (Power Platform)</th><th>B. Ask the bank for an API first</th><th>C. Self-service portal or more staff</th></tr>
+<tr><td><b>How it works</b></td><td>A model-driven app logs requests in Dataverse. A scheduled cloud flow starts a desktop flow that works the bank application's screens</td><td>Wait for an API or bulk export from the bank, then a cloud flow fetches and sends bills</td><td>Customers download bills themselves from a vendor portal, or the team hires to keep up</td></tr>
+<tr><td><b>Time to value</b></td><td>Weeks</td><td>Unknown: depends on the bank's roadmap</td><td>Portal: months. Staff: weeks</td></tr>
+<tr><td><b>Running cost drivers</b></td><td>Premium licences for representatives, a service account and one unattended RPA licence, plus a virtual machine</td><td>Premium flow licence; possible API fees</td><td>Portal licence and rollout, or salaries</td></tr>
+<tr><td><b>Main risk</b></td><td>Screen changes break the bot. Needs retries, checkpoints and monitoring</td><td>The API may never come</td><td>Portal adoption is slow; staff cost grows with volume</td></tr>
+<tr><td><b>Fit to requirements</b></td><td>Meets all ten</td><td>Meets all ten, once the API exists</td><td>Doesn't give leadership the numbers it asked for</td></tr>
+</table>
+
+<div class="rec">
+<p><b>Recommendation: Option A, robotic automation as a bridge, while we push the bank for an API.</b></p>
+<p>The bank application has no API today, and the volume (about 100 a day) is about half of what one bot handles in a day (about 200, per Microsoft's reference). Keep the request log and reporting in Dataverse, so only the bot step changes when an API arrives.</p>
+<p><b>What would change this:</b> if the bank commits to an API within one quarter, skip the bot and build option B directly.</p>
+</div>
+
+<h2>5. What it could be worth</h2>
+<p>At 100 requests and 10 to 30 minutes each, the team spends roughly <b>17 to 50 staff hours a day</b> on bill copies. Microsoft's reference reports about <b>30 seconds</b> per request after automation, which is under an hour of bot time for the same 100. These are estimates from public figures, not measurements; Brightgrid's own numbers would replace them. Licence names come from the same Microsoft page; no prices are quoted. Not affiliated with Microsoft.</p>
+
+<h2>6. Assumptions and open questions</h2>
+<ul>
+<li>Is the 100 a day steady, or are there month-end peaks?</li>
+<li>Has the bank been asked for an API or a bulk export? Who owns that relationship?</li>
+<li>Will security approve a dedicated service account and a central vault for the password?</li>
+<li>What counts as success: response time to the customer, or staff hours saved?</li>
+</ul>
+
+<p style="margin-top:4mm"><b>Sign-off.</b> Business owner: ______________________ &nbsp; IT security: ______________________ &nbsp; Date: __________</p>
+
+
+</body></html>
