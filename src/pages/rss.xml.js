@@ -5,7 +5,7 @@ import { getPosts } from "../lib/posts";
 export async function GET(context) {
   const posts = await getPosts();
   return rss({
-    title: "The Fusion Platform by Sohan",
+    title: "Sohan: Power Platform writing",
     description: "Practical Power Platform insights, tutorials and architecture thinking.",
     site: context.site ?? site.url,
     items: posts.map((p) => ({

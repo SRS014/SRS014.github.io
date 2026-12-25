@@ -28,7 +28,7 @@ const person = {
   url: site.url,
   email: site.email,
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-  sameAs: [site.links.linkedin, site.links.github, site.links.blog],
+  sameAs: [site.links.linkedin, site.links.github],
   knowsAbout: about.skills,
   hasCredential: certifications.active.map((c) => ({
     "@type": "EducationalOccupationalCredential",
@@ -113,7 +113,7 @@ const person = {
   <section class="section" aria-labelledby="writing-title">
     <div class="wrap">
       <div class="section-head"><h2 id="writing-title">Latest writing</h2></div>
-      <p class="prose">I share practical Power Platform notes as <strong>The Fusion Platform by Sohan</strong>: tutorials, comparisons and architecture thinking.</p>
+      <p class="prose">Practical Power Platform notes from real builds: tutorials, comparisons and architecture thinking.</p>
       <div class="grid three">
         {latest.map((w) => <article class="card post-card"><p class="small muted post-meta">{formatDate(w.date)}{w.category ? ` · ${w.category}` : ""}</p><h3 class="card-title"><a href={w.href}>{w.title}</a></h3></article>)}
       </div>
