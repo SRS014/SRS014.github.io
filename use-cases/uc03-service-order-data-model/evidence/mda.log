@@ -1,6 +1,8 @@
 forms updated
 views updated
-+ app Corvane Service Orders
+  validate: Warning null
+  validate: Warning null
+  validate: Warning null
   validate: Warning null
   validate: Warning null
   validate: Warning null
@@ -14,4 +16,4 @@ views updated
   validate: Warning null
   validate: Warning null
   validate: Warning Entity doesn’t reference a form or view. App users will see all forms and views.
-Published app 00519b2f-a100-f211-a2d0-6045bd002a84: https://<trial-env>.crm.dynamics.com/main.aspx?appid=00519b2f-a100-f211-a2d0-6045bd002a84
+Published app <id>: <env url>

@@ -1,0 +1,12 @@
+# provision.mjs re-run during the PR #20 review (26 Dec 2026). Output trimmed: stack trace removed.
+## Run 1
+Connected to <env url>
+- srs_sla.srs_status option 'Expiring' (105770001) retired
+Error: PUT RelationshipDefinitions(<id>) failed (400): Invalid property 'ReferencedAttribute' was found in entity 'Microsoft.Dynamics.CRM.RelationshipMetadataBase'.
+  (Cause: the PUT body had no @odata.type, so it was read as the base type. Fixed in provision.mjs.)
+## Run 2
+Connected to <env url>
+~ relationship srs_sla_terminationrequest_sla (delete: Restrict)
+~ relationship srs_serviceorder_approvaltask_serviceorder (delete: Restrict)
+~ relationship srs_terminationrequest_approvaltask_terminationrequest (delete: Restrict)
+Published.

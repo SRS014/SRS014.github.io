@@ -36,11 +36,19 @@ writeFileSync(here("../evidence/metadata-check.json"), JSON.stringify({ checkedA
 console.log(`metadata check: ${missing.length} missing column(s)`);
 
 // --- Step 4: sample data ---
-// The build ran on 26 Dec, which leaves 5 days in the month. sample-data.json puts SO1's first SLA
-// at +10 days (January). Per the README rule, the offset is moved to +4 and recorded here.
-const offsetAdjust = { "SO1:0": { endOffset: 4 }, "termination:SO1 first SLA": { requestedEndOffset: 4 } };
+// Rows marked endsThisMonth in sample-data.json must end in the build month, so the hard query
+// always has its rows. If the sample offset would land in the next month, it is moved to the last
+// day of this month, and each move is recorded in row-counts.json. Works on any build date.
 const buildDate = new Date();
-const day = (offset) => { const d = new Date(Date.UTC(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate())); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); };
+const today = new Date(Date.UTC(buildDate.getFullYear(), buildDate.getMonth(), buildDate.getDate()));
+const daysLeft = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 0)).getUTCDate() - today.getUTCDate();
+const day = (offset) => { const d = new Date(today); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); };
+const offsetAdjust = {};
+const fitMonth = (key, row, field) => {
+  if (!row.endsThisMonth || row[field] <= daysLeft) return row[field];
+  offsetAdjust[key] = { [field]: daysLeft, sampleValue: row[field] };
+  return daysLeft;
+};
 
 const existing = (await api("GET", "srs_serviceorders?$select=srs_title&$top=50")).value;
 if (existing.length) throw new Error(`Already seeded (${existing.length} orders). Delete them first to re-run.`);
@@ -65,21 +73,19 @@ const perOrder = {};
 const slaLog = [];
 for (const s of data.slas) {
   const n = (perOrder[s.order] = (perOrder[s.order] ?? -1) + 1);
-  const adj = offsetAdjust[`${s.order}:${n}`] ?? {};
-  const endOffset = adj.endOffset ?? s.endOffset;
+  const endOffset = fitMonth(`${s.order}:${n}`, s, "endOffset");
   const id = (await api("POST", "srs_slas", {
     srs_startdate: day(s.startOffset), srs_enddate: day(endOffset), srs_status: opt("srs_sla", "srs_status", s.status),
     "srs_serviceorder@odata.bind": `/srs_serviceorders(${orders[s.order]})`,
   }))["@entityId"];
   slas[`${s.order}:${n}`] = id;
-  slaLog.push({ order: s.order, index: n, start: day(s.startOffset), end: day(endOffset), adjusted: !!adj.endOffset });
+  slaLog.push({ order: s.order, index: n, start: day(s.startOffset), end: day(endOffset), adjusted: endOffset !== s.endOffset });
 }
 const slaKey = { "SO5 second SLA": "SO5:1", "SO1 first SLA": "SO1:0" };
 const terms = [];
 for (const [i, t] of data.terminations.entries()) {
-  const adj = offsetAdjust[`termination:${t.sla}`] ?? {};
   terms.push((await api("POST", "srs_terminationrequests", {
-    srs_name: `Termination ${i + 1}: ${t.sla}`, srs_reason: t.reason, srs_requestedend: day(adj.requestedEndOffset ?? t.requestedEndOffset),
+    srs_name: `Termination ${i + 1}: ${t.sla}`, srs_reason: t.reason, srs_requestedend: day(fitMonth(`termination:${t.sla}`, t, "requestedEndOffset")),
     srs_status: opt("srs_terminationrequest", "srs_status", t.status), "srs_sla@odata.bind": `/srs_slas(${slas[slaKey[t.sla]]})`,
   }))["@entityId"]);
 }
@@ -101,5 +107,5 @@ const counts = {
 };
 const expected = { accounts: 3, serviceOrders: 5, slas: 8, terminations: 2, tasks: 6 };
 const pass = Object.keys(expected).every((k) => counts[k] === expected[k]);
-writeFileSync(here("../evidence/row-counts.json"), JSON.stringify({ seededAt: new Date().toISOString(), buildDate: day(0), expected, counts, pass, offsetAdjustments: offsetAdjust, slas: slaLog }, null, 2));
+writeFileSync(here("../evidence/row-counts.json"), JSON.stringify({ seededAt: new Date().toISOString(), buildDate: day(0), daysLeftInMonth: daysLeft, expected, counts, pass, offsetAdjustments: offsetAdjust, slas: slaLog }, null, 2));
 console.log(`row counts ${pass ? "PASS" : "FAIL"}:`, counts);
