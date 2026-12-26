@@ -33,7 +33,8 @@ function columnBody(col) {
         ...t("PicklistAttributeMetadata"),
         OptionSet: {
           "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata", IsGlobal: false, OptionSetType: "Picklist",
-          Options: col.options.map((o, i) => ({ Value: OPT + i, Label: label(o) })),
+          // A value's number is its place in the list, so retired options keep their place but aren't created.
+          Options: col.options.map((o, i) => ({ Value: OPT + i, Label: label(o) })).filter((_, i) => !(col.retiredOptions ?? []).includes(col.options[i])),
         },
       };
     default: throw new Error(`no body for ${col.type}`);
@@ -78,6 +79,20 @@ for (const table of schema.tables) {
   }
 }
 
+// Retired choice values: delete them if an earlier run created them, once no row uses them.
+for (const table of schema.tables)
+  for (const col of table.columns.filter((c) => c.type === "Choice" && c.retiredOptions?.length))
+    for (const text of col.retiredOptions) {
+      const value = OPT + col.options.indexOf(text);
+      const meta = await api("GET", `EntityDefinitions(LogicalName='${table.logicalName}')/Attributes(LogicalName='${col.name}')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$select=LogicalName&$expand=OptionSet($select=Options)`);
+      if (!meta.OptionSet.Options.some((o) => o.Value === value)) continue;
+      const set = (await api("GET", `EntityDefinitions(LogicalName='${table.logicalName}')?$select=EntitySetName`)).EntitySetName;
+      const inUse = (await api("GET", `${set}?$select=${col.name}&$filter=${col.name} eq ${value}&$top=1`)).value.length;
+      if (inUse) throw new Error(`${table.logicalName}.${col.name} '${text}' is still used by rows. Change them before retiring it.`);
+      await api("POST", "DeleteOptionValue", { EntityLogicalName: table.logicalName, AttributeLogicalName: col.name, Value: value });
+      console.log(`- ${table.logicalName}.${col.name} option '${text}' (${value}) retired`);
+    }
+
 // 1:N relationships (lookups). Restrict delete where the child must not be orphaned.
 const rels = [];
 for (const table of schema.tables)
@@ -85,7 +100,18 @@ for (const table of schema.tables)
     rels.push({ referenced: col.target, referencing: table.logicalName, lookup: col.name, delete: /restrict/i.test(col.relationship ?? "") || col.target === "account" ? "Restrict" : "RemoveLink" });
 for (const r of rels) {
   const schemaName = `srs_${r.referenced.replace(/^srs_/, "")}_${r.referencing.replace(/^srs_/, "")}_${r.lookup.replace(/^srs_/, "")}`;
-  if (await api("GET", `RelationshipDefinitions(SchemaName='${schemaName}')?$select=SchemaName`, undefined, { allow404: true })) continue;
+  const existing = await api("GET", `RelationshipDefinitions(SchemaName='${schemaName}')/Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata`, undefined, { allow404: true });
+  if (existing) {
+    if (existing.CascadeConfiguration.Delete !== r.delete) {
+      // An earlier run created it with a different delete rule: update it in place.
+      const { "@odata.context": _ctx, ...body } = existing;
+      body["@odata.type"] = "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata";
+      body.CascadeConfiguration.Delete = r.delete;
+      await api("PUT", `RelationshipDefinitions(${existing.MetadataId})`, body, { headers: { "MSCRM.MergeLabels": "true" } });
+      console.log(`~ relationship ${schemaName} (delete: ${r.delete})`);
+    }
+    continue;
+  }
   await api("POST", "RelationshipDefinitions", {
     "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata", SchemaName: schemaName,
     ReferencedEntity: r.referenced, ReferencingEntity: r.referencing,
