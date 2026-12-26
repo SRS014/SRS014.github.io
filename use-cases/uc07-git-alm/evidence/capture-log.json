@@ -1,0 +1,47 @@
+[
+  {
+    "name": "01-repo",
+    "status": "captured",
+    "start": 0,
+    "end": 7.882,
+    "title": "GitHub - SRS014/power-platform-alm-template: GitHub Actions template for Power Platform ALM: export, unpack, review as a PR, pack managed and deploy · GitHub"
+  },
+  {
+    "name": "02-runs",
+    "status": "captured",
+    "start": 7.884,
+    "end": 14.547,
+    "title": "All workflows · GitHub"
+  },
+  {
+    "name": "03-export-run",
+    "status": "captured",
+    "start": 14.549,
+    "end": 21.908,
+    "title": "Export and unpack solution · SRS014/power-platform-alm-template@6c8b1f8 · GitHub"
+  },
+  {
+    "name": "04-export-pr",
+    "status": "captured",
+    "start": 21.91,
+    "end": 28.545,
+    "title": "Export SRSServiceOrders by github-actions[bot] · Pull Request #9 · SRS014/power-platform-alm-template"
+  },
+  {
+    "name": "05-column-diff",
+    "status": "captured",
+    "start": 28.546,
+    "end": 39.057,
+    "title": "Comparing export/SRSServiceOrders-1..export/SRSServiceOrders-2 · SRS014/power-platform-alm-template · GitHub"
+  },
+  {
+    "name": "06-fix-pr",
+    "status": "captured",
+    "start": 39.059,
+    "end": 49.16,
+    "title": "Export managed too and unpack Both by SRS014 · Pull Request #8 · SRS014/power-platform-alm-template · GitHub"
+  },
+  {
+    "video": "page@4522351dc92338cc205266b639f5e90e.webm"
+  }
+]

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>srs_CorvaneServiceOrders</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="srs_area" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Service orders" />
+      </Titles>
+      <Group Id="srs_grp_work" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Work" />
+        </Titles>
+        <SubArea Id="srs_sub_orders" Entity="srs_serviceorder" Client="All" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Service orders" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="srs_sub_slas" Entity="srs_sla" Client="All" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="SLAs" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="srs_sub_terms" Entity="srs_terminationrequest" Client="All" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Termination requests" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="srs_sub_tasks" Entity="srs_approvaltask" Client="All" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Approval tasks" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="srs_grp_ref" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Customers" />
+        </Titles>
+        <SubArea Id="srs_sub_accounts" Entity="account" Client="All" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Accounts" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Corvane Service Orders" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

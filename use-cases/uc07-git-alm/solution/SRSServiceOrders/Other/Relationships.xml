@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_srs_approvaltask" />
+  <EntityRelationship Name="business_unit_srs_serviceorder" />
+  <EntityRelationship Name="business_unit_srs_sla" />
+  <EntityRelationship Name="business_unit_srs_terminationrequest" />
+  <EntityRelationship Name="lk_srs_approvaltask_createdby" />
+  <EntityRelationship Name="lk_srs_approvaltask_modifiedby" />
+  <EntityRelationship Name="lk_srs_serviceorder_createdby" />
+  <EntityRelationship Name="lk_srs_serviceorder_modifiedby" />
+  <EntityRelationship Name="lk_srs_sla_createdby" />
+  <EntityRelationship Name="lk_srs_sla_modifiedby" />
+  <EntityRelationship Name="lk_srs_terminationrequest_createdby" />
+  <EntityRelationship Name="lk_srs_terminationrequest_modifiedby" />
+  <EntityRelationship Name="owner_srs_approvaltask" />
+  <EntityRelationship Name="owner_srs_serviceorder" />
+  <EntityRelationship Name="owner_srs_sla" />
+  <EntityRelationship Name="owner_srs_terminationrequest" />
+  <EntityRelationship Name="srs_account_serviceorder_customer" />
+  <EntityRelationship Name="srs_serviceorder_approvaltask_serviceorder" />
+  <EntityRelationship Name="srs_serviceorder_sla_serviceorder" />
+  <EntityRelationship Name="srs_sla_terminationrequest_sla" />
+  <EntityRelationship Name="srs_terminationrequest_approvaltask_terminationrequest" />
+  <EntityRelationship Name="team_srs_approvaltask" />
+  <EntityRelationship Name="team_srs_serviceorder" />
+  <EntityRelationship Name="team_srs_sla" />
+  <EntityRelationship Name="team_srs_terminationrequest" />
+  <EntityRelationship Name="TransactionCurrency_srs_serviceorder" />
+  <EntityRelationship Name="user_srs_approvaltask" />
+  <EntityRelationship Name="user_srs_serviceorder" />
+  <EntityRelationship Name="user_srs_sla" />
+  <EntityRelationship Name="user_srs_terminationrequest" />
+</EntityRelationships>
