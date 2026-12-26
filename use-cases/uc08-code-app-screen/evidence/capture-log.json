@@ -1,0 +1,29 @@
+[
+  {
+    "name": "01-tree",
+    "status": "captured",
+    "start": 0,
+    "end": 33.815
+  },
+  {
+    "name": "02-summary",
+    "status": "captured",
+    "start": 33.815,
+    "end": 37.005
+  },
+  {
+    "name": "03-custom-blocked",
+    "status": "captured",
+    "start": 37.005,
+    "end": 40.701
+  },
+  {
+    "name": "04-saved",
+    "status": "captured",
+    "start": 40.701,
+    "end": 46.696
+  },
+  {
+    "video": "C:\\Users\\hp\\AppData\\Local\\Temp\\claude\\s\\650223147125\\scratchpad\\uc8\\cap\\_video"
+  }
+]

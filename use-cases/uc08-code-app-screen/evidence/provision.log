@@ -1,0 +1,6 @@
++ solution SRSQuoteScreen
++ table srs_quoteselection
+  + srs_quoteid
+  + srs_configurationcode
+  + srs_total
+entity set: srs_quoteselections

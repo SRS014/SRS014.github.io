@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/code-app-vs-custom-page/
+Blog post on choosing a home for the screen: https://srs014.github.io/writing/nested-json-code-app/

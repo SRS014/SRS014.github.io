@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.526
+The code app, running in Power Apps. Four levels of JSON parsed into typed objects: configuration, parts, pricing rules.
+
+2
+00:00:13.526 --> 00:00:15.026
+Price summary. The pricing is plain TypeScript with nine unit tests, so CFG-A's 39,152 is checked before it ships.
+
+3
+00:00:14.802 --> 00:00:16.302
+A custom configuration renders differently. A blocking engineering note disables Choose.
+
+4
+00:00:16.280 --> 00:00:18.678
+Choosing CFG-A writes a row to the Dataverse table srs_quoteselection through the generated service.
+

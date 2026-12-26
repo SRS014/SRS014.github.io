@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "appId": "<app-id: set by pa app init or push>",
+  "appDisplayName": "Liftgear Quote Picker",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "<environment-id>",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "quoteselections": {
+          "entitySetName": "srs_quoteselections",
+          "logicalName": "srs_quoteselection",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}
