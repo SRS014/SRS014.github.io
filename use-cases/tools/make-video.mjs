@@ -4,7 +4,7 @@
 //   FFMPEG=<path to ffmpeg> node make-video.mjs <capDir> <outBase> <captions.json> [speed]
 // captions.json: { "<shot name>": "caption text", ... }  (one caption per captured shot)
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [capDir, outBase, captionsFile, speedArg] = process.argv.slice(2);
@@ -12,7 +12,10 @@ const speed = Number(speedArg ?? 4);
 const ffmpeg = process.env.FFMPEG;
 const log = JSON.parse(readFileSync(join(capDir, "capture-log.json"), "utf8"));
 const captions = JSON.parse(readFileSync(captionsFile, "utf8"));
-const webm = join(capDir, "_video", readdirSync(join(capDir, "_video")).find((f) => f.endsWith(".webm")));
+// Use the exact recording this capture run wrote. Playwright never clears _video, so an older
+// recording from an earlier run could otherwise be picked and mismatch the caption timings.
+const webm = log.find((l) => l.video)?.video;
+if (!webm || !existsSync(webm)) throw new Error(`capture-log.json names no recording that exists (${webm ?? "none"}). Re-run capture.mjs with --video.`);
 
 execFileSync(ffmpeg, ["-y", "-i", webm, "-an", "-vf", `setpts=PTS/${speed},scale=1280:-2,fps=30`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "26", "-movflags", "+faststart", `${outBase}.mp4`], { stdio: "ignore" });
 

@@ -80,7 +80,11 @@
             "Expiring",
             "Expired",
             "Terminated"
-          ]
+          ],
+          "retiredOptions": [
+            "Expiring"
+          ],
+          "note": "'Expiring' is retired: it is not created, and provision.mjs deletes it if present. It keeps its place in the list so the other values keep their numbers. Expiring is a view filter on end date."
         }
       ]
     },
@@ -99,7 +103,7 @@
           "name": "srs_sla",
           "type": "Lookup",
           "target": "srs_sla",
-          "relationship": "1:N, at most one active per SLA (enforce with a plug-in or flow check, not schema)"
+          "relationship": "1:N, cascade delete restrict; at most one active per SLA (enforce with a plug-in or flow check, not schema)"
         },
         {
           "name": "srs_reason",
@@ -137,13 +141,15 @@
           "name": "srs_serviceorder",
           "type": "Lookup",
           "target": "srs_serviceorder",
-          "required": false
+          "required": false,
+          "relationship": "1:N, cascade delete restrict"
         },
         {
           "name": "srs_terminationrequest",
           "type": "Lookup",
           "target": "srs_terminationrequest",
-          "required": false
+          "required": false,
+          "relationship": "1:N, cascade delete restrict"
         },
         {
           "name": "srs_tasktype",
