@@ -1,0 +1,2 @@
+Case study with the test results and limits: https://srs014.github.io/case-studies/service-orders-data-model/
+The blog post on the three modelling choices: https://srs014.github.io/writing/model-the-data-before-the-screens/

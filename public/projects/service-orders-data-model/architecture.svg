@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">Service orders architecture</title>
+  <desc id="d">Requesters and approvers use a model-driven app. The app sits on Dataverse tables with views, auditing and row security. A business process flow was designed but not finished. The solution is exported and unpacked into Git.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Model the data first, then the screens</text>
+  <text x="40" y="82" font-size="16" fill="#444">What ran in the trial environment, and what is still design only (dashed).</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker></defs>
+  <g font-size="16">
+    <rect x="40" y="140" width="200" height="90" rx="12" fill="#209CCB"/>
+    <text x="140" y="180" text-anchor="middle" fill="#fff" font-weight="700">Requesters</text>
+    <text x="140" y="204" text-anchor="middle" fill="#fff" font-size="14">raise orders, SLAs</text>
+    <rect x="40" y="270" width="200" height="90" rx="12" fill="#209CCB"/>
+    <text x="140" y="310" text-anchor="middle" fill="#fff" font-weight="700">Approvers</text>
+    <text x="140" y="334" text-anchor="middle" fill="#fff" font-size="14">review, approve</text>
+
+    <rect x="320" y="130" width="300" height="110" rx="12" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <text x="470" y="172" text-anchor="middle" fill="#0B5F7E" font-weight="700">Model-driven app</text>
+    <text x="470" y="198" text-anchor="middle" fill="#333" font-size="14">Corvane Service Orders</text>
+    <text x="470" y="220" text-anchor="middle" fill="#333" font-size="13">forms, subgrids, views</text>
+    <rect x="320" y="270" width="300" height="90" rx="12" fill="#fff" stroke="#742774" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="470" y="308" text-anchor="middle" fill="#742774" font-weight="700">Business process flow</text>
+    <text x="470" y="332" text-anchor="middle" fill="#742774" font-size="13">Draft → Submitted → Approved → Active</text>
+
+    <rect x="700" y="120" width="460" height="300" rx="14" fill="#0B5F7E"/>
+    <text x="930" y="160" text-anchor="middle" fill="#fff" font-weight="700" font-size="20">Dataverse</text>
+    <rect x="725" y="180" width="200" height="44" rx="8" fill="#fff"/><text x="825" y="208" text-anchor="middle" fill="#0B5F7E" font-size="14">Service order</text>
+    <rect x="935" y="180" width="200" height="44" rx="8" fill="#fff"/><text x="1035" y="208" text-anchor="middle" fill="#0B5F7E" font-size="14">SLA</text>
+    <rect x="725" y="234" width="200" height="44" rx="8" fill="#fff"/><text x="825" y="262" text-anchor="middle" fill="#0B5F7E" font-size="14">Termination request</text>
+    <rect x="935" y="234" width="200" height="44" rx="8" fill="#fff"/><text x="1035" y="262" text-anchor="middle" fill="#0B5F7E" font-size="14">Approval task</text>
+    <text x="745" y="310" fill="#fff" font-size="14">• Views: "ending this month for my orders", "expiring"</text>
+    <text x="745" y="336" fill="#fff" font-size="14">• Restrict-delete relationships</text>
+    <text x="745" y="362" fill="#fff" font-size="14">• Auditing on (checked in the trial)</text>
+    <text x="745" y="388" fill="#E3008C" font-size="14" font-weight="700">• Row and column security: UC5</text>
+
+    <rect x="700" y="470" width="220" height="100" rx="12" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <text x="810" y="510" text-anchor="middle" fill="#0B5F7E" font-weight="700">Web API</text>
+    <text x="810" y="536" text-anchor="middle" fill="#333" font-size="13">FetchXML and OData</text>
+    <text x="810" y="556" text-anchor="middle" fill="#333" font-size="13">same 2 rows back</text>
+    <rect x="940" y="470" width="220" height="100" rx="12" fill="#f2f7fa" stroke="#742774" stroke-width="2"/>
+    <text x="1050" y="510" text-anchor="middle" fill="#742774" font-weight="700">Git</text>
+    <text x="1050" y="536" text-anchor="middle" fill="#333" font-size="13">solution exported,</text>
+    <text x="1050" y="556" text-anchor="middle" fill="#333" font-size="13">unpacked as XML</text>
+  </g>
+  <g stroke="#0B5F7E" stroke-width="2.5" marker-end="url(#a)" fill="none">
+    <path d="M240 185 H314"/><path d="M240 315 H314"/>
+    <path d="M620 185 H694"/><path d="M620 315 H694" stroke-dasharray="8 6"/>
+    <path d="M810 420 V464"/><path d="M1050 420 V464"/>
+  </g>
+  <text x="40" y="610" font-size="14" fill="#444">Trial environment, sample data only. Dashed = designed, not finished (the designer needed a sign-in).</text>
+</svg>

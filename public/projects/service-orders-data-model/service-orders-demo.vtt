@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.703
+The SRSServiceOrders solution: 4 tables, the model-driven app, its site map and one security role.
+
+2
+00:00:07.703 --> 00:00:12.812
+SLA columns: start date, end date, a status choice and a lookup to the service order.
+
+3
+00:00:12.812 --> 00:00:17.902
+The SLA table's relationships, most of them system ones Dataverse adds to every table.
+
+4
+00:00:17.902 --> 00:00:23.023
+Two custom views sit next to the defaults.
+
+5
+00:00:23.023 --> 00:00:37.645
+SLAs ending this month for my orders: 2 rows. The third SLA ending this month belongs to another owner.
+
+6
+00:00:37.645 --> 00:00:51.388
+Expiring is a view filter (next 30 days), not a stored flag, so it can't go stale.
+
+7
+00:00:51.388 --> 00:01:05.122
+The service order form with SLA and approval task subgrids, in the form designer.
+

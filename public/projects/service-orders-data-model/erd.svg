@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">Service order data model</title>
+  <desc id="d">Entity relationship diagram. Account has many service orders. A service order has many SLAs and many approval tasks. An SLA can have termination requests, which also have approval tasks.</desc>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Four tables, one status column each</text>
+  <text x="40" y="82" font-size="16" fill="#444">Corvane Facilities (fictional). Built in Dataverse with publisher prefix srs.</text>
+  <defs>
+    <marker id="many" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="16" markerHeight="16" orient="auto">
+      <path d="M2 2 L18 10 L2 18 M18 2 L18 18" fill="none" stroke="#0B5F7E" stroke-width="2"/>
+    </marker>
+  </defs>
+  <g font-size="15">
+    <!-- Account -->
+    <rect x="40" y="130" width="230" height="110" rx="10" fill="#f2f7fa" stroke="#209CCB" stroke-width="2"/>
+    <rect x="40" y="130" width="230" height="36" rx="10" fill="#209CCB"/>
+    <text x="155" y="154" text-anchor="middle" fill="#fff" font-weight="700">Account</text>
+    <text x="56" y="192" fill="#333">name</text>
+    <text x="56" y="218" fill="#666" font-size="13">shared master data (lookup)</text>
+    <!-- Service order -->
+    <rect x="360" y="110" width="290" height="230" rx="10" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <rect x="360" y="110" width="290" height="36" rx="10" fill="#0B5F7E"/>
+    <text x="505" y="134" text-anchor="middle" fill="#fff" font-weight="700">Service order</text>
+    <text x="376" y="172" fill="#333">srs_ordernumber  SO-####</text>
+    <text x="376" y="198" fill="#333">srs_title</text>
+    <text x="376" y="224" fill="#333">srs_customer → Account</text>
+    <text x="376" y="250" fill="#742774" font-weight="600">srs_status (choice, 6 values)</text>
+    <text x="376" y="276" fill="#E3008C">srs_contractvalue (column security, UC5)</text>
+    <text x="376" y="302" fill="#333">ownerid (user or team)</text>
+    <!-- SLA -->
+    <rect x="760" y="110" width="290" height="200" rx="10" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <rect x="760" y="110" width="290" height="36" rx="10" fill="#0B5F7E"/>
+    <text x="905" y="134" text-anchor="middle" fill="#fff" font-weight="700">SLA</text>
+    <text x="776" y="172" fill="#333">srs_slanumber  SLA-####</text>
+    <text x="776" y="198" fill="#333">srs_serviceorder → Service order</text>
+    <text x="776" y="224" fill="#333">srs_startdate, srs_enddate</text>
+    <text x="776" y="250" fill="#742774" font-weight="600">srs_status (choice, 4 values)</text>
+    <text x="776" y="282" fill="#666" font-size="13">"Expiring" = a view filter, not a stored flag</text>
+    <!-- Termination -->
+    <rect x="760" y="420" width="290" height="180" rx="10" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <rect x="760" y="420" width="290" height="36" rx="10" fill="#0B5F7E"/>
+    <text x="905" y="444" text-anchor="middle" fill="#fff" font-weight="700">Termination request</text>
+    <text x="776" y="482" fill="#333">srs_sla → SLA</text>
+    <text x="776" y="508" fill="#333">srs_reason, srs_requestedend</text>
+    <text x="776" y="534" fill="#742774" font-weight="600">srs_status (choice, 4 values)</text>
+    <text x="776" y="566" fill="#666" font-size="13">one active per SLA: a rule, not schema</text>
+    <!-- Approval task -->
+    <rect x="360" y="420" width="290" height="180" rx="10" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+    <rect x="360" y="420" width="290" height="36" rx="10" fill="#0B5F7E"/>
+    <text x="505" y="444" text-anchor="middle" fill="#fff" font-weight="700">Approval task</text>
+    <text x="376" y="482" fill="#333">srs_serviceorder (optional)</text>
+    <text x="376" y="508" fill="#333">srs_terminationrequest (optional)</text>
+    <text x="376" y="534" fill="#742774" font-weight="600">srs_tasktype, srs_outcome</text>
+    <text x="376" y="560" fill="#333">srs_comment</text>
+  </g>
+  <g stroke="#0B5F7E" stroke-width="2.5" fill="none" marker-end="url(#many)">
+    <path d="M270 185 H356"/>
+    <path d="M650 200 H756"/>
+    <path d="M905 310 V416"/>
+    <path d="M505 340 V416"/>
+    <path d="M760 520 H654"/>
+  </g>
+  <g font-size="13" fill="#0B5F7E" font-weight="600">
+    <text x="280" y="175">1 : N</text>
+    <text x="668" y="190">1 : N  restrict delete</text>
+    <text x="915" y="370">1 : N</text>
+    <text x="515" y="385">1 : N</text>
+    <text x="668" y="510">1 : N</text>
+  </g>
+  <text x="40" y="660" font-size="14" fill="#444">Status is a choice (a fixed list that drives the process). Customer is a lookup (shared data). Approval steps are a table (each has an owner, a date and a comment).</text>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "ranAt": "2026-12-26T03:33:27.520Z",
+  "question": "All SLAs ending this month for orders I own",
+  "expected": "2 rows: first SLA of 'Escalator maintenance, Harbourview' and first SLA of 'Lift modernisation, Eastgate block B'. The 'Door sensor retrofit' SLA also ends this month but its order is owned by Corvane Field Team, so it must not appear.",
+  "pass": true,
+  "fetchXml": {
+    "query": "<fetch><entity name=\"srs_sla\"><attribute name=\"srs_slanumber\"/><attribute name=\"srs_startdate\"/><attribute name=\"srs_enddate\"/><attribute name=\"srs_status\"/><attribute name=\"srs_serviceorder\"/><attribute name=\"srs_slaid\"/><order attribute=\"srs_enddate\"/><filter><condition attribute=\"srs_enddate\" operator=\"this-month\"/><condition attribute=\"statecode\" operator=\"eq\" value=\"0\"/><condition attribute=\"srs_status\" operator=\"eq\" value=\"105770000\"/></filter><link-entity name=\"srs_serviceorder\" from=\"srs_serviceorderid\" to=\"srs_serviceorder\" alias=\"so\"><attribute name=\"srs_ordernumber\"/><attribute name=\"srs_title\"/><filter><condition attribute=\"ownerid\" operator=\"eq-userid\"/></filter></link-entity></entity></fetch>",
+    "rows": [
+      {
+        "sla": "SLA-1000",
+        "end": "2026-12-30",
+        "order": "SO-1004",
+        "title": "Escalator maintenance, Harbourview"
+      },
+      {
+        "sla": "SLA-1002",
+        "end": "2026-12-31",
+        "order": "SO-1005",
+        "title": "Lift modernisation, Eastgate block B"
+      }
+    ]
+  },
+  "odata": {
+    "query": "srs_slas?$select=srs_slanumber,srs_enddate&$expand=srs_serviceorder($select=srs_ordernumber,srs_title)&$filter=Microsoft.Dynamics.CRM.ThisMonth(PropertyName='srs_enddate') and statecode eq 0 and srs_status eq 105770000 and srs_serviceorder/_ownerid_value eq <my user id>&$orderby=srs_enddate",
+    "rows": [
+      {
+        "sla": "SLA-1000",
+        "end": "2026-12-30",
+        "order": "SO-1004",
+        "title": "Escalator maintenance, Harbourview"
+      },
+      {
+        "sla": "SLA-1002",
+        "end": "2026-12-31",
+        "order": "SO-1005",
+        "title": "Lift modernisation, Eastgate block B"
+      }
+    ]
+  },
+  "expiringNext30Days": [
+    {
+      "sla": "SLA-1005",
+      "end": "2026-12-29"
+    },
+    {
+      "sla": "SLA-1000",
+      "end": "2026-12-30"
+    },
+    {
+      "sla": "SLA-1002",
+      "end": "2026-12-31"
+    }
+  ]
+}
