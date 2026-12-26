@@ -4,6 +4,8 @@ All runs: Northlift Trial environment (a Dataverse trial in the US), client in D
 Data: 20 resources, 10 locations, 170 tasks. Expected result every time: 142 assignments, 28 tasks unassigned
 (every sixth task needs "Crane", and no resource has it). Assignments were deleted before every run.
 Every run below passed the same check: 142 rows, each resource's skill matches its task, no task twice.
+The runs started from code also saved which resource got each task: all 11 match `azure-run1` (`picks-comparison.json`).
+The canvas runs saved no picks, so for them only the task set and skills were checked.
 Raw results: `runs/*.json`. **These are trial timings from one machine, not production numbers.**
 
 | Where the logic runs | How it was run | Time, 3 runs (ms) | Median | Requests from the client | Transactions | Who maintains it |
@@ -27,3 +29,9 @@ Notes:
   location and does all 170 tasks in one call wasn't built or timed.
 - Ratio, my arithmetic: canvas nested ForAll median 51.1 s / canvas calling the function median 12.6 s = about 4 times.
 - The custom API with a C# plug-in wasn't built (the README says describe it from Learn).
+- Added after the PR #22 review: `replay-run4` repeats the replay with resources ordered by created date, as the
+  Azure path does. It is an order check, not a timed comparison run: same picks as `azure-run1`. The function and the
+  canvas app take Dataverse's default order, which matched here because the resources were created in order.
+- The rule ignores capacity: 5 of the 20 resources get all 142 tasks (28 or 29 each).
+- Neither the function nor the canvas buttons skip tasks that already have an assignment, so a second run doubles
+  the rows. The function's `Assigned` output is a running total for the run tag, not a count for the location.
