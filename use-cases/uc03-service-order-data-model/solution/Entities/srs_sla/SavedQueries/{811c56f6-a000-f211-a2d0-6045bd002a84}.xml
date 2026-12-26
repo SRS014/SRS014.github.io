@@ -32,6 +32,7 @@
           <filter>
             <condition attribute="srs_enddate" operator="this-month" />
             <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="srs_status" operator="eq" value="105770000" />
           </filter>
           <link-entity name="srs_serviceorder" from="srs_serviceorderid" to="srs_serviceorder" alias="so">
             <attribute name="srs_ordernumber" />
@@ -48,7 +49,7 @@
       <LocalizedName description="SLAs ending this month for my orders" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="UC3 hard query: SLA end date this month, on service orders the current user owns." languagecode="1033" />
+      <Description description="UC3 hard query: active SLAs with an end date this month, on service orders the current user owns." languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>

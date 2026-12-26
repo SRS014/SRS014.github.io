@@ -1,4 +1,2 @@
-+ view SLAs ending this month for my orders
-+ view Expiring SLAs (next 30 days)
 hard query PASS: fetch 2 row(s), OData 2 row(s); expiring view 3 row(s)
-audit: org on=true, 0 audit row(s) for the changed order
+audit: org on=true, 2 update row(s) after 30s

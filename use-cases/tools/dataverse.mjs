@@ -83,7 +83,14 @@ export async function connect({ solution } = {}) {
         if (entityId) json["@entityId"] = entityId.match(/\(([^)]+)\)$/)?.[1];
         return json;
       }
-      const retryable = res.status === 429 || res.status >= 500 || /lock|concurrent|another .* running/i.test(text);
+      // Retry throttling (429) and customization-lock refusals for any method: Dataverse rejected
+      // the request, so nothing was written. Retry other server errors only when the request is safe
+      // to repeat: a POST that committed before a 5xx reply would create a duplicate row on retry.
+      // Lock errors are matched by their wording, not the bare word "lock", which also matches
+      // "block" and "blocked" in ordinary validation errors.
+      const safeToRepeat = method !== "POST";
+      const lockError = /\b(locked|lock on|unable to acquire|concurrent (?:operation|request)s?|another \w+ (?:is )?(?:already )?running|previous \[?\w+\]? running)\b/i.test(text);
+      const retryable = res.status === 429 || lockError || (safeToRepeat && res.status >= 500);
       if (retryable && attempt < 6) {
         const wait = Number(res.headers.get("Retry-After") ?? 0) * 1000 || 3000 * attempt;
         console.warn(`  ${method} ${path.slice(0, 80)} -> ${res.status}, retrying in ${wait / 1000}s`);
