@@ -6,7 +6,10 @@
 // azure  : read resources and tasks (2 calls), POST them to the local Azure Function, write the result back
 //          in one $batch changeset (1 call).
 // Before each run all assignments are deleted, so runs don't see each other's rows.
-import { writeFileSync, mkdirSync } from "node:fs";
+// "First resource with the skill" needs an order. The replay and Azure paths use created-on order. The
+// Power Fx function and the canvas app use LookUp/First, which take Dataverse's default order: in this
+// build that gave the same picks, because the resources were created in name order, but it isn't promised.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { connect } from "../../tools/dataverse.mjs";
 
 const [mode, runNo = "1"] = process.argv.slice(2);
@@ -28,7 +31,7 @@ if (mode === "replay") {
   for (const l of locs) {
     const tasks = (await call("GET", `srs_worktasks?$select=srs_worktaskid,srs_name,srs_requiredskill,srs_hours&$filter=_srs_location_value eq ${l.srs_locationid}`)).value;
     for (const t of tasks) {
-      const r = (await call("GET", `srs_resources?$select=srs_resourceid,srs_name&$filter=srs_skill eq '${t.srs_requiredskill}'&$top=1`)).value[0];
+      const r = (await call("GET", `srs_resources?$select=srs_resourceid,srs_name&$filter=srs_skill eq '${t.srs_requiredskill}'&$orderby=createdon&$top=1`)).value[0];
       if (!r) continue;
       await call("POST", "srs_assignments", { srs_name: `${t.srs_name} to ${r.srs_name}`, srs_hours: t.srs_hours, srs_run: tag,
         "srs_resource@odata.bind": `/srs_resources(${r.srs_resourceid})`, "srs_worktask@odata.bind": `/srs_worktasks(${t.srs_worktaskid})` });
@@ -73,8 +76,10 @@ const got = rows.map((r) => r.srs_worktask?.srs_name);
 const skillOk = rows.every((r) => r.srs_resource?.srs_skill === r.srs_worktask?.srs_requiredskill);
 const sameSet = got.length === expected.size && new Set(got).size === got.length && got.every((n) => expected.has(n));
 const picks = Object.fromEntries(rows.map((r) => [r.srs_worktask.srs_name, r.srs_resource.srs_name]).sort());
+let samePicksAsAzureRun1 = null;
+try { const ref = JSON.parse(readFileSync(new URL("../evidence/runs/azure-run1.json", import.meta.url), "utf8")).picks; samePicksAsAzureRun1 = Object.keys({ ...ref, ...picks }).every((k) => ref[k] === picks[k]); } catch {}
 const result = { mode, run: Number(runNo), tag, ms, requests, assignments: rows.length, expected: expected.size, unassigned: allTasks.length - rows.length,
-  skillMatches: skillOk, sameTaskSet: sameSet, result: skillOk && sameSet ? "pass" : "fail", at: new Date().toISOString() };
+  skillMatches: skillOk, sameTaskSet: sameSet, samePicksAsAzureRun1, result: skillOk && sameSet ? "pass" : "fail", at: new Date().toISOString() };
 mkdirSync(new URL("../evidence/runs/", import.meta.url), { recursive: true });
 writeFileSync(new URL(`../evidence/runs/${tag}.json`, import.meta.url), JSON.stringify({ ...result, picks }, null, 2));
 console.log(JSON.stringify(result));
