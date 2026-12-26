@@ -1,0 +1,5 @@
+[
+  { "name": "01-solution", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/solutions", "click": ["SRS Transactional Outbox"], "wait": 18000 },
+  { "name": "02-outbox", "url": "https://make.powerapps.com/e/${PP_ENV_ID}/s/00000001-0000-0000-0001-00000000009b/t/srs_outbox", "wait": 20000 },
+  { "name": "03-contact", "url": "https://make.powerapps.com/e/${PP_ENV_ID}/s/00000001-0000-0000-0001-00000000009b/t/contact", "wait": 20000 }
+]

@@ -1,0 +1,182 @@
+{
+  "ranAt": "2026-12-26T00:50:16.323Z",
+  "note": "Queue is a local stand-in (append-only JSON-lines file), not Azure Service Bus or its emulator. Message IDs are shown as m1..m3.",
+  "steps": [
+    {
+      "name": "Three contact updates create three Pending rows",
+      "expected": "3 rows, all Pending, attempts 0",
+      "observed": [
+        {
+          "id": "m1",
+          "status": "Pending",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "id": "m2",
+          "status": "Pending",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "id": "m3",
+          "status": "Pending",
+          "attempts": 0,
+          "lastError": null
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "Queue outage: rows stay Pending, attempts 1, error kept",
+      "expected": "3 still Pending, attempts 1, lastError set, queue empty",
+      "observed": {
+        "publisher": {
+          "read": 3,
+          "sent": 0,
+          "failed": 0,
+          "stillPending": 3,
+          "crashed": 0
+        },
+        "rows": [
+          {
+            "id": "m1",
+            "status": "Pending",
+            "attempts": 1,
+            "lastError": "queue unavailable (simulated outage)"
+          },
+          {
+            "id": "m2",
+            "status": "Pending",
+            "attempts": 1,
+            "lastError": "queue unavailable (simulated outage)"
+          },
+          {
+            "id": "m3",
+            "status": "Pending",
+            "attempts": 1,
+            "lastError": "queue unavailable (simulated outage)"
+          }
+        ],
+        "queueLength": 0
+      },
+      "result": "pass"
+    },
+    {
+      "name": "Crash between send and mark: message on the queue, row still Pending",
+      "expected": "queue has 1, first row Pending, attempts 2",
+      "observed": {
+        "publisher": {
+          "read": 3,
+          "sent": 0,
+          "failed": 0,
+          "stillPending": 0,
+          "crashed": 1
+        },
+        "rows": [
+          {
+            "id": "m1",
+            "status": "Pending",
+            "attempts": 2,
+            "lastError": "queue unavailable (simulated outage)"
+          },
+          {
+            "id": "m2",
+            "status": "Pending",
+            "attempts": 1,
+            "lastError": "queue unavailable (simulated outage)"
+          },
+          {
+            "id": "m3",
+            "status": "Pending",
+            "attempts": 1,
+            "lastError": "queue unavailable (simulated outage)"
+          }
+        ],
+        "queueLength": 1
+      },
+      "result": "pass"
+    },
+    {
+      "name": "Restart: all rows Sent, first message on the queue twice",
+      "expected": "3 Sent, queue has 4 messages with 3 unique IDs",
+      "observed": {
+        "publisher": {
+          "read": 3,
+          "sent": 3,
+          "failed": 0,
+          "stillPending": 0,
+          "crashed": 0
+        },
+        "rows": [
+          {
+            "id": "m1",
+            "status": "Sent",
+            "attempts": 3,
+            "lastError": null
+          },
+          {
+            "id": "m2",
+            "status": "Sent",
+            "attempts": 2,
+            "lastError": null
+          },
+          {
+            "id": "m3",
+            "status": "Sent",
+            "attempts": 2,
+            "lastError": null
+          }
+        ],
+        "queue": [
+          "m1",
+          "m1",
+          "m2",
+          "m3"
+        ]
+      },
+      "result": "pass"
+    },
+    {
+      "name": "Consumer applies 3, skips 1 duplicate",
+      "expected": "applied 3, duplicates 1 (m1), read model shows the last title, 3 updates",
+      "observed": {
+        "consumer": {
+          "received": 4,
+          "applied": 3,
+          "duplicates": 1,
+          "duplicateIds": [
+            "m1"
+          ]
+        },
+        "readModel": [
+          {
+            "jobTitle": "Operations manager",
+            "updates": 3
+          }
+        ]
+      },
+      "result": "pass"
+    },
+    {
+      "name": "Full replay: nothing applied twice",
+      "expected": "applied 0, duplicates 4, read model still 3 updates",
+      "observed": {
+        "consumer": {
+          "received": 4,
+          "applied": 0,
+          "duplicates": 4,
+          "duplicateIds": [
+            "m1",
+            "m1",
+            "m2",
+            "m3"
+          ]
+        },
+        "readModelUpdates": 3
+      },
+      "result": "pass"
+    }
+  ],
+  "duplicateLogRows": 5
+}

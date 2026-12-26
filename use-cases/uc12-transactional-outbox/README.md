@@ -50,3 +50,17 @@ Docker Desktop is free for personal use (check its licence terms). The emulator 
 - https://learn.microsoft.com/azure/service-bus-messaging/overview-emulator
 - https://learn.microsoft.com/azure/service-bus-messaging/test-locally-with-service-bus-emulator
 - https://learn.microsoft.com/power-apps/developer/data-platform/plug-ins
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md). Case study: [/case-studies/transactional-outbox-dataverse/](../../src/content/case-studies/transactional-outbox-dataverse.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** Table, plug-in and synchronous PostOperation step on contact update; one update → one Pending row |
+| 2 | **Pass.** Forced failure after the outbox write: the call fails, no outbox row, job title unchanged (Web API and maker grid) |
+| 3 | **Emulator: not run** (Docker Desktop install didn't finish). **Publisher: pass against a local stand-in queue, not Service Bus.** Outage → rows stay Pending; crash between send and mark → resent after restart |
+| 4 | **Pass (stand-in queue).** 4 messages received, 3 applied, 1 duplicate skipped and logged; full replay applied nothing |
+| 5 | **Written:** [evidence/comparison.md](evidence/comparison.md). The direct flow wasn't built or run (flow tools need the Azure CLI) |
+
+**Build change from the design:** the company in the build is Corvane Facilities as planned. The `srs_createdon` column wasn't added because Dataverse's own `createdon` does the job, and a `srs_lasterror` column was added so a failed send keeps its reason.

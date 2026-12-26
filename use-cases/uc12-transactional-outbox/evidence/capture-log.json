@@ -1,0 +1,23 @@
+[
+  {
+    "name": "01-solution",
+    "status": "captured",
+    "start": 0,
+    "end": 40.562,
+    "title": "Power Apps | Solutions - SRS Transactional Outbox"
+  },
+  {
+    "name": "02-outbox",
+    "status": "captured",
+    "start": 40.564,
+    "end": 60.931,
+    "title": "Power Apps"
+  },
+  {
+    "name": "03-contact",
+    "status": "captured",
+    "start": 60.933,
+    "end": 81.232,
+    "title": "Power Apps"
+  }
+]

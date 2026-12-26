@@ -1,0 +1,14 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.521
+One solution: the outbox table, the plug-in assembly, and one synchronous step on contact update.
+
+2
+00:00:13.521 --> 00:00:20.311
+Every contact change leaves an outbox row in the same transaction. Three were sent after an outage and a crash. One waits.
+
+3
+00:00:20.311 --> 00:00:27.077
+A save with the test failure flag was refused. The job title kept its last good value and no outbox row was added.
+

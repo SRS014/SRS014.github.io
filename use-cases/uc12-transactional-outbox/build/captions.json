@@ -1,0 +1,6 @@
+{
+  "01-solution": "One solution: the outbox table, the plug-in assembly, and one synchronous step on contact update.",
+  "02-outbox": "Every contact change leaves an outbox row in the same transaction. Three were sent after an outage and a crash. One waits.",
+  "03-contact": "A save with the test failure flag was refused. The job title kept its last good value and no outbox row was added.",
+  "__poster": "02-outbox"
+}
