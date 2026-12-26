@@ -15,30 +15,16 @@ const stages = [
   ["Submitted", "srs_submittedon", "Submitted on"],
   ["Approved", "srs_contractvalue", "Contract value"],
   ["Active", "srs_status", "Status"],
-].map(([name, field, fieldLabel]) => ({ name, field, fieldLabel, stageId: randomUUID(), stepId: randomUUID(), controlId: randomUUID() }));
-
-const lit = (v) => `<InArgument x:TypeArguments="x:String"><Literal x:TypeArguments="x:String" Value="${v}" /></InArgument>`;
-const AQN = (t) => `Microsoft.Crm.Workflow.Activities.${t}, Microsoft.Crm.Workflow, Version=9.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35`;
-let k = 1;
-const _unusedStageXml = (s) => {
-  const stageN = ++k, stepN = ++k, ctlN = ++k;
-  return `<mxswa:ActivityReference AssemblyQualifiedName="${AQN("StageComposite")}" DisplayName="StageStep${stageN}: ${s.name}"><mxswa:ActivityReference.Properties>` +
-    `<sco:Collection x:TypeArguments="Variable" x:Key="Variables" /><sco:Collection x:TypeArguments="Activity" x:Key="Activities">` +
-    `<mxswa:ActivityReference AssemblyQualifiedName="${AQN("StepComposite")}" DisplayName="StepStep${stepN}: ${s.fieldLabel}"><mxswa:ActivityReference.Properties>` +
-    `<sco:Collection x:TypeArguments="Variable" x:Key="Variables" /><sco:Collection x:TypeArguments="Activity" x:Key="Activities">` +
-    `<Sequence DisplayName="ControlStep${ctlN}"><mcwb:Control ControlId="${s.controlId}" IsSystemControl="False" IsUnbound="False" SystemStepType="0">` +
-    `<mcwb:Control.ClassId>${lit("{4273EDBD-AC1D-40D3-9FB2-095C621B552D}")}</mcwb:Control.ClassId>` +
-    `<mcwb:Control.ControlDisplayName>${lit(s.fieldLabel)}</mcwb:Control.ControlDisplayName>` +
-    `<mcwb:Control.DataFieldName>${lit(s.field)}</mcwb:Control.DataFieldName>` +
-    `<mcwb:Control.Parameters>${lit("")}</mcwb:Control.Parameters></mcwb:Control></Sequence></sco:Collection>` +
-    `<sco:Collection x:TypeArguments="mcwo:StepLabel" x:Key="StepLabels"><mcwo:StepLabel Description="${s.fieldLabel}" LabelId="${s.stepId}" LanguageCode="1033" /></sco:Collection>` +
-    `<x:String x:Key="ProcessStepId">${s.stepId}</x:String><x:Boolean x:Key="IsProcessRequired">False</x:Boolean></mxswa:ActivityReference.Properties></mxswa:ActivityReference>` +
-    `</sco:Collection><sco:Collection x:TypeArguments="mcwo:StepLabel" x:Key="StepLabels"><mcwo:StepLabel Description="${s.name}" LabelId="${s.stageId}" LanguageCode="1033" /></sco:Collection>` +
-    `<x:String x:Key="StageId">${s.stageId}</x:String><x:Null x:Key="StageCategory" /><x:Null x:Key="NextStageId" /></mxswa:ActivityReference.Properties></mxswa:ActivityReference>`;
-};
+].map(([name, field, fieldLabel]) => ({ name, field, fieldLabel }));
 
 if (wf.statecode === 0) {
   // Attempt 2: clone the designer's own stage block, changing only labels and ids (no field binding).
+  // Only from the designer's untouched draft (one "New Stage" block). In the build run the stage write saved
+  // and only activation failed, so the draft now holds 4 cloned stages. Re-running the clone on that
+  // would multiply them, so stop instead.
+  const stageCount = (wf.xaml.match(/Microsoft\.Crm\.Workflow\.Activities\.StageComposite/g) ?? []).length;
+  if (stageCount !== 1 || !wf.xaml.includes('Description="New Stage"'))
+    throw new Error(`The draft has ${stageCount} stage(s), not the designer's single "New Stage". Finish it in the designer instead of re-running this script.`);
   const m = wf.xaml.match(/<mxswa:ActivityReference AssemblyQualifiedName="Microsoft\.Crm\.Workflow\.Activities\.StageComposite[\s\S]*?<x:Null x:Key="NextStageId" \/><\/mxswa:ActivityReference\.Properties><\/mxswa:ActivityReference>/);
   if (!m) throw new Error("Stage block not found in the draft xaml.");
   const tpl = m[0];

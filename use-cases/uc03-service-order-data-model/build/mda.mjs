@@ -73,7 +73,14 @@ const views = [
   await setDefaultView("srs_terminationrequest", ["srs_name", "srs_sla", "srs_requestedend", "srs_status"], "srs_terminationrequestid", "srs_name"),
   await setDefaultView("srs_approvaltask", ["srs_name", "srs_tasktype", "srs_outcome", "srs_serviceorder", "srs_terminationrequest"], "srs_approvaltaskid", "srs_name"),
 ];
-const extraViews = (await api("GET", "savedqueries?$select=savedqueryid&$filter=returnedtypecode eq 'srs_sla' and querytype eq 0 and isdefault eq false")).value.map((v) => v.savedqueryid);
+// Once an app lists views for a table, users see only the listed views. So list every public view
+// (querytype 0) of the four tables, not just the default: "Inactive ...", "My ..." and the rest.
+// query-and-views.mjs (next step) adds the views it creates to the app the same way.
+const appTables = ["srs_serviceorder", "srs_sla", "srs_terminationrequest", "srs_approvaltask"];
+const extraViews = [];
+for (const t of appTables)
+  for (const q of (await api("GET", `savedqueries?$select=savedqueryid&$filter=returnedtypecode eq '${t}' and querytype eq 0 and isdefault eq false`)).value)
+    extraViews.push(q.savedqueryid);
 console.log("views updated");
 
 const sub = (id, entity, title) => `<SubArea Id="${id}" Entity="${entity}" Client="All" Sku="All,OnPremise,Live,SPLA"><Titles><Title LCID="1033" Title="${title}" /></Titles></SubArea>`;
