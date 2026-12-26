@@ -1,0 +1,6 @@
+[
+  { "name": "01-purchase-orders", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_purchaseorder", "wait": 30000 },
+  { "name": "02-prompt-builder", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/aibuilder/prompts", "wait": 20000 },
+  { "name": "03-acknowledgments", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_acknowledgment", "wait": 30000 },
+  { "name": "04-match-outcomes", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_matchoutcome", "wait": 30000 }
+]

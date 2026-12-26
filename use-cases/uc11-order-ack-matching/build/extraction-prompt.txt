@@ -1,0 +1,12 @@
+Read the supplier order acknowledgment below and return only a JSON object, with no other text and no code fences.
+
+Keys:
+- poNumber: the buyer's purchase order number, written as PO- followed by five digits.
+- supplier: the supplier's company name.
+- lines: an array of objects with item, quantity (number) and unitPrice (number), one per ordered item.
+- confirmedDelivery: the date the goods will arrive, as YYYY-MM-DD. If the supplier gives a ship date and an arrival date, use the arrival date.
+- confidence: a number from 0 to 1 for how sure you are that every field is right.
+
+For item, use the matching name from this catalog when the line clearly refers to it, otherwise copy the supplier's wording: M12 anchor bolt; Guide rail bracket GRB-90; Travelling cable 24-core (m); T89 guide rail 5m; Door hanger roller; Landing push button; Car operating panel.
+
+Don't calculate or correct anything. Copy numbers as the supplier wrote them.

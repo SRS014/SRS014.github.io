@@ -50,3 +50,17 @@ Purchase orders to load: [samples/purchase-orders.json](samples/purchase-orders.
 - https://learn.microsoft.com/azure/foundry/agents/overview
 - https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-claude
 - https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** 4 tables; 5 POs and 7 lines match the JSON |
+| 2 | **Pass, as free prompt builder tests.** GPT-6 Luna (Basic) extracted all 5 samples correctly, including ack-05. A rules-only parser got 3 of 5 |
+| 3 | **Rules and outcomes: pass** (5 unit tests; 3 matches, 2 exceptions written to Dataverse by a script). **Flow and Teams: not run** (flow tools need the Azure CLI; prompt runs in a flow need credits). Design: [evidence/flow-design.md](evidence/flow-design.md) |
+| 4 | **Not run: not available.** No Anthropic models listed in the prompt builder; enabling them is a tenant admin decision |
+| 5 | **Not run: paid.** [evidence/foundry-design.md](evidence/foundry-design.md) |
+
+**Learn check:** Microsoft's reference architecture uses a matching *agent* that applies the tolerance rules. This design keeps the agent for extraction and moves the decision into fixed rules.

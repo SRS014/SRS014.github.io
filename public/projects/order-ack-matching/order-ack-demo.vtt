@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.355
+Five purchase orders from a fictional lift company, loaded into Dataverse.
+
+2
+00:00:10.355 --> 00:00:17.193
+AI extraction was tested in the prompt builder, where Learn says tests are free. All five came back right.
+
+3
+00:00:17.193 --> 00:00:27.352
+Each acknowledgment is stored with its raw text and the extracted JSON.
+
+4
+00:00:27.352 --> 00:00:37.474
+Fixed rules decide: three matches, and two exceptions for a price 4.5% over and a delivery 9 days late.
+

@@ -1,0 +1,61 @@
+{
+  "ranAt": "2026-12-26T00:34:42.056Z",
+  "rulesVersion": "qty exact; price ±2%; late ≤5 days",
+  "ai": {
+    "ack-01-clean.txt": {
+      "outcome": "Match",
+      "reasons": []
+    },
+    "ack-02-clean.txt": {
+      "outcome": "Match",
+      "reasons": []
+    },
+    "ack-03-price.txt": {
+      "outcome": "Exception",
+      "reasons": [
+        "T89 guide rail 5m: unit price 190.19, PO 182 (+4.5%, limit ±2%)"
+      ]
+    },
+    "ack-04-date.txt": {
+      "outcome": "Exception",
+      "reasons": [
+        "Delivery 2027-02-21: 9 days after the requested 2027-02-12 (limit 5)"
+      ]
+    },
+    "ack-05-messy.txt": {
+      "outcome": "Match",
+      "reasons": []
+    }
+  },
+  "rulesParserForComparison": {
+    "ack-01-clean.txt": "Match",
+    "ack-02-clean.txt": "Exception",
+    "ack-03-price.txt": "Exception",
+    "ack-04-date.txt": "Exception",
+    "ack-05-messy.txt": "Exception"
+  },
+  "dataverse": [
+    {
+      "name": "ack-01-clean.txt: Match",
+      "reasons": "All lines within tolerance"
+    },
+    {
+      "name": "ack-02-clean.txt: Match",
+      "reasons": "All lines within tolerance"
+    },
+    {
+      "name": "ack-03-price.txt: Exception",
+      "reasons": "T89 guide rail 5m: unit price 190.19, PO 182 (+4.5%, limit ±2%)"
+    },
+    {
+      "name": "ack-04-date.txt: Exception",
+      "reasons": "Delivery 2027-02-21: 9 days after the requested 2027-02-12 (limit 5)"
+    },
+    {
+      "name": "ack-05-messy.txt: Match",
+      "reasons": "All lines within tolerance"
+    }
+  ],
+  "pass": true,
+  "summary": "3 matches, 2 exceptions"
+}
