@@ -22,6 +22,9 @@
     <AppModuleComponent type="26" id="{e4865558-c96f-4929-a39f-7f04edc9a7d3}" />
     <AppModuleComponent type="26" id="{43d01692-24c9-4e4e-9a8c-8da98916d790}" />
     <AppModuleComponent type="26" id="{b6c1f698-7740-47d5-a885-ba180bc08d1f}" />
+    <AppModuleComponent type="26" id="{fbce9482-a0b4-441e-8941-d829891bcbdd}" />
+    <AppModuleComponent type="26" id="{40be7d40-9d85-4bd7-a365-ea14dd917274}" />
+    <AppModuleComponent type="26" id="{d7149ed3-778d-41fe-af8a-fe2c59673cd8}" />
     <AppModuleComponent type="60" id="{c7b88eb8-9371-4d93-b4f3-42d5f7e15fa4}" />
     <AppModuleComponent type="60" id="{dc4fbb48-c265-40d7-bb4f-92988e78490e}" />
     <AppModuleComponent type="60" id="{10f0d74f-848e-4cef-91a0-a28d35b76847}" />
@@ -29,6 +32,9 @@
     <AppModuleComponent type="62" schemaName="srs_CorvaneServiceOrders" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
+    <Role id="{7a5a7ae1-a500-f211-a2d0-6045bd002a84}" />
+    <Role id="{5b5a7ae1-a500-f211-a2d0-6045bd002a84}" />
+    <Role id="{405a7ae1-a500-f211-a2d0-6045bd002a84}" />
     <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
   </AppModuleRoleMaps>

@@ -1,0 +1,11 @@
+<dvtablesearch dvtablesearchid="db24db40-a100-f211-a2cd-70a8a5b1ec21">
+  <appmoduleuniquename>srs_CorvaneServiceOrders</appmoduleuniquename>
+  <iscustomizable>1</iscustomizable>
+  <m365appmoduleid>
+    <uniquename>srs_CorvaneServiceOrders</uniquename>
+  </m365appmoduleid>
+  <name>M365_Primary_model_srs_CorvaneServiceOrders</name>
+  <searchtype>0</searchtype>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</dvtablesearch>
