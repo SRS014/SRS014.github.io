@@ -28,7 +28,7 @@ Most of the thinking went into three small choices.
 
 1. **Status is a choice column, not a lookup or its own table.** It's a fixed list (Draft, Submitted, Approved and so on) and it drives the process. Making it a table adds a join and a screen for something that almost never changes.
 2. **Approval steps are a table, not columns on the order.** Each step has an owner, a date, an outcome and a comment, and an order can have several. Columns like "Approver 1" and "Approver 2" break the day a third approver appears.
-3. **"Expiring" is a view, not a stored flag.** The view shows SLAs with an end date in the next 30 days. A stored flag needs a job to keep it true, and it goes stale the day the job fails. A filter can't go stale.
+3. **"Expiring" is a view, not a stored flag.** The view shows active SLAs with an end date in the next 30 days. A stored flag needs a job to keep it true, and it goes stale the day the job fails. A filter can't go stale.
 
 There's one rule I left out of the schema on purpose: "at most one active termination per SLA." A lookup can't say "at most one active". That belongs in a plug-in or a flow check, and the design says so.
 
@@ -40,9 +40,9 @@ The real test was one question: **"Which SLAs end this month on orders I own?"**
 
 Not everything worked:
 
-- **The business process flow failed.** Its designer asked me to re-enter my password, which an unattended run can't do. I tried writing the stages straight into the draft through the API. Microsoft doesn't support that, and both attempts were rejected. So the stages exist on paper and in a draft, not in a working flow.
+- **The business process flow failed.** Its designer asked me to re-enter my password, which an unattended run can't do. I tried writing the stages straight into the draft through the API. Microsoft doesn't support that. The first attempt was rejected. The second saved four stages, but activation was rejected. So the stages exist in a draft, not in a working flow.
 - **No fresh trial.** My tenant allows one trial environment, and an earlier case is using it. I built in that one, in a separate solution, and exported it to Git.
-- **Auditing works in a trial.** I checked, because the plan asked. The audit rows showed up, just not in the first read five seconds after the change.
+- **Auditing works in a trial.** I checked, because the plan asked. The audit rows showed up within 30 seconds, just not in the first read five seconds after the change.
 
 ## Where SharePoint lists would have broken
 

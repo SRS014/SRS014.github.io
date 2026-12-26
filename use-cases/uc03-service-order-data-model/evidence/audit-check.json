@@ -1,14 +1,38 @@
 {
-  "ranAt": "2026-12-25T20:23:13.416Z",
-  "orgAuditBefore": false,
+  "ranAt": "2026-12-26T03:34:02.684Z",
+  "orgAuditBefore": true,
   "orgAuditAfter": true,
   "change": "Updated the title of the 'Annual inspection' order twice",
-  "auditRowsFound": 0,
-  "rows": [],
-  "answer": "Auditing works in this trial environment. The first read 5 seconds after the change returned 0 rows; a re-read about 10 minutes later returned both update rows.",
-  "recheck": {
-    "ranAt": "about 10 minutes after the first read (exact time not logged)",
-    "auditRowsFound": 2,
-    "operation": "Update (action 2) x2, plus the organization audit change (action 104)"
-  }
+  "changedAfter": "2026-12-26T03:33:27.123Z",
+  "reads": [
+    {
+      "at": "2026-12-26T03:33:35.243Z",
+      "secondsAfterChange": 5,
+      "updateRows": 0
+    },
+    {
+      "at": "2026-12-26T03:33:46.360Z",
+      "secondsAfterChange": 15,
+      "updateRows": 1
+    },
+    {
+      "at": "2026-12-26T03:34:02.380Z",
+      "secondsAfterChange": 30,
+      "updateRows": 2
+    }
+  ],
+  "auditRowsFound": 2,
+  "rows": [
+    {
+      "createdon": "2026-12-26T03:33:28.764Z",
+      "operation": 2,
+      "action": 2
+    },
+    {
+      "createdon": "2026-12-26T03:33:29.155Z",
+      "operation": 2,
+      "action": 2
+    }
+  ],
+  "answer": "Auditing works in this trial environment: both update rows were readable 30 seconds after the change."
 }
