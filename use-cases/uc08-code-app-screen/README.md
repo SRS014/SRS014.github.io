@@ -41,3 +41,15 @@ End users need Power Apps Premium; my trial covers me. The code apps CLI moved f
 - https://learn.microsoft.com/power-apps/developer/code-apps/overview
 - https://learn.microsoft.com/power-apps/developer/code-apps/how-to/add-dataverse-action-function
 - https://learn.microsoft.com/power-apps/developer/code-apps/how-to/alm
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md). Comparison: [evidence/comparison.md](evidence/comparison.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** Code apps turned on in PPAC, still on after reload |
+| 2 | **Pass.** Code app published with the npm Power Apps CLI; 9 of 9 unit tests; choosing CFG-A wrote a `srs_quoteselection` row (checked through the Web API) |
+| 3 | **Pass as a canvas screen in Studio Preview**, not embedded as a custom page in a model-driven app. Same totals; a format bug found by eye and fixed |
+| 4 | **Pass.** `evidence/comparison.md` |
+

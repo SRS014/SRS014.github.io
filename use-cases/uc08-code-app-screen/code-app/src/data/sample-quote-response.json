@@ -1,0 +1,28 @@
+{
+  "quoteId": "Q-24017",
+  "customer": "Linden Park Offices",
+  "currency": "USD",
+  "configurations": [
+    {
+      "code": "CFG-A",
+      "type": "standard",
+      "label": "8-person passenger lift, 6 floors",
+      "components": [
+        { "part": "Traction machine", "qty": 1, "pricing": { "base": 18400, "rules": [ { "kind": "discount", "reason": "Framework agreement", "percent": 5 } ] } },
+        { "part": "Car and doors", "qty": 1, "pricing": { "base": 12600, "rules": [] } },
+        { "part": "Landing doors", "qty": 6, "pricing": { "base": 1350, "rules": [ { "kind": "surcharge", "reason": "Fire-rated", "percent": 12 } ] } }
+      ]
+    },
+    {
+      "code": "CFG-B",
+      "type": "custom",
+      "label": "Panoramic lift, glass car, 6 floors",
+      "components": [
+        { "part": "Traction machine", "qty": 1, "pricing": { "base": 18400, "rules": [] } },
+        { "part": "Glass car", "qty": 1, "pricing": { "base": 31200, "rules": [ { "kind": "engineering", "reason": "Structural review", "fixed": 2400 } ] } },
+        { "part": "Landing doors", "qty": 6, "pricing": { "base": 1350, "rules": [] } }
+      ],
+      "engineeringNotes": [ { "by": "Design team", "note": "Glass panels need wind-load check for the atrium.", "blocking": true } ]
+    }
+  ]
+}
