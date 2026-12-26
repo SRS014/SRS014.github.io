@@ -48,13 +48,13 @@ It failed. "Solution package type did not match requested type."
 
 My template only exported the unmanaged solution. Learn says it plainly: the packaging tool "can't convert one type to another". To pack a managed solution from source control, you have to export both types and unpack them together. I'd read my own workflow several times, and it looked right. It would have failed on the first real release.
 
-The fix was one extra export step and one changed word (`Unmanaged` to `Both`). After that, the managed pack worked, and so did the unmanaged one from the same folder.
+The fix was one extra export step and one changed word (`Unmanaged` to `Both`). After that, the managed pack worked, and so did the unmanaged one from the same folder. The fix sits in an open pull request in the template. I haven't merged it yet, so the template's main branch still has the bug.
 
 I also got the very first sign-in check wrong. The value I saved as the client secret had picked up the next line of the command's output. The first run failed, I fixed it, and the second passed. Both runs are still in the public history. I'd rather show that than pretend it went smoothly.
 
 ## What I still haven't done
 
-The import into a target has never run. Neither has a full rebuild: new environment, pack from main, import, open the app. Until I rehearse that, "I could rebuild from Git" is a belief, not a fact. It's first on my list for when the trial runs out.
+The import into a target has never run. Neither has a full rebuild: new environment, pack from main, import, open the app. Main doesn't even hold the solution yet, because I haven't merged an export. Until I do that and rehearse the rebuild, "I could rebuild from Git" is a belief, not a fact. It's first on my list for when the trial runs out.
 
 ## Takeaway
 

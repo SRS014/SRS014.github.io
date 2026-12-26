@@ -2,8 +2,8 @@
   "01-repo": "The public template repo: three workflows. Nothing in it depends on the trial environment surviving.",
   "02-runs": "Every run is on record: the sign-in check, then the exports.",
   "03-export-run": "Export and unpack: the solution comes out of the trial environment as readable XML.",
-  "04-export-pr": "Each export becomes a pull request. Nothing reaches main without review.",
+  "04-export-pr": "Each export becomes a pull request, so a person can read the change before it's merged.",
   "05-column-diff": "One column changed in dev. The diff between two exports is two lines: MaxLength 200 to 250.",
-  "06-fix-pr": "Testing the pack step found a bug: an unmanaged-only export can't pack as managed. The fix exports both.",
+  "06-fix-pr": "Testing the pack step found a bug: an unmanaged-only export can't pack as managed. The fix, still an open pull request, exports both.",
   "__poster": "05-column-diff"
 }
