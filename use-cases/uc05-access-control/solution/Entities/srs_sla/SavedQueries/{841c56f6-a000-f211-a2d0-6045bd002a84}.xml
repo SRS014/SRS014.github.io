@@ -32,6 +32,7 @@
           <filter>
             <condition attribute="srs_enddate" operator="next-x-days" value="30" />
             <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="srs_status" operator="eq" value="105770000" />
           </filter>
         </entity>
       </fetch>
@@ -41,7 +42,7 @@
       <LocalizedName description="Expiring SLAs (next 30 days)" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Expiring is a view filter, not a stored flag, so it can't go stale." languagecode="1033" />
+      <Description description="Active SLAs with an end date in the next 30 days. Expiring is this filter, not a stored status, so it can't go stale." languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>
