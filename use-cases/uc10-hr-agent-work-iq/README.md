@@ -7,7 +7,8 @@
 ## Decision note (draft)
 
 - **Recommendation:** start with Dataverse for HR cases and leave balances, and SharePoint for policies, on the standard harness. It's predictable and testable. Add Work IQ only when answers need the person's own emails, meetings or files.
-- **Rejected:** Work IQ by default (billed by usage; the Business apps workload is **preview**). The HCM vendor's own assistant (covers one system of three).
+- **Rejected:** Work IQ by default (billed by usage, and in Copilot Studio it runs only on the Microsoft Copilot harness). The HCM vendor's own assistant (covers one system of three).
+- **Correction after the Learn check (26 Dec 2026):** I'd written that the Business Apps workload is preview. Learn doesn't say that now: Business Apps is simply not selected by default. Learn's Work IQ page is titled "(preview)" but says Work IQ is generally available, with some workloads in preview.
 - **What would change it:** existing Microsoft 365 Copilot licences and a wish to have the assistant inside Copilot. Then Work IQ is the natural layer.
 
 ## Design: one source per question type
@@ -30,7 +31,7 @@ The free build covers the first three. The fourth is designed on paper with a cr
 | 3 | 10 test questions (3 policy, 3 case, 2 balance, 2 "my context"); mark which needed Work IQ | 0.5 | `evidence/results.csv` |
 | 4 | Work IQ design on paper: workloads, permissions, what it adds, estimator output | 1 | `evidence/work-iq-design.md` |
 
-Work IQ can't be tested at zero cost: don't build it. The tenant needs SharePoint, and an admin must enable Work IQ. Check the trial dates before starting.
+Work IQ can't be tested at zero cost: don't build it. (Learn: Work IQ in Copilot Studio uses the Microsoft Copilot harness, where previewing and testing also consume credits.) The tenant needs SharePoint, and an admin must enable Work IQ. Check the trial dates before starting.
 
 ## Content
 
@@ -45,3 +46,14 @@ Work IQ can't be tested at zero cost: don't build it. The tenant needs SharePoin
 - https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 - https://learn.microsoft.com/power-apps/maker/data-platform/business-applications-work-iq
 - https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md). Work IQ design: [evidence/work-iq-design.md](evidence/work-iq-design.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** Three policies in a SharePoint site; both tables with 5 rows each, plus an employee role that reads only its own rows |
+| 2 | **Not run: the standard harness isn't in the licence**, and chats need Copilot Credits (paid). Stand-in: the 5 case and balance questions as Web API calls as the test employee, 7 of 7 checks pass |
+| 3 | **Written, not run** by an agent. Q9 and Q10 need Work IQ |
+| 4 | **Pass.** Estimator: 2,760 credits a month for the standard agent (my traffic assumptions). Work IQ couldn't be estimated: no option for the Microsoft Copilot harness |

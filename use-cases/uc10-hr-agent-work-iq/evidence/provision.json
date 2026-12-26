@@ -1,0 +1,76 @@
+{
+  "ranAt": "2026-12-26T00:09:07.510Z",
+  "tables": {
+    "srs_hrcase": "srs_hrcases",
+    "srs_leavebalance": "srs_leavebalances"
+  },
+  "cases": [
+    {
+      "ownedBy": "test employee",
+      "number": "HR-1001",
+      "title": "Laptop allowance claim",
+      "status": "Waiting on HR"
+    },
+    {
+      "ownedBy": "test employee",
+      "number": "HR-1002",
+      "title": "Change of bank account",
+      "status": "Resolved"
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "number": "HR-1003",
+      "title": "Paternity leave request",
+      "status": "Open"
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "number": "HR-1004",
+      "title": "Safety training place",
+      "status": "Waiting on employee"
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "number": "HR-1005",
+      "title": "Overtime correction for November",
+      "status": "Open"
+    }
+  ],
+  "balances": [
+    {
+      "ownedBy": "test employee",
+      "name": "Annual leave 2026 (test employee)",
+      "entitled": 20,
+      "taken": 12.5,
+      "remaining": 7.5
+    },
+    {
+      "ownedBy": "test employee",
+      "name": "Sick leave 2026 (test employee)",
+      "entitled": 14,
+      "taken": 2,
+      "remaining": 12
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "name": "Annual leave 2026 (other employee A)",
+      "entitled": 20,
+      "taken": 18,
+      "remaining": 2
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "name": "Casual leave 2026 (other employee A)",
+      "entitled": 10,
+      "taken": 4,
+      "remaining": 6
+    },
+    {
+      "ownedBy": "other employee (maker)",
+      "name": "Sick leave 2026 (other employee B)",
+      "entitled": 14,
+      "taken": 0,
+      "remaining": 14
+    }
+  ]
+}

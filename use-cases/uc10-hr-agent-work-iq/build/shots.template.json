@@ -1,0 +1,7 @@
+[
+  { "name": "01-policies", "url": "${SP_ROOT}/sites/MeridianHRPolicies/Shared%20Documents/Forms/AllItems.aspx", "wait": 15000 },
+  { "name": "02-hr-cases", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_hrcase", "wait": 30000 },
+  { "name": "03-leave-balances", "url": "https://make.powerapps.com/environments/${PP_ENV_ID}/entities/entity/srs_leavebalance", "wait": 30000 },
+  { "name": "04-home", "url": "https://copilotstudio.microsoft.com/environments/${PP_ENV_ID}/home", "wait": 25000 },
+  { "name": "05-standard-licence", "click": ["Explore what else is possible with agents"], "wait": 9000 }
+]

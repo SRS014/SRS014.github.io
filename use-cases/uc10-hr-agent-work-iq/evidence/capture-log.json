@@ -1,0 +1,37 @@
+[
+  {
+    "name": "01-policies",
+    "status": "captured",
+    "start": 0,
+    "end": 20.711,
+    "title": "Meridian HR Policies (fictional) - Documents"
+  },
+  {
+    "name": "02-hr-cases",
+    "status": "captured",
+    "start": 20.713,
+    "end": 51.266,
+    "title": "Power Apps | Tables | HR case"
+  },
+  {
+    "name": "03-leave-balances",
+    "status": "captured",
+    "start": 51.268,
+    "end": 81.599,
+    "title": "Power Apps | Tables | Leave balance"
+  },
+  {
+    "name": "04-home",
+    "status": "captured",
+    "start": 81.601,
+    "end": 107.383,
+    "title": "Home"
+  },
+  {
+    "name": "05-standard-licence",
+    "status": "captured",
+    "start": 107.388,
+    "end": 119.128,
+    "title": "Home"
+  }
+]
