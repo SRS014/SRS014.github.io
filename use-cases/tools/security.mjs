@@ -6,7 +6,12 @@ export async function rootBusinessUnit(api) {
 }
 
 // privileges: [{ name: "prvReadsrs_serviceorder", depth: "user" | "bu" | "deep" | "org" }]
-export async function ensureRole(api, { name, description, privileges, solution }) {
+const rank = { user: 1, bu: 2, deep: 3, org: 4 };
+export async function ensureRole(api, { name, description, privileges: input, solution }) {
+  // One entry per privilege, keeping the deepest access level asked for.
+  const byName = new Map();
+  for (const p of input) if (!byName.has(p.name) || rank[p.depth] > rank[byName.get(p.name).depth]) byName.set(p.name, p);
+  const privileges = [...byName.values()];
   const bu = await rootBusinessUnit(api);
   let role = (await api("GET", `roles?$select=roleid&$filter=name eq '${name}' and _businessunitid_value eq ${bu}`)).value[0];
   if (!role) {
@@ -26,6 +31,24 @@ export async function ensureRole(api, { name, description, privileges, solution 
     Privileges: privileges.map((p) => ({ PrivilegeId: found.find((f) => f.name === p.name).privilegeid, Depth: depthName[p.depth], BusinessUnitId: bu })),
   });
   return role.roleid;
+}
+
+// The privileges of the predefined App Opener role, as [{ name, depth }]. Roles made in the admin
+// center include these by default ("Include App Opener privileges for running Model-Driven apps").
+// Roles made through the Web API don't, so a user holding only such a role can't open a model-driven app.
+const depthKey = { Basic: "user", Local: "bu", Deep: "deep", Global: "org" };
+export async function appOpenerPrivileges(api) {
+  const bu = await rootBusinessUnit(api);
+  const role = (await api("GET", `roles?$select=roleid&$filter=name eq 'App Opener' and _businessunitid_value eq ${bu}`)).value[0];
+  if (!role) throw new Error("Predefined role 'App Opener' not found in the root business unit.");
+  const held = (await api("GET", `RetrieveRolePrivilegesRole(RoleId=${role.roleid})`)).RolePrivileges;
+  const names = new Map();
+  const ids = held.map((p) => p.PrivilegeId);
+  for (let i = 0; i < ids.length; i += 15) {
+    const chunk = ids.slice(i, i + 15);
+    for (const p of (await api("GET", `privileges?$select=privilegeid,name&$filter=${chunk.map((id) => `privilegeid eq ${id}`).join(" or ")}`)).value) names.set(p.privilegeid, p.name);
+  }
+  return held.map((p) => ({ name: names.get(p.PrivilegeId), depth: depthKey[p.Depth] }));
 }
 
 export async function ensureOwnerTeam(api, { name, description }) {

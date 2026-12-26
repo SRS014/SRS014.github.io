@@ -3,7 +3,7 @@
 // Never types credentials: if a page lands on a sign-in screen, the shot is marked "needs sign-in".
 //
 //   node capture.mjs shots.json <outDir> [--video]
-// shots.json: [{ "name": "solution", "url": "...", "wait": 12000, "click": ["text", ...], "hide": ["css", ...] }]
+// shots.json: [{ "name": "solution", "url": "...", "wait": 12000, "click": ["text" | "/regex/", ...], "fill": [{ "placeholder": "regex", "text": "..." }], "hide": ["css", ...] }]
 // PW_PROFILE: persistent Chromium profile (git-ignored, outside this repo). PW_MODULE: path to playwright/index.mjs.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,8 +26,14 @@ for (const s of shots) {
   try {
     if (s.url) await page.goto(s.url, { waitUntil: "domcontentloaded", timeout: 90000 });
     for (const text of s.click ?? []) {
-      await page.getByText(text, { exact: true }).first().click({ timeout: 30000 });
+      // "/regex/" matches by pattern; anything else is exact text.
+      const loc = text.startsWith("/") ? page.getByText(new RegExp(text.slice(1, -1))) : page.getByText(text, { exact: true });
+      await loc.first().click({ timeout: 60000 });
       await page.waitForTimeout(2500);
+    }
+    for (const f of s.fill ?? []) {
+      await page.getByPlaceholder(new RegExp(f.placeholder)).first().fill(f.text, { timeout: 30000 });
+      await page.keyboard.press("Enter");
     }
     await page.waitForTimeout(s.wait ?? 10000);
     if (/login\.microsoftonline|Sign in to your account/i.test(page.url() + (await page.title()))) {

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>1</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{280be65a-12af-4118-aaf9-f68f0ebacf28}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="srs_ordernumber" select="1" icon="1" preview="1">
+        <row name="result" id="srs_serviceorderid">
+          <cell name="srs_ordernumber" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>4</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="srs_serviceorder">
+          <attribute name="srs_serviceorderid" />
+          <attribute name="srs_ordernumber" />
+          <attribute name="createdon" />
+          <order attribute="srs_ordernumber" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <filter type="or" isquickfindfields="1">
+            <condition attribute="srs_ordernumber" operator="like" value="{0}" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Quick Find Active Service orders" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

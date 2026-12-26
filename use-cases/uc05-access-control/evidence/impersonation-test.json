@@ -1,0 +1,94 @@
+{
+  "ranAt": "2026-12-26T04:00:09.419Z",
+  "method": "Web API impersonation (CallerObjectId) of the test user, Consistency: Strong",
+  "steps": {
+    "requester": {
+      "createOwnOrder": {
+        "ok": true
+      },
+      "contractValueSetByAdmin": 1234,
+      "listOrders": {
+        "ok": true,
+        "count": 1,
+        "rows": [
+          {
+            "order": "SO-1011",
+            "title": "UC5 test: requester's own order",
+            "contractValueReturned": null,
+            "isOwnTestOrder": true
+          }
+        ]
+      },
+      "readSomeoneElsesOrder": {
+        "ok": false,
+        "error": "GET srs_serviceorders(<id>)?$select=srs_title failed (403): user with id <id> does not have ReadAccess right(s) for record with id <id> of entity Service order. Consider assigning a role with the level BusinessUnitLevel "
+      },
+      "readAppMetadata": {
+        "ok": true,
+        "sitemap": 1,
+        "forms": 1,
+        "views": 2
+      },
+      "expected": "Creates an order; sees only that order; its contract value (set by an admin) is not returned; reading SO1 is refused with 403; can read the app's sitemap, order form and views."
+    },
+    "approver": {
+      "listOrders": {
+        "ok": true,
+        "count": 6,
+        "rows": [
+          {
+            "order": "SO-1004",
+            "title": "Escalator maintenance, Harbourview",
+            "contractValueReturned": 42000
+          },
+          {
+            "order": "SO-1005",
+            "title": "Lift modernisation, Eastgate block B",
+            "contractValueReturned": 118000
+          },
+          {
+            "order": "SO-1006",
+            "title": "Annual inspection, Linden Park",
+            "contractValueReturned": 9500
+          },
+          {
+            "order": "SO-1007",
+            "title": "Door sensor retrofit, Eastgate",
+            "contractValueReturned": 15200
+          },
+          {
+            "order": "SO-1008",
+            "title": "Emergency callout cover, Harbourview",
+            "contractValueReturned": 27800
+          },
+          {
+            "order": "SO-1011",
+            "title": "UC5 test: requester's own order",
+            "contractValueReturned": 1234
+          }
+        ]
+      },
+      "totalOrdersAsAdmin": 6,
+      "expected": "Sees every order in the business unit and their contract values."
+    },
+    "removed": {
+      "listOrders": {
+        "ok": false,
+        "error": "GET srs_serviceorders?$select=srs_ordernumber,srs_title,srs_contractvalue&$orderby=srs_ordernumber failed (403): Principal user , is missing prvReadsrs_serviceorder privilege  on OTC=10854 for entity 'srs_serviceorder' ("
+      },
+      "secondsFromRemovalToCheck": 0.43,
+      "expected": "Refused with 403 for a missing read privilege.",
+      "note": "Owner-team removal applies at once. Learn says an Entra group removal applies the next time the user authenticates; that path was not tested."
+    }
+  },
+  "removedTestOrdersFromEarlierRuns": 1,
+  "pass": {
+    "requesterOwnOnly": true,
+    "requesterContractValueHidden": true,
+    "requesterCantReadOthers": true,
+    "requesterCanReadAppMetadata": true,
+    "approverSeesBU": true,
+    "approverSeesContractValue": true,
+    "removedHasNoAccess": true
+  }
+}

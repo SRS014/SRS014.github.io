@@ -1,0 +1,73 @@
+{
+  "ranAt": "2026-12-25T20:59:03.917Z",
+  "method": "Web API impersonation (CallerObjectId) of the test user, Consistency: Strong",
+  "steps": {
+    "requester": {
+      "createOwnOrder": {
+        "ok": false,
+        "error": "POST srs_serviceorders failed (403): Caller user with Id 2aa16945-51f2-f111-84eb-6045bd002a84 does not have create permissions to a Contract value secured field on entity Service order. The requested operation could not "
+      },
+      "listOrders": {
+        "ok": true,
+        "count": 0,
+        "rows": []
+      },
+      "readSomeoneElsesOrder": {
+        "ok": false,
+        "error": "GET srs_serviceorders(b178a6da-a000-f211-a2d0-6045bd002a84)?$select=srs_title failed (403): user with id 2aa16945-51f2-f111-84eb-6045bd002a84 does not have ReadAccess right(s) for record with id b178a6da-a000-f211-a2d0-6"
+      },
+      "expected": "Creates an order; sees only that order; contract value not returned; reading SO1 fails."
+    },
+    "approver": {
+      "listOrders": {
+        "ok": true,
+        "count": 5,
+        "rows": [
+          {
+            "order": "SO-1004",
+            "title": "Escalator maintenance, Harbourview",
+            "contractValueReturned": 42000
+          },
+          {
+            "order": "SO-1005",
+            "title": "Lift modernisation, Eastgate block B",
+            "contractValueReturned": 118000
+          },
+          {
+            "order": "SO-1006",
+            "title": "Annual inspection, Linden Park",
+            "contractValueReturned": 9500
+          },
+          {
+            "order": "SO-1007",
+            "title": "Door sensor retrofit, Eastgate",
+            "contractValueReturned": 15200
+          },
+          {
+            "order": "SO-1008",
+            "title": "Emergency callout cover, Harbourview",
+            "contractValueReturned": 27800
+          }
+        ]
+      },
+      "expected": "Sees every order in the business unit (6) and their contract values."
+    },
+    "removed": {
+      "listOrders": {
+        "ok": false,
+        "error": "GET srs_serviceorders?$select=srs_ordernumber,srs_title,srs_contractvalue&$orderby=srs_ordernumber failed (403): Principal user , is missing prvReadsrs_serviceorder privilege  on OTC=10854 for entity 'srs_serviceorder' ("
+      },
+      "secondsFromRemovalToCheck": 0.361,
+      "expected": "No access to service orders.",
+      "note": "Owner-team removal applies at once. Learn says an Entra group removal applies the next time the user authenticates; that path was not tested."
+    }
+  },
+  "pass": {
+    "requesterOwnOnly": false,
+    "requesterContractValueHidden": true,
+    "requesterCantReadOthers": true,
+    "approverSeesBU": false,
+    "approverSeesContractValue": true,
+    "removedHasNoAccess": true
+  }
+}
