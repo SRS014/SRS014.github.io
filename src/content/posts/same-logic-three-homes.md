@@ -41,7 +41,7 @@ There's a fourth option worth knowing about: a **custom API with a C# plug-in**.
 
 ## What happened when I timed them
 
-Every run produced the same 142 assignments, and a script checked each one.
+Every run assigned the same 142 tasks, and a script checked each one. For the runs started from code, the script also saved who got each task, and those picks were identical.
 
 | Where the logic ran | Median of 3 runs | Requests |
 | --- | --- | --- |

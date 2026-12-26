@@ -4,8 +4,8 @@
 | --- | --- | --- | --- |
 | 1 | Tables + 200 seed rows | Pass: 20 / 10 / 170 | `row-counts.json`, `provision.log` |
 | 2 | Canvas app with the nested ForAll, 3 timed runs | Pass, timed with a label in the app and a network listener, not Monitor | `runs/canvas-slow-run*.json`, `canvas-runs.log`, `../canvas/Screen1.fx.yaml` |
-| 3 | Power Fx function, called from the app, 3 timed runs | Pass: same 142 assignments | `runs/canvas-fx-run*.json`, `runs/fx-run*.json`, `timing-runs.log`, `../function/AllocateLocation.fx` |
-| 4 | Azure Function locally, 3 timed runs | Pass: same 142 assignments | `runs/azure-run*.json`, `azure-runs.log`, `func-start.log`, `core-tools-install.log` |
+| 3 | Power Fx function, called from the app, 3 timed runs | Pass: the same 142 tasks assigned (canvas runs saved no picks; the code runs' picks are identical, see `picks-comparison.json`) | `runs/canvas-fx-run*.json`, `runs/fx-run*.json`, `timing-runs.log`, `../function/AllocateLocation.fx` |
+| 4 | Azure Function locally, 3 timed runs | Pass: same 142 assignments, picks identical to the function and replay runs | `runs/azure-run*.json`, `azure-runs.log`, `func-start.log`, `core-tools-install.log` |
 | 5 | Comparison table | Done | `comparison.md` |
 | | Solution export and unpack | Pass | `SRSAllocation.zip`, `../solution/` |
 

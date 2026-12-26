@@ -1,6 +1,6 @@
 ---
 title: "Same logic, three homes: canvas app, Dataverse function or Azure Function?"
-summary: "A personal reference build: one allocation rule run three ways against the same 170 tasks. All three gave the same 142 assignments. The canvas app waited about four times longer when the logic lived in the app."
+summary: "A personal reference build: one allocation rule run three ways against the same 170 tasks. All three assigned the same 142 tasks. The canvas app waited about four times longer when the logic lived in the app."
 pubDate: 2026-12-26
 kind: personal
 company: "Tasklane Field Services (fictional, sample data only)"
@@ -89,17 +89,18 @@ A fourth option, a custom API backed by a C# plug-in, sits between the last two.
 
 ## Test results
 
-Northlift Trial environment, client in Dhaka, 26 December 2026. Assignments deleted before every run. Each run checked: 142 rows, every resource's skill matches its task, no task twice. Raw results are in the repo.
+Northlift Trial environment, client in Dhaka, 26 December 2026. Assignments deleted before every run. Each run checked: 142 rows, every resource's skill matches its task, no task twice. The runs started from code also saved which resource got each task, and all 11 of them matched (`picks-comparison.json`). The canvas runs didn't save that, so for them only the tasks and skills were checked. Raw results are in the repo.
 
 | # | Step | Result |
 | --- | --- | --- |
 | 1 | Tables and 200 seed rows | Pass: 20 resources, 10 locations, 170 tasks |
 | 2 | Canvas app with the nested `ForAll`, 3 timed runs | Pass: 51,073 / 49,635 / 55,887 ms. 159 / 142 / 142 requests. 142 assignments each time |
-| 3 | Dataverse function called from the canvas app, 3 timed runs | Pass: 14,740 / 12,643 / 11,721 ms. 11 / 10 / 10 requests. Same 142 assignments |
+| 3 | Dataverse function called from the canvas app, 3 timed runs | Pass: 14,740 / 12,643 / 11,721 ms. 11 / 10 / 10 requests. The same 142 tasks assigned |
 | 3b | Same function called through the Web API, 3 runs | Pass: 12,268 / 12,745 / 12,790 ms. 10 requests each |
 | 4 | Azure Function locally with Core Tools, 3 runs | Pass: 6,050 / 5,438 / 4,799 ms. 4 requests each. The function's own time was 0 to 2 ms |
 | 4b | The app's request pattern replayed from code, no caching | Pass: 110,745 / 109,543 / 92,102 ms. 323 requests each |
 | 5 | Comparison table | Done |
+| 6 | Same resource per task across runs | 11 of 11 runs that saved picks gave identical picks, including one extra replay with an explicit order. The 6 canvas runs didn't save picks |
 | | Solution export and unpack | Pass |
 
 ![The canvas app after a nested ForAll run: 'Nested ForAll: 55,887 ms'.](/projects/where-logic-lives/canvas-nested-result.png)
@@ -126,6 +127,9 @@ Expected, not measured:
 - **The Azure Function ran locally and was called from a script.** There was no custom connector, no hosting, no cold start and no authentication from Azure to Dataverse.
 - **The custom API with a C# plug-in wasn't built.** It's described from Learn.
 - **Rollback wasn't tested** for any of the three.
+- **The rule ignores capacity and has no set order.** "First resource with the skill" put all 142 tasks on 5 of the 20 resources, 28 or 29 each. The scripts take the first resource by created date. The function and the app take Dataverse's default order. They matched here because the resources were created in order, but nothing promises that.
+- **Running an allocation twice doubles it.** Neither the function nor the app's buttons check whether a task already has an assignment. The timing runs cleared the table first.
+- **The function's `Assigned` output is a running total.** It counts every assignment with the run tag, across locations, not the ones made for the location it was called with.
 - **The canvas app isn't in the solution.** I created it from the canvas start page, outside the solution. Its screen is saved as YAML in the repo.
 - **Building the function through the browser was fiddly.** The table picker only took keyboard selection, and the formula box re-indented pasted multi-line text, so I pasted it as one line.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
