@@ -16,7 +16,13 @@ const got = rows.map((r) => r.srs_worktask?.srs_name);
 const skillMatches = rows.every((r) => r.srs_resource?.srs_skill === r.srs_worktask?.srs_requiredskill);
 const sameTaskSet = got.length === expected.size && new Set(got).size === got.length && got.every((n) => expected.has(n));
 const extra = extraFile ? JSON.parse(readFileSync(extraFile, "utf8")) : {};
-const result = { ...extra, tag, assignments: rows.length, expected: expected.size, skillMatches, sameTaskSet, result: skillMatches && sameTaskSet ? "pass" : "fail", checkedAt: new Date().toISOString() };
+// Save which resource each task got, and compare with the reference run (azure-run1), so "the same
+// assignments" means the same resource per task, not just the same tasks.
+const picks = Object.fromEntries(rows.map((r) => [r.srs_worktask?.srs_name, r.srs_resource?.srs_name]).sort());
+const refFile = new URL("../evidence/runs/azure-run1.json", import.meta.url);
+let samePicksAsAzureRun1 = null;
+try { const ref = JSON.parse(readFileSync(refFile, "utf8")).picks; samePicksAsAzureRun1 = Object.keys({ ...ref, ...picks }).every((k) => ref[k] === picks[k]); } catch {}
+const result = { ...extra, tag, assignments: rows.length, expected: expected.size, skillMatches, sameTaskSet, samePicksAsAzureRun1, result: skillMatches && sameTaskSet ? "pass" : "fail", checkedAt: new Date().toISOString(), picks };
 mkdirSync(new URL("../evidence/runs/", import.meta.url), { recursive: true });
 writeFileSync(new URL(`../evidence/runs/${outName}.json`, import.meta.url), JSON.stringify(result, null, 2));
 console.log(JSON.stringify(result));

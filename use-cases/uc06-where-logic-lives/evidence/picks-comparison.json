@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-26T05:05:58.228Z",
+  "reference": "azure-run1",
+  "runs": [
+    {
+      "run": "azure-run1",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "azure-run2",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "azure-run3",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "canvas-fx-run1",
+      "picksSaved": false
+    },
+    {
+      "run": "canvas-fx-run2",
+      "picksSaved": false
+    },
+    {
+      "run": "canvas-fx-run3",
+      "picksSaved": false
+    },
+    {
+      "run": "canvas-slow-run1",
+      "picksSaved": false
+    },
+    {
+      "run": "canvas-slow-run2",
+      "picksSaved": false
+    },
+    {
+      "run": "canvas-slow-run3",
+      "picksSaved": false
+    },
+    {
+      "run": "fx-run0",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "fx-run1",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "fx-run2",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "fx-run3",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "replay-run1",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "replay-run2",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "replay-run3",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    },
+    {
+      "run": "replay-run4",
+      "picksSaved": true,
+      "tasks": 142,
+      "differentFromAzureRun1": 0
+    }
+  ],
+  "summary": {
+    "runsWithPicks": 11,
+    "identicalToReference": 11,
+    "runsWithoutPicks": [
+      "canvas-fx-run1",
+      "canvas-fx-run2",
+      "canvas-fx-run3",
+      "canvas-slow-run1",
+      "canvas-slow-run2",
+      "canvas-slow-run3"
+    ]
+  },
+  "resourcesUsedByTheRule": {
+    "count": 5,
+    "of": 20,
+    "tasksPerResource": {
+      "RES-01": 29,
+      "RES-02": 29,
+      "RES-08": 28,
+      "RES-04": 28,
+      "RES-05": 28
+    }
+  }
+}
