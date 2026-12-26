@@ -859,8 +859,8 @@
           <IsRetrievable>0</IsRetrievable>
           <IsLocalizable>0</IsLocalizable>
           <Format>text</Format>
-          <MaxLength>200</MaxLength>
-          <Length>400</Length>
+          <MaxLength>250</MaxLength>
+          <Length>500</Length>
           <displaynames>
             <displayname description="Title" languagecode="1033" />
           </displaynames>
