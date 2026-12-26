@@ -1,0 +1,22 @@
+Most HR questions don't need your inbox. Some do.
+
+I was designing an HR agent and nearly switched on Work IQ for everything. It reads mail, meetings and files, so it can find almost anything.
+
+Instead I wrote down ten questions an employee might ask, and where each answer lives.
+
+Policies: a document, same answer for everyone.
+My case: a row only I should see.
+My leave balance: a row, and it has to be exact.
+My manager's message from last week: only in Microsoft 365.
+
+Eight of ten were the first three kinds. Two needed Work IQ.
+
+Learn helped settle it. In Copilot Studio, Work IQ runs on the Microsoft Copilot harness and is billed by usage, even while testing. And Work IQ MCP has no retrieval-only mode, so for an exact number Learn points you to the source API.
+
+So: SharePoint and Dataverse first, Work IQ only for mail and meetings. If people already have Microsoft 365 Copilot, those two questions belong in Copilot itself.
+
+What ran: the policies, the tables, and 7 of 7 row security checks as a test employee. What didn't: the agent. The trial licence wouldn't create one.
+
+Links in the first comment.
+
+#CopilotStudio #WorkIQ #Dataverse #PowerPlatform
