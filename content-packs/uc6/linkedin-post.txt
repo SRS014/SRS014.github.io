@@ -8,7 +8,7 @@ In the canvas app: 51 seconds, 142 requests.
 In a Dataverse Power Fx function (preview): 12.6 seconds, 10 requests.
 In an Azure Function on my laptop: 5.4 seconds from a script.
 
-All three gave exactly the same 142 assignments.
+All three assigned the same 142 tasks, and a script checked every run.
 
 The Azure number looks best, but the function itself took 0 to 2 ms. The rest was reading and writing, with no hosting, no cold start and no auth. And the makers can't maintain JavaScript.
 
