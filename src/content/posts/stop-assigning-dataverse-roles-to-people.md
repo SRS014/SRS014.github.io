@@ -38,7 +38,7 @@ With the first, a requester with User-level access only sees rows the *team* own
 
 I moved a second test user through the teams and checked what they could do through the Web API, using impersonation.
 
-- **As a requester:** they created an order and saw only that one. Contract value didn't come back. Opening someone else's order was refused.
+- **As a requester:** they created an order and saw only that one. I gave that order a contract value as admin, and it still didn't come back to them. Opening someone else's order was refused.
 - **As an approver:** they saw all six orders, with contract values.
 - **Removed from both:** the next request was refused, 0.4 seconds after the removal.
 
