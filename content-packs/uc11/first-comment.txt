@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/order-ack-matching/
+Blog post on splitting "read" from "decide": https://srs014.github.io/writing/ai-reads-rules-decide/

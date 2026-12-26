@@ -1,0 +1,29 @@
++ solution SRSOrderAck
++ table srs_purchaseorder
+  + srs_purchaseorder.srs_supplier
+  + srs_purchaseorder.srs_requesteddelivery
++ table srs_poline
+  + srs_poline.srs_linenumber
+  + srs_poline.srs_quantity
+  + srs_poline.srs_unitprice
++ table srs_acknowledgment
+  + srs_acknowledgment.srs_rawtext
+  + srs_acknowledgment.srs_extraction
+  + srs_acknowledgment.srs_extractionsource
++ table srs_matchoutcome
+  + srs_matchoutcome.srs_outcome
+  + srs_matchoutcome.srs_reasons
+  + srs_matchoutcome.srs_rulesversion
++ lookup srs_poline.srs_purchaseorder -> srs_purchaseorder
++ lookup srs_acknowledgment.srs_purchaseorder -> srs_purchaseorder
++ lookup srs_matchoutcome.srs_acknowledgment -> srs_acknowledgment
+file:///D:/Master/02-Career/Portfolio/use-cases/tools/dataverse.mjs:97
+      throw new Error(`${method} ${path.slice(0, 120)} failed (${res.status}): ${message}`);
+            ^
+
+Error: GET EntityDefinitions(LogicalName='srs_poline')/ManyToOneRelationships(SchemaName='srs_purchaseorder_srs_poline')?$select=Re failed (404): Navigation property ManyToOneRelationships With Id = SchemaName='srs_purchaseorder_srs_poline' does not exist on Metadata Entity with ID = LogicalName='srs_poline'
+    at api (file:///D:/Master/02-Career/Portfolio/use-cases/tools/dataverse.mjs:97:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///D:/Master/02-Career/Portfolio/use-cases/uc11-order-ack-matching/build/provision.mjs:63:69
+
+Node.js v24.21.0

@@ -16,7 +16,7 @@ A case study goes on the site only after its build is really run and checked. No
 | 8 | [Code app, React web resource or custom page](uc08-code-app-screen/) | Done | Built 26 Dec. Code app published (npm Power Apps CLI), 9 of 9 unit tests, selection row written. ParseJSON version built as a canvas screen in Studio Preview (not embedded); found a format bug by eye. React web resource not built | Draft PR |
 | 9 | [Agent reaching Dataverse: MCP, knowledge or connector](uc09-agent-dataverse-mcp/) | Done | Built 26 Dec. Agent with the Dataverse MCP server, 4 of 17 tools (first trim didn't save, second did). Chat not run: no Copilot Credits (paid). Row security stand-in 3 of 3 via Web API | Draft PR |
 | 10 | [HR agent context: Work IQ, Dataverse or both](uc10-hr-agent-work-iq/) | Done | Built 26 Dec, partly. SharePoint policies, HR tables, employee role and export pass; case and balance stand-in 7 of 7. Agent not created: standard harness not in the licence, no Copilot Credits. Work IQ on paper with estimator output (standard agent only) | Draft PR |
-| 11 | [Order acknowledgment matching](uc11-order-ack-matching/) | Done, samples written | Not run | — |
+| 11 | [Order acknowledgment matching](uc11-order-ack-matching/) | Done, samples written | Built 26 Dec. Tables and POs pass; prompt builder extraction 5 of 5 (rules-only parser 3 of 5); rules 5 of 5 tests, 3 matches and 2 exceptions written. Flow and Teams not built (Azure CLI, credits). Claude not available in the prompt builder. Foundry not run: paid | Draft PR |
 | 12 | [Transactional Outbox with Dataverse](uc12-transactional-outbox/) | Done | Not run | — |
 
 ## Build order

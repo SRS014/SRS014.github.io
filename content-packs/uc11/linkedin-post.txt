@@ -1,0 +1,22 @@
+My multi-agent design got simpler when I took the decision away from the agent.
+
+The job: a supplier confirms an order, and someone checks it against the purchase order. Same quantity? Price within 2%? No more than 5 days late?
+
+Reading the confirmation is a language problem. One supplier sends a table, another a sentence, another a chatty email.
+
+Deciding whether it matches is arithmetic. I want the same answer every time, with the reason written down.
+
+So I split it. AI reads, rules decide, a person handles exceptions.
+
+I tested it on 5 made-up confirmations:
+A regex parser with no AI read 3 of 5. It missed the sentence and the email, but failed safe.
+A prompt in the Power Apps prompt builder read all 5 correctly. Learn says those tests are free.
+Fixed rules with unit tests gave 3 matches and 2 exceptions: price +4.5% and 9 days late.
+
+Not built yet: the cloud flow and the Teams message for exceptions.
+
+If your suppliers send EDI, skip the AI. Nothing needs reading.
+
+Links in the first comment.
+
+#PowerPlatform #AIBuilder #Dataverse #Procurement
