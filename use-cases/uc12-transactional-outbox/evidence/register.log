@@ -1,0 +1,5 @@
++ assembly OutboxPlugin (sandbox, database)
++ plugin type OutboxPlugin.OutboxWriter
++ step: Update, contact, PostOperation (40), synchronous (mode 0)
+step read back: stage 40, mode 0 (0 = sync), state enabled
+RESULT: PASS

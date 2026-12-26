@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PluginAssembly FullName="OutboxPlugin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=66efc92122d19ea5" PluginAssemblyId="81b04f09-c600-f211-a2d0-6045bd002a84" CustomizationLevel="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsolationMode>2</IsolationMode>
+  <SourceType>0</SourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <FileName>/PluginAssemblies/OutboxPlugin-81B04F09-C600-F211-A2D0-6045BD002A84/OutboxPlugin.dll</FileName>
+  <PluginTypes>
+    <PluginType AssemblyQualifiedName="OutboxPlugin.OutboxWriter, OutboxPlugin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=66efc92122d19ea5" PluginTypeId="84b04f09-c600-f211-a2d0-6045bd002a84" Name="OutboxPlugin.OutboxWriter">
+      <FriendlyName>Outbox writer</FriendlyName>
+    </PluginType>
+  </PluginTypes>
+</PluginAssembly>

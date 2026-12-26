@@ -1,0 +1,15 @@
+Saving the record and sending the message are two steps. Most lost integration messages fall into the gap between them.
+
+A contact changes in Dataverse. A flow calls the other system. The other system is down for an hour. The contact is saved, the flow gives up, and the change now lives in one failed run that someone has to find.
+
+I built Microsoft's Transactional Outbox pattern to close that gap:
+
+- A synchronous plug-in writes an outbox row in the same transaction as the change. I forced a failure after that write: no outbox row, and the contact kept its old value.
+- A sender reads Pending rows and marks them Sent. With the queue down, rows just waited.
+- I made the sender crash between sending and marking. It sent one message twice. The consumer checked the message ID and applied it once.
+
+What didn't run: the Service Bus emulator needs Docker, which didn't install, so the queue was a local file standing in for it. The direct flow comparison is on paper.
+
+If a lost message means stock or billing quietly drifting, put the message in the same transaction as the change.
+
+#PowerPlatform #Dataverse #Integration #SolutionArchitecture

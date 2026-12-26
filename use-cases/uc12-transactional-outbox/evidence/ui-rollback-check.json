@@ -1,0 +1,10 @@
+{
+  "ranAt": "2026-12-26",
+  "what": "Edited Mira Castell (fictional) in the Power Apps maker table editor (Contacts), setting Job Title to 'Dispatch lead FAIL-AFTER-OUTBOX' and pressing Enter.",
+  "gridMessage": "Paste error. Some records could not be saved.",
+  "note": "The grid shows its own generic message, not the plug-in's text. The plug-in's text came back through the Web API in outbox-tests.json.",
+  "checkedAfterwardsByWebApi": { "jobtitle": "Operations manager", "outboxRowsForContact": 4 },
+  "expected": { "jobtitle": "Operations manager (unchanged)", "outboxRowsForContact": "4 (unchanged)" },
+  "result": "pass",
+  "screenshots": ["../../../public/projects/transactional-outbox-dataverse/forced-failure-grid.png", "../../../public/projects/transactional-outbox-dataverse/contact-after-failure.png"]
+}

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a8617b41-310a-455e-b3d7-f196135f41d3}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="srs_messageid" select="1" icon="1" preview="1">
+        <row name="result" id="srs_outboxid">
+          <cell name="srs_messageid" width="220" />
+          <cell name="srs_status" width="100" />
+          <cell name="srs_attempts" width="90" />
+          <cell name="srs_entity" width="90" />
+          <cell name="srs_lasterror" width="260" />
+          <cell name="createdon" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="srs_outbox">
+          <attribute name="srs_outboxid" />
+          <attribute name="srs_messageid" />
+          <attribute name="srs_status" />
+          <attribute name="srs_attempts" />
+          <attribute name="srs_entity" />
+          <attribute name="srs_lasterror" />
+          <attribute name="createdon" />
+          <order attribute="createdon" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Outbox messages" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

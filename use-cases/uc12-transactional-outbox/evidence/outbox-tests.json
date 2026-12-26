@@ -1,0 +1,30 @@
+{
+  "ranAt": "2026-12-26T00:48:56.273Z",
+  "contact": "Mira Castell (fictional)",
+  "results": [
+    {
+      "step": 1,
+      "name": "Update a contact writes one Pending outbox row",
+      "expected": "rows +1, status Pending, attempts 0, payload has the new job title",
+      "observed": "rows 0 -> 1, status Pending, attempts 0, payload.event contact.updated, payload.changed.jobtitle matches: true",
+      "result": "pass"
+    },
+    {
+      "step": 2,
+      "name": "Forced failure after the outbox write rolls back both",
+      "expected": "update call fails, outbox rows unchanged, job title unchanged",
+      "observed": "call failed: true; error mentions forced failure: true; rows 1 -> 1; job title unchanged: true",
+      "result": "pass"
+    }
+  ],
+  "samplePayload": {
+    "messageId": "(guid)",
+    "event": "contact.updated",
+    "recordId": "(guid)",
+    "correlationId": "(guid)",
+    "changed": {
+      "jobtitle": "Dispatch lead 00:48:47"
+    }
+  },
+  "errorText": "PATCH contacts((guid)) failed (400): UC12 test: forced failure after the outbox write. The contact change and the outbox row should both roll back."
+}

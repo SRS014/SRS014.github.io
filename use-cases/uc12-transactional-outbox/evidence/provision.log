@@ -1,0 +1,10 @@
++ solution SRSOutbox
++ table srs_outbox
+  + srs_outbox.srs_entity
+  + srs_outbox.srs_recordid
+  + srs_outbox.srs_payload
+  + srs_outbox.srs_status
+  + srs_outbox.srs_attempts
+  + srs_outbox.srs_lasterror
+entity set: srs_outboxes; columns present: 7/7
+RESULT: PASS
