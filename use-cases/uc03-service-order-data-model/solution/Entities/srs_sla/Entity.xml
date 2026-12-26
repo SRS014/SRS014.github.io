@@ -714,11 +714,6 @@
                   <label description="Active" languagecode="1033" />
                 </labels>
               </option>
-              <option value="105770001" ExternalValue="" IsHidden="0">
-                <labels>
-                  <label description="Expiring" languagecode="1033" />
-                </labels>
-              </option>
               <option value="105770002" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="Expired" languagecode="1033" />
