@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/it-helpdesk-agent-bangla-english/
+Blog post on writing the refusals first: https://srs014.github.io/writing/agent-refusals-bangla/

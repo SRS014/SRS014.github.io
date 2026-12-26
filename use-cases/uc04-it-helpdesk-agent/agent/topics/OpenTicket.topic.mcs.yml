@@ -1,0 +1,92 @@
+# Name: Open a ticket
+# Design only: NOT imported (see ../../evidence/build-results.md).
+# Writes one srs_ticket row through the Dataverse connector, running as the employee
+# (Invoker), so the row's owner is the employee. Choice values come from provision.mjs
+# (option value prefix 10577).
+kind: AdaptiveDialog
+modelDescription: Opens a new IT ticket for the signed-in employee. Use when the employee asks to open, raise or log a ticket, or accepts an offer to open one.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Open a ticket
+    triggerQueries:
+      - Open a ticket
+      - Raise a ticket for me
+      - Log an IT issue
+      - একটা টিকিট খুলে দিন
+
+  actions:
+    - kind: Question
+      id: question_category
+      variable: init:Topic.Category
+      prompt: What is it about? Hardware, Software, Network, Printer, Account or Other?
+      alwaysPrompt: false
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: "105770000"
+              displayName: Hardware
+              synonyms: [monitor, laptop, keyboard, mouse, হার্ডওয়্যার]
+            - id: "105770001"
+              displayName: Software
+              synonyms: [app, program, install, সফটওয়্যার]
+            - id: "105770002"
+              displayName: Network
+              synonyms: [wifi, wi-fi, internet, ওয়াই-ফাই, নেটওয়ার্ক]
+            - id: "105770003"
+              displayName: Printer
+              synonyms: [print, printing, প্রিন্টার]
+            - id: "105770004"
+              displayName: Account
+              synonyms: [password, sign-in, mfa, পাসওয়ার্ড, অ্যাকাউন্ট]
+            - id: "105770005"
+              displayName: Other
+
+    - kind: Question
+      id: question_description
+      variable: init:Topic.Description
+      prompt: In one or two sentences, what's happening?
+      alwaysPrompt: false
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_urgency
+      variable: init:Topic.Urgency
+      prompt: How urgent is it? Low, Medium or High?
+      alwaysPrompt: false
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: "105770000"
+              displayName: Low
+              synonyms: [not urgent, whenever, জরুরি না]
+            - id: "105770001"
+              displayName: Medium
+            - id: "105770002"
+              displayName: High
+              synonyms: [urgent, asap, জরুরি]
+
+    - kind: InvokeConnectorAction
+      id: createTicket
+      connectionReference: srs_ITHelpDeskDataverse
+      connectionProperties:
+        mode: Invoker
+      operationId: CreateRecord
+      input:
+        entityName: srs_tickets
+        item/srs_title: =Left(Topic.Description, 200)
+        item/srs_description: =Topic.Description
+        item/srs_category: =Value(Topic.Category.Id)
+        item/srs_urgency: =Value(Topic.Urgency.Id)
+        item/srs_status: 105770000
+      output:
+        body: Topic.NewTicket
+
+    - kind: SendActivity
+      id: confirm
+      activity: "Done. Your ticket is {Topic.NewTicket.srs_ticketnumber}: {Topic.Category.DisplayName}, urgency {Topic.Urgency.DisplayName}. IT will reply by email."
