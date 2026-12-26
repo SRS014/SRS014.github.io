@@ -1,0 +1,2 @@
+Case study with every run, the decision table and the limits: https://srs014.github.io/case-studies/where-logic-lives/
+Blog post on how I'd decide where logic belongs: https://srs014.github.io/writing/same-logic-three-homes/

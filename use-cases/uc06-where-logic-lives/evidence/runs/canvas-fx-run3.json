@@ -1,0 +1,17 @@
+{
+  "mode": "canvas-fx",
+  "labelText": "Dataverse function: 11,721 ms",
+  "appMs": 11721,
+  "wallMs": 11990,
+  "requests": 10,
+  "byHost": {
+    "POST <env>.crm.dynamics.com": 10
+  },
+  "tag": "canvas-fx",
+  "assignments": 142,
+  "expected": 142,
+  "skillMatches": true,
+  "sameTaskSet": true,
+  "result": "pass",
+  "checkedAt": "2026-12-25T21:41:58.476Z"
+}

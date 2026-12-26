@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Assigned">
+  <description default="Assigned">
+    <label description="Assigned" languagecode="1033" />
+  </description>
+  <displayname default="Assigned">
+    <label description="Assigned" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Assigned</name>
+  <type>7</type>
+</customapiresponseproperty>

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="LocationName">
+  <description default="LocationName">
+    <label description="LocationName" languagecode="1033" />
+  </description>
+  <displayname default="LocationName">
+    <label description="LocationName" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>LocationName</name>
+  <type>10</type>
+</customapirequestparameter>

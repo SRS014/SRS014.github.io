@@ -1,0 +1,16 @@
+{
+  "step": 1,
+  "expected": {
+    "resources": 20,
+    "locations": 10,
+    "worktasks": 170
+  },
+  "counts": {
+    "resources": 20,
+    "locations": 10,
+    "worktasks": 170,
+    "assignments": 0
+  },
+  "result": "pass",
+  "at": "2026-12-25T21:15:03.838Z"
+}
