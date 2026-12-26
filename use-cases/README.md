@@ -14,7 +14,7 @@ A case study goes on the site only after its build is really run and checked. No
 | 6 | [Where heavy logic lives](uc06-where-logic-lives/) | Done | Built 26 Dec. Canvas app, Dataverse function (preview) and local Azure Function all timed, 15 of 15 runs assigned the same 142 tasks (picks identical in all 11 runs that saved them). C# custom API described, not built | Draft PR |
 | 7 | [Short-lived environments: Git as the source of truth](uc07-git-alm/) | Done | Built 26 Dec. Public template repo; sign-in, export, pull request and one-column diff pass. Managed pack failed, fixed (export both, fix in an open template PR), then passed. Import not run: no target environment | Draft PR |
 | 8 | [Code app, React web resource or custom page](uc08-code-app-screen/) | Done | Not run | — |
-| 9 | [Agent reaching Dataverse: MCP, knowledge or connector](uc09-agent-dataverse-mcp/) | Done | Not run (needs UC3, UC5) | — |
+| 9 | [Agent reaching Dataverse: MCP, knowledge or connector](uc09-agent-dataverse-mcp/) | Done | Built 26 Dec. Agent with the Dataverse MCP server, 4 of 17 tools (first trim didn't save, second did). Chat not run: no Copilot Credits (paid). Row security stand-in 3 of 3 via Web API | Draft PR |
 | 10 | [HR agent context: Work IQ, Dataverse or both](uc10-hr-agent-work-iq/) | Done | Free half not run; Work IQ half is paper only | — |
 | 11 | [Order acknowledgment matching](uc11-order-ack-matching/) | Done, samples written | Not run | — |
 | 12 | [Transactional Outbox with Dataverse](uc12-transactional-outbox/) | Done | Not run | — |

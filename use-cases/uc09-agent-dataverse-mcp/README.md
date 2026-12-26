@@ -46,3 +46,15 @@ Record whether test-pane MCP calls use credits on a trial, if the UI shows it. D
 - https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-copilot-studio
 - https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq
 - https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp
+
+## Results (26 Dec 2026)
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass on the second try**, but on the **Microsoft Copilot harness**, not the standard harness planned above (the new experience's default). Agent "Corvane Service Desk" with the Dataverse MCP server, end user authentication, 4 of 17 tools on. The first trim didn't survive a reload; the second did, and the export shows `allowedTools`. |
+| 2 | **Not run: paid.** "This agent can't respond because its environment is out of Copilot Credits." Tenant has 0 credits and no billing plan. |
+| 3 | **Not run: paid.** Same block; Dataverse knowledge also needs Dataverse search, which adds capacity cost. |
+| 4 | **Agent test not run.** Stand-in **passed**: the same three asks as Web API calls impersonating the UC5 test user. Row security held. |
+| 5 | **Not run: paid.** |
+
+The asks used real order numbers (SO-1005, SO-1006): the sample data starts at SO-1004. Details in [evidence/build-results.md](evidence/build-results.md). The unpacked agent solution is in [solution/](solution/).

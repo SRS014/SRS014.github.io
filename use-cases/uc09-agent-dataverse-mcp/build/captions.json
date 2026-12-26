@@ -1,0 +1,5 @@
+{
+  "01-build": "The agent: instructions that name the three tables, and one tool, the Dataverse MCP server, trimmed to four of its 17 tools.",
+  "02-preview": "Preview, the test chat. The counter shows 0 credits, and even the greeting fails: the environment has no Copilot Credits.",
+  "__poster": "02-preview"
+}

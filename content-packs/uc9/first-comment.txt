@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/agent-dataverse-mcp/
+Blog post on choosing between MCP, knowledge and connector actions: https://srs014.github.io/writing/agent-tool-list-security/

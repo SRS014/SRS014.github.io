@@ -1,0 +1,17 @@
+The day my agent could create records, its tool list became a security decision.
+
+I built a Copilot Studio agent that reaches Dataverse through the Dataverse MCP server. Coordinators ask about their SLAs, and it can raise a termination request.
+
+The MCP tool offers 17 operations. "Allow all" is on by default. That includes delete record, update record, and create, change or delete tables.
+
+I turned it down to four: query, describe, search, and create record. Instructions saying "never delete" are a request to a model. A switched-off tool isn't there to call.
+
+Two things I didn't expect.
+
+First, the trim didn't stick. "Your agent has been saved", then a reload showed all 17 back on. The second save held, and the allow-list now shows up in the exported solution, so it can be reviewed like code.
+
+Second, the agent never answered. The trial had no Copilot Credits. So I tested the layer it relies on instead: as a requester, Dataverse refused someone else's SLA.
+
+Built and secured, not yet tested end to end. Write-up in the first comment.
+
+#CopilotStudio #Dataverse #MCP #PowerPlatform

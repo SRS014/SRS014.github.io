@@ -1,0 +1,19 @@
+[
+  {
+    "name": "01-build",
+    "status": "captured",
+    "start": 0.001,
+    "end": 50.796,
+    "title": "Agents"
+  },
+  {
+    "name": "02-preview",
+    "status": "captured",
+    "start": 50.798,
+    "end": 62.487,
+    "title": "Agents"
+  },
+  {
+    "video": "C:\\Users\\hp\\AppData\\Local\\Temp\\claude\\s\\650223147125\\scratchpad\\uc9\\cap\\_video\\page@516b0a2f3f432e462685b0f6a39db1e1.webm"
+  }
+]
