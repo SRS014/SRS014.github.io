@@ -14,7 +14,7 @@ video:
   src: "/projects/git-alm-short-lived-environments/git-alm-demo.mp4"
   poster: "/projects/git-alm-short-lived-environments/git-alm-demo-poster.jpg"
   captions: "/projects/git-alm-short-lived-environments/git-alm-demo.vtt"
-  title: "Real captures of the public template repo: the workflow runs, an export, its pull request, the two-line column diff and the fix. No sound. Sped up 1.5 times."
+  title: "Real captures of the public template repo: the workflow runs, an export, its pull request, the two-line column diff and the proposed fix. No sound. Sped up 1.5 times."
   note: "Captured signed out of GitHub, so the pages look the way a visitor sees them. No Power Platform screens: the point of this one is that the work lives in the repo."
 coverImage: "/projects/git-alm-short-lived-environments/column-diff.png"
 coverAlt: "A GitHub comparison between two exports: one changed file, Entity.xml, with MaxLength 200 changed to 250 and Length 400 changed to 500."
@@ -27,7 +27,7 @@ My Power Platform work for this series runs in a trial environment. A standard t
 
 So the environment can't be the source of truth. If it disappears, everything I built in it goes too, unless it already lives somewhere else.
 
-Teams with permanent environments have a version of the same problem. Microsoft's [enterprise ALM reference architecture](https://learn.microsoft.com/power-platform/architecture/reference-architectures/enterprise-power-platform-alm) starts from shared dev environments, no record of who changed what, and release notes written by hand. A short-lived environment just makes it urgent.
+Teams with permanent environments have a version of the same problem. Microsoft's [enterprise ALM reference architecture](https://learn.microsoft.com/power-platform/architecture/reference-architectures/enterprise-power-platform-alm) lists them: shared development environments, limited change traceability and inconsistent release documentation. A short-lived environment just makes it urgent.
 
 The question: how do I keep one source of truth, and promote changes safely, when the environments are short-lived and not managed?
 
@@ -61,13 +61,13 @@ There's no target environment, so pack-deploy has never imported anything. More 
 
 **Export.** The workflow signs in with the service principal and exports `SRSServiceOrders` from dev. It then unpacks the zip into one XML file per table, form, view, relationship and role, and commits that to a new branch. The last step opens a pull request against main.
 
-**Review.** The pull request is where a person decides. The first export was 71 files. After that, each export only shows what changed. When I raised one column's maximum length from 200 to 250 in dev and exported again, the diff was one file and two lines: `MaxLength` and `Length`. (Length is the size in bytes, twice MaxLength, so it moves with it.)
+**Review.** The pull request is where a person decides. The first export was 71 files. After that, each export only shows what changed. When I raised one column's maximum length from 200 to 250 in dev and exported again, the diff was one file and two lines: `MaxLength` and `Length`. (In these files Length is always twice MaxLength, so it moved too.)
 
 ![The workflow runs in the public repo: the failed first sign-in check, the successful one, and three exports.](/projects/git-alm-short-lived-environments/workflow-runs.png)
 
 **Release.** Merging to main triggers pack-deploy, which packs the folder as a managed solution and imports it into the target. Makers change things in dev. Everywhere else gets the managed copy built from the reviewed files.
 
-**Rebuild.** When the trial expires, the plan is: create a new environment, pack the unmanaged solution from main, import it and carry on. I've tested the pack. I haven't rehearsed the whole rebuild.
+**Rebuild.** When the trial expires, the plan is: create a new environment, pack the unmanaged solution from main, import it and carry on. I've tested the pack. I haven't rehearsed the whole rebuild. And today main doesn't hold the solution yet: no export pull request has been merged, so the exports sit on their own branches (a copy is also in this repo).
 
 ## Key decisions
 
@@ -95,36 +95,38 @@ Northlift Trial environment as dev, 26 December 2026. Full details and run links
 | 1 | Service principal signs in (who-am-i) | **Pass** on the second run. The first failed because the value I saved as the client secret had picked up the next line of the command output. |
 | 2 | Public repo, secrets, workflow permissions | **Pass** |
 | 3 | Export, unpack, open a pull request | **Pass.** 71 XML files in the pull request. No environment URL, environment ID or email address in them. |
-| 4 | Merge, pack as managed, import into target | **Not run: no target environment.** The pack half ran on my laptop: it **failed** first, then **passed** after a fix (below). The import never ran. |
+| 4 | Merge, pack as managed, import into target | **Not run: no target environment.** The pack half ran on my laptop: it **failed** first, then **passed** after a fix (below). The fix isn't merged yet. The import never ran. |
 | 5 | Change one column in dev, export again, read the diff | **Pass.** One file, two lines. |
 
 ![The diff between two exports after changing one column: MaxLength 200 to 250, Length 400 to 500.](/projects/git-alm-short-lived-environments/column-diff.png)
 
-**The bug step 4 found.** With no target, I packed the exported folder as managed on my laptop, using the same command the workflow runs. It failed: "Solution package type did not match requested type." My template exported unmanaged only, and Learn is clear that SolutionPackager "can't convert one type to another". The fix is to export twice, unmanaged and managed, and unpack both into one folder with `solution-type: Both`. After that, the managed pack worked (the zip's solution.xml says `<Managed>1</Managed>`), and so did an unmanaged pack from the same folder. The fix is [pull request #8](https://github.com/SRS014/power-platform-alm-template/pull/8) in the template.
+**The bug step 4 found.** With no target, I packed the exported folder as managed on my laptop, using the same command the workflow runs. It failed: "Solution package type did not match requested type." My template exported unmanaged only, and Learn is clear that SolutionPackager "can't convert one type to another". The fix is to export twice, unmanaged and managed, and unpack both into one folder with `solution-type: Both`. After that, the managed pack worked (the zip's solution.xml says `<Managed>1</Managed>`), and so did an unmanaged pack from the same folder. The fix is in [pull request #8](https://github.com/SRS014/power-platform-alm-template/pull/8) in the template. It isn't merged yet, so the template's main branch still exports unmanaged only.
 
 Without that test, the first real release would have failed at the pack step. The workflow had looked correct when I read it.
 
-![The fix: a second export step with managed set to true, and the unpack changed to Both.](/projects/git-alm-short-lived-environments/export-both-fix.png)
+![The proposed fix: a second export step with managed set to true, and the unpack changed to Both.](/projects/git-alm-short-lived-environments/export-both-fix.png)
 
-**Why there's no target.** The tenant allows one trial per user. `pac admin create --type Developer` failed with "New Developer environments must be Managed Environments", and managed environments need premium licences. I didn't pay for one.
+**Why there's no target.** The tenant allows one trial per user. `pac admin create --type Developer` failed with "New Developer environments must be Managed Environments". That matches Learn: [unmanaged developer environments are deprecated](https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan), and the developer type now exists only as a managed developer environment. Managed environments need premium licences. I didn't pay for one.
 
 ## What it should be worth
 
 Expected, not measured:
 
-- **Losing the environment stops being a crisis.** The solution is in Git. A new environment plus one import should bring it back. I haven't rehearsed that yet.
+- **Losing the environment stops being a crisis.** The solution is in Git (on the export branches until one is merged). A new environment plus one import should bring it back. I haven't rehearsed that yet.
 - **Reviews get real.** A reviewer reads two changed lines instead of trusting a zip file. Who changed what, and when, is in the Git history.
 - **Releases repeat.** The same workflow packs the same reviewed files every time, with no hand-built zip files.
 
 ## Limits
 
 - **The import into a target was never run.** The design ends in a managed import that I haven't tested.
+- **The fix isn't merged.** Until [pull request #8](https://github.com/SRS014/power-platform-alm-template/pull/8) is merged, anyone who copies the template gets the unmanaged-only export and the same pack failure.
+- **Main holds no solution yet.** No export pull request has been merged. The right order is #8, then #9 (the export with both types). Merging #6 or #7 would fail at the pack step, and any merge starts pack-deploy, which fails at the import while no target URL is set.
 - **The rebuild from Git hasn't been rehearsed.** Packing works. Importing into a fresh environment hasn't been tried.
 - **Data isn't in Git.** Solutions carry the tables, not the rows. Sample data would need its own export.
 - **One developer.** I haven't tested two people exporting from two dev environments into the same repo, or merge conflicts in solution XML.
 - **The client secret expires** in a year, and someone has to rotate it. Learn has a [tutorial for OIDC federated credentials](https://learn.microsoft.com/power-platform/alm/tutorials/github-actions-oidc-fic) with these actions, which removes the stored secret. I didn't set it up.
 - **Every run shows a warning** that actions/checkout v4 targets Node.js 20, which is deprecated. Dependabot has open updates for the Power Platform actions. I didn't merge them in this build.
-- **The template repo was created and pushed straight to main** for its first two commits. Later changes went through pull requests.
+- **The template repo was created and pushed straight to main** for its first two commits. Later changes went through pull requests, but main has no branch protection, so nothing enforces that.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
 
 ## What I'd improve
