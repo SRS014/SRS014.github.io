@@ -1,6 +1,6 @@
 # UC7 · Short-lived environments: Git as the source of truth
 
-**Scenario:** [Microsoft Learn: enterprise Power Platform ALM](https://learn.microsoft.com/power-platform/architecture/reference-architectures/enterprise-power-platform-alm). Shared dev environments, no trace of who changed what, hand-written release notes. My own twist: trial environments that disappear after about 30 days.
+**Scenario:** [Microsoft Learn: enterprise Power Platform ALM](https://learn.microsoft.com/power-platform/architecture/reference-architectures/enterprise-power-platform-alm). Shared development environments, limited change traceability, inconsistent release documentation. My own twist: trial environments that disappear after about 30 days.
 
 **Question:** how do I keep one source of truth and promote changes safely when environments are short-lived or not managed?
 
@@ -49,7 +49,7 @@ Actions are pinned to commit SHAs. Service principal auth. **Repo secrets** (nev
 | 1 | **Pass** on the second run. Run 1 failed: I had stored the wrong text as the client secret. | [who-am-i run 2](https://github.com/SRS014/power-platform-alm-template/actions/runs/51855943579) |
 | 2 | **Pass.** Public repo, four secrets (the target URL waits for a target), workflow write permission for pull requests. | [the repo](https://github.com/SRS014/power-platform-alm-template) |
 | 3 | **Pass.** 71 unpacked XML files in [PR #6](https://github.com/SRS014/power-platform-alm-template/pull/6). No environment URL or email address in the files. | [export run 1](https://github.com/SRS014/power-platform-alm-template/actions/runs/51856193803) |
-| 4 | **Not run: no target environment.** The pack half ran locally. First try **failed**: an unmanaged-only export can't pack as managed. Fixed in [PR #8](https://github.com/SRS014/power-platform-alm-template/pull/8) (export both, unpack Both); after that the managed pack passed. Import never ran. | [evidence/pack-managed.log](evidence/pack-managed.log) |
+| 4 | **Not run: no target environment.** The pack half ran locally. First try **failed**: an unmanaged-only export can't pack as managed. Fixed in [PR #8](https://github.com/SRS014/power-platform-alm-template/pull/8) (export both, unpack Both), not merged yet; after that the managed pack passed. Import never ran. | [evidence/pack-managed.log](evidence/pack-managed.log) |
 | 5 | **Pass.** `srs_title` MaxLength 200 to 250 through the Web API. The diff between exports 1 and 2 is one file, two lines (MaxLength and Length). | [evidence/export1-vs-export2.diff](evidence/export1-vs-export2.diff), [compare](https://github.com/SRS014/power-platform-alm-template/compare/export/SRSServiceOrders-1..export/SRSServiceOrders-2) |
 
 The unpacked solution in [solution/](solution/) is from export run 3 (both types). Details in [evidence/build-results.md](evidence/build-results.md).
@@ -59,6 +59,15 @@ The unpacked solution in [solution/](solution/) is from export run 3 (both types
 - **Title:** My environments expire in 30 days. Here's the ALM that makes that a non-issue
 - **Hook:** If your environment disappeared tomorrow, could you rebuild it from Git?
 - **Outline:** 1. Why source control, not the environment, is the source of truth. 2. The two workflows (template included). 3. When I'd switch to pipelines and Dataverse Git integration.
+
+## Review fixes (PR #23)
+
+A review checked every claim against the template repo. The counts, the two-line diff and the run results held. The write-up was corrected where it went further than the repo:
+
+- The fix (template PR #8) is **not merged**, so the template's main branch still exports unmanaged only.
+- Template main holds **no solution** yet: no export pull request has been merged. Merge order when ready: #8, then #9. Merging #6 or #7 would fail at the pack step, and any merge starts pack-deploy, which fails at the import while `PP_TARGET_URL` is unset.
+- Template main has no branch protection, so the video caption no longer says nothing reaches main without review.
+- "Length is the size in bytes" was not on Learn; the text now says only that Length is twice MaxLength in these files.
 
 ## Sources
 

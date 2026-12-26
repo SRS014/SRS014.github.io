@@ -22,12 +22,14 @@ Template repo: https://github.com/SRS014/power-platform-alm-template (public).
 4. **Pack managed and import into target: not run (no target environment); the pack half ran locally.**
    - `pac admin create --type Developer` failed: "New Developer environments must be Managed Environments". pac has no switch to make it managed, and managed environments need premium licences. The tenant allows one trial per user, and Northlift Trial is it.
    - Local `pac solution pack --packagetype Managed` on the folder from export 2: **failed**, "Solution package type did not match requested type". The template exported unmanaged only. Microsoft Learn (SolutionPackager tool) says the tool "can't convert one type to another".
-   - Fix in template PR #8: export unmanaged and managed, unpack with `solution-type: Both`. Export 3 ran from that branch. Managed pack then **passed** (zip 30,065 bytes, `<Managed>1</Managed>`), and an unmanaged pack from the same folder also passed (`<Managed>0</Managed>`). Log: [pack-managed.log](pack-managed.log).
+   - Fix in template PR #8 (open, not merged): export unmanaged and managed, unpack with `solution-type: Both`. Export 3 ran from that branch. Managed pack then **passed** (zip 30,065 bytes, `<Managed>1</Managed>`), and an unmanaged pack from the same folder also passed (`<Managed>0</Managed>`). Log: [pack-managed.log](pack-managed.log).
    - The import step never ran.
-5. **Change one column, export again, read the diff: pass.** [change-column.mjs](../build/change-column.mjs) raised `srs_title` MaxLength on `srs_serviceorder` from 200 to 250 through the Web API and published the table ([change-column.log](change-column.log)). Export 2 versus export 1: one file, two lines changed, `MaxLength` 200 to 250 and `Length` 400 to 500 ([export1-vs-export2.diff](export1-vs-export2.diff)). Length is the size in bytes, twice MaxLength, so it moves with it. The column stays at 250 in dev.
+5. **Change one column, export again, read the diff: pass.** [change-column.mjs](../build/change-column.mjs) raised `srs_title` MaxLength on `srs_serviceorder` from 200 to 250 through the Web API and published the table ([change-column.log](change-column.log)). Export 2 versus export 1: one file, two lines changed, `MaxLength` 200 to 250 and `Length` 400 to 500 ([export1-vs-export2.diff](export1-vs-export2.diff)). In these files Length is always twice MaxLength, so it moved too. The column stays at 250 in dev.
 
 ## Notes
 
 - GitHub shows a warning on every run: actions/checkout v4 targets Node.js 20, which is deprecated, and runs on Node.js 24 instead. Dependabot has open PRs (#1 to #5) moving the Power Platform actions from 1.9.3 to 1.10.0. Neither was merged here.
-- PRs #6, #7 and #9 in the template repo stay open as evidence. Nothing was merged.
+- PRs #6, #7 and #9 in the template repo stay open as evidence, and so does the fix, PR #8. Nothing was merged, so template main holds no `solution/` folder yet and still has the unmanaged-only export.
+- Merge order when ready: #8, then #9 (both types). Merging #6 or #7 would fail at the pack step. Any merge to main starts pack-deploy, which fails at the import while `PP_TARGET_URL` is unset.
+- Template main has no branch protection.
 - Screens and video: [capture-log.json](capture-log.json), taken with a fresh browser profile that is signed out of GitHub, so no account details show.
