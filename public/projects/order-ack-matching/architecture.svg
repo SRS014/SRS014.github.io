@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">AI reads the document, rules decide</title>
+  <desc id="d">A supplier acknowledgment arrives as text and is saved to Dataverse. An AI prompt extracts the PO number, lines and delivery date as JSON; in this build it ran as free prompt builder tests and got 5 of 5 right. The matching rules then compare the extraction with the purchase order in Dataverse: quantity exact, unit price within 2 percent, delivery no more than 5 days late. The rules write a match outcome to Dataverse. Matches are confirmed; exceptions go to a procurement specialist in Teams, which was designed but not built. A Foundry agent with Claude is shown as an alternative extractor, not run because it needs a paid Azure subscription.</desc>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Let AI read the document, let rules decide</text>
+  <text x="40" y="82" font-size="16" fill="#444">Corvane Procurement (fictional). Five supplier acknowledgments against five purchase orders.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker></defs>
+
+  <rect x="40" y="200" width="180" height="140" rx="12" fill="#742774"/>
+  <text x="130" y="240" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Acknowledgment</text>
+  <text x="130" y="268" text-anchor="middle" fill="#fff" font-size="13">table, prose or a</text>
+  <text x="130" y="288" text-anchor="middle" fill="#fff" font-size="13">messy email</text>
+  <text x="130" y="318" text-anchor="middle" fill="#fff" font-size="12">saved to Dataverse</text>
+
+  <rect x="280" y="170" width="250" height="200" rx="12" fill="#209CCB"/>
+  <text x="405" y="206" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">1. AI extracts</text>
+  <text x="405" y="232" text-anchor="middle" fill="#fff" font-size="13">prompt, GPT-6 Luna (Basic)</text>
+  <text x="300" y="266" fill="#fff" font-size="13">PO number, lines, delivery</text>
+  <text x="300" y="288" fill="#fff" font-size="13">date, as JSON</text>
+  <text x="300" y="322" fill="#fff" font-size="14" font-weight="700">5 of 5 correct</text>
+  <text x="300" y="344" fill="#fff" font-size="12">rules-only parser: 3 of 5</text>
+
+  <rect x="280" y="420" width="250" height="110" rx="12" fill="#fff" stroke="#742774" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="405" y="452" text-anchor="middle" fill="#742774" font-size="15" font-weight="700">Alternative: Foundry + Claude</text>
+  <text x="300" y="480" fill="#444" font-size="13">same JSON out</text>
+  <text x="300" y="502" fill="#444" font-size="13">not run: paid Azure subscription</text>
+
+  <rect x="590" y="170" width="260" height="200" rx="12" fill="#0B5F7E"/>
+  <text x="720" y="206" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">2. Rules decide</text>
+  <text x="610" y="240" fill="#fff" font-size="13">quantity: exact</text>
+  <text x="610" y="262" fill="#fff" font-size="13">unit price: within ±2%</text>
+  <text x="610" y="284" fill="#fff" font-size="13">delivery: ≤ 5 days late</text>
+  <text x="610" y="306" fill="#fff" font-size="13">every PO line present</text>
+  <text x="610" y="340" fill="#fff" font-size="14" font-weight="700">5 of 5 unit tests</text>
+
+  <rect x="590" y="420" width="260" height="110" rx="12" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="720" y="452" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">Dataverse</text>
+  <text x="610" y="480" fill="#444" font-size="13">purchase orders and lines</text>
+  <text x="610" y="502" fill="#444" font-size="13">match outcomes with reasons</text>
+
+  <rect x="910" y="150" width="250" height="110" rx="12" fill="#0B5F7E"/>
+  <text x="1035" y="186" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Match: 3</text>
+  <text x="930" y="214" fill="#fff" font-size="13">ack-01, ack-02, ack-05</text>
+  <text x="930" y="238" fill="#fff" font-size="13">outcome logged as Match</text>
+
+  <rect x="910" y="290" width="250" height="130" rx="12" fill="#E3008C"/>
+  <text x="1035" y="326" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Exception: 2</text>
+  <text x="930" y="354" fill="#fff" font-size="13">ack-03: price +4.5%</text>
+  <text x="930" y="376" fill="#fff" font-size="13">ack-04: 9 days late</text>
+  <text x="930" y="402" fill="#fff" font-size="12">with every reason</text>
+
+  <rect x="910" y="450" width="250" height="80" rx="12" fill="#fff" stroke="#E3008C" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="1035" y="482" text-anchor="middle" fill="#E3008C" font-size="15" font-weight="700">3. A person in Teams</text>
+  <text x="1035" y="506" text-anchor="middle" fill="#444" font-size="12">designed, not built</text>
+
+  <path d="M220 270 L275 270" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M530 270 L585 270" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M405 420 L405 375" stroke="#742774" stroke-width="2.5" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <path d="M720 420 L720 375" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M850 230 L905 210" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M850 320 L905 350" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M1035 420 L1035 445" stroke="#E3008C" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="600" y="580" text-anchor="middle" fill="#444" font-size="13">Solid: built and checked on 26 Dec 2026. Dashed: designed, not built. The model never decides Match or Exception.</text>
+</svg>

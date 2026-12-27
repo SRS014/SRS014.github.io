@@ -1,0 +1,23 @@
++ PO-50101 (2 lines)
++ PO-50102 (1 lines)
++ PO-50103 (1 lines)
++ PO-50104 (1 lines)
++ PO-50105 (2 lines)
+{
+ "ranAt": "2026-12-26T00:29:11.129Z",
+ "entitySets": {
+  "srs_purchaseorder": "srs_purchaseorders",
+  "srs_poline": "srs_polines",
+  "srs_acknowledgment": "srs_acknowledgments",
+  "srs_matchoutcome": "srs_matchoutcomes"
+ },
+ "navigation": {
+  "srs_poline.srs_purchaseorder": "srs_purchaseorder",
+  "srs_acknowledgment.srs_purchaseorder": "srs_purchaseorder",
+  "srs_matchoutcome.srs_acknowledgment": "srs_acknowledgment"
+ },
+ "purchaseOrders": 5,
+ "lines": 7,
+ "differences": [],
+ "pass": true
+}

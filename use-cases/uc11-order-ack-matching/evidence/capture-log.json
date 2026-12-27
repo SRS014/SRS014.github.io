@@ -1,0 +1,30 @@
+[
+  {
+    "name": "01-purchase-orders",
+    "status": "captured",
+    "start": 0,
+    "end": 31.038,
+    "title": "Power Apps | Tables | Purchase order"
+  },
+  {
+    "name": "02-prompt-builder",
+    "status": "captured",
+    "start": 31.065,
+    "end": 51.577,
+    "title": "Power Apps | Prompts"
+  },
+  {
+    "name": "03-acknowledgments",
+    "status": "captured",
+    "start": 51.579,
+    "end": 82.055,
+    "title": "Power Apps | Tables | Acknowledgment"
+  },
+  {
+    "name": "04-match-outcomes",
+    "status": "captured",
+    "start": 82.056,
+    "end": 112.422,
+    "title": "Power Apps | Tables | Match outcome"
+  }
+]

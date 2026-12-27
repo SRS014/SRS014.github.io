@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_srs_acknowledgment" />
+  <EntityRelationship Name="business_unit_srs_matchoutcome" />
+  <EntityRelationship Name="business_unit_srs_poline" />
+  <EntityRelationship Name="business_unit_srs_purchaseorder" />
+  <EntityRelationship Name="lk_srs_acknowledgment_createdby" />
+  <EntityRelationship Name="lk_srs_acknowledgment_modifiedby" />
+  <EntityRelationship Name="lk_srs_matchoutcome_createdby" />
+  <EntityRelationship Name="lk_srs_matchoutcome_modifiedby" />
+  <EntityRelationship Name="lk_srs_poline_createdby" />
+  <EntityRelationship Name="lk_srs_poline_modifiedby" />
+  <EntityRelationship Name="lk_srs_purchaseorder_createdby" />
+  <EntityRelationship Name="lk_srs_purchaseorder_modifiedby" />
+  <EntityRelationship Name="owner_srs_acknowledgment" />
+  <EntityRelationship Name="owner_srs_matchoutcome" />
+  <EntityRelationship Name="owner_srs_poline" />
+  <EntityRelationship Name="owner_srs_purchaseorder" />
+  <EntityRelationship Name="srs_acknowledgment_srs_matchoutcome" />
+  <EntityRelationship Name="srs_purchaseorder_srs_acknowledgment" />
+  <EntityRelationship Name="srs_purchaseorder_srs_poline" />
+  <EntityRelationship Name="team_srs_acknowledgment" />
+  <EntityRelationship Name="team_srs_matchoutcome" />
+  <EntityRelationship Name="team_srs_poline" />
+  <EntityRelationship Name="team_srs_purchaseorder" />
+  <EntityRelationship Name="user_srs_acknowledgment" />
+  <EntityRelationship Name="user_srs_matchoutcome" />
+  <EntityRelationship Name="user_srs_poline" />
+  <EntityRelationship Name="user_srs_purchaseorder" />
+</EntityRelationships>

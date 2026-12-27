@@ -50,3 +50,24 @@ Purchase orders to load: [samples/purchase-orders.json](samples/purchase-orders.
 - https://learn.microsoft.com/azure/foundry/agents/overview
 - https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-claude
 - https://learn.microsoft.com/microsoft-copilot-studio/authoring-select-agent-model
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** 4 tables; 5 POs and 7 lines match the JSON |
+| 2 | **Pass, as free prompt builder tests.** GPT-6 Luna (Basic) extracted all 5 samples correctly, including ack-05. A rules-only parser got 3 of 5 |
+| 3 | **Rules and outcomes: pass** (5 unit tests; 3 matches, 2 exceptions written to Dataverse by a script). **Flow and Teams: not run: needs sign-in** (flow tools need the Azure CLI signed in; prompt runs in a flow need credits, none seen). Design: [evidence/flow-design.md](evidence/flow-design.md) |
+| 4 | **Not run: not available.** No Anthropic models listed in the prompt builder; enabling them is a tenant admin decision |
+| 5 | **Not run: paid.** [evidence/foundry-design.md](evidence/foundry-design.md) |
+
+## Review fixes (PR #28)
+
+- Flow: the Azure CLI install finished after the build, but the flow tools need someone to run `az login`, so the flow is now "not run: needs sign-in".
+- Credits: a prompt in a flow uses AI Builder credits first, then Copilot Credits. AI Builder credits weren't checked; added Learn's note that AI Builder trials ended and seeded credits stop for new licences from 1 Nov 2026.
+- Added the Learn link for free prompt builder tests, and two limits: item names ignore case and punctuation, and duplicates are caught by sample name only.
+- Checked: unit tests 5 of 5, prompt outputs score 5 of 5, rules-only parser 3 of 5, the +4.5% and 9-day figures, the Foundry billing row and the reference architecture summary against Learn.
+
+**Learn check:** Microsoft's reference architecture uses a matching *agent* that applies the tolerance rules. This design keeps the agent for extraction and moves the decision into fixed rules.

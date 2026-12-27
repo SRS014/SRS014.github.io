@@ -1,0 +1,100 @@
+{
+  "source": "rules-only parser (build/rules-parser.mjs)",
+  "ranAt": "2026-12-26T00:30:00.711Z",
+  "fullyCorrect": "3 of 5",
+  "results": {
+    "ack-01-clean.txt": {
+      "allCorrect": true,
+      "checks": {
+        "poNumber": true,
+        "confirmedDelivery": true,
+        "lineCount": true,
+        "lines": true
+      },
+      "output": {
+        "poNumber": "PO-50101",
+        "lines": [
+          {
+            "item": "M12 anchor bolt",
+            "quantity": 400,
+            "unitPrice": 0.85
+          },
+          {
+            "item": "Guide rail bracket GRB-90",
+            "quantity": 60,
+            "unitPrice": 14.2
+          }
+        ],
+        "confirmedDelivery": "2027-02-10"
+      }
+    },
+    "ack-02-clean.txt": {
+      "allCorrect": false,
+      "checks": {
+        "poNumber": true,
+        "confirmedDelivery": true,
+        "lineCount": false,
+        "lines": false
+      },
+      "output": {
+        "poNumber": "PO-50102",
+        "lines": [],
+        "confirmedDelivery": "2027-02-12"
+      }
+    },
+    "ack-03-price.txt": {
+      "allCorrect": true,
+      "checks": {
+        "poNumber": true,
+        "confirmedDelivery": true,
+        "lineCount": true,
+        "lines": true
+      },
+      "output": {
+        "poNumber": "PO-50103",
+        "lines": [
+          {
+            "item": "T89 guide rail 5m",
+            "quantity": 24,
+            "unitPrice": 190.19
+          }
+        ],
+        "confirmedDelivery": "2027-02-18"
+      }
+    },
+    "ack-04-date.txt": {
+      "allCorrect": true,
+      "checks": {
+        "poNumber": true,
+        "confirmedDelivery": true,
+        "lineCount": true,
+        "lines": true
+      },
+      "output": {
+        "poNumber": "PO-50104",
+        "lines": [
+          {
+            "item": "Door hanger roller",
+            "quantity": 80,
+            "unitPrice": 6.75
+          }
+        ],
+        "confirmedDelivery": "2027-02-21"
+      }
+    },
+    "ack-05-messy.txt": {
+      "allCorrect": false,
+      "checks": {
+        "poNumber": true,
+        "confirmedDelivery": false,
+        "lineCount": false,
+        "lines": false
+      },
+      "output": {
+        "poNumber": "PO-50105",
+        "lines": [],
+        "confirmedDelivery": null
+      }
+    }
+  }
+}

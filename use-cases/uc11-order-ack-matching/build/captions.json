@@ -1,0 +1,7 @@
+{
+  "01-purchase-orders": "Five purchase orders from a fictional lift company, loaded into Dataverse.",
+  "02-prompt-builder": "AI extraction was tested in the prompt builder, where Learn says tests are free. All five came back right.",
+  "03-acknowledgments": "Each acknowledgment is stored with its raw text and the extracted JSON.",
+  "04-match-outcomes": "Fixed rules decide: three matches, and two exceptions for a price 4.5% over and a delivery 9 days late.",
+  "__poster": "04-match-outcomes"
+}
