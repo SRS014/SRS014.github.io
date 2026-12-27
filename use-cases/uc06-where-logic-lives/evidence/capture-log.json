@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-solution",
+    "status": "captured",
+    "start": 0,
+    "end": 37.543,
+    "title": "Power Apps | Solutions - SRS Allocation (UC6)"
+  },
+  {
+    "name": "03-app",
+    "status": "captured",
+    "start": 37.549,
+    "end": 45.271,
+    "title": "Tasklane Allocation - Power Apps"
+  },
+  {
+    "name": "04-nested",
+    "status": "captured",
+    "start": 45.498,
+    "end": 98.36,
+    "title": "Tasklane Allocation - Power Apps"
+  },
+  {
+    "name": "05-nested-done",
+    "status": "captured",
+    "start": 98.362,
+    "end": 101.366,
+    "title": "Tasklane Allocation - Power Apps"
+  },
+  {
+    "name": "06-function",
+    "status": "captured",
+    "start": 101.368,
+    "end": 113.557,
+    "title": "Tasklane Allocation - Power Apps"
+  },
+  {
+    "name": "07-function-done",
+    "status": "captured",
+    "start": 113.56,
+    "end": 117.564,
+    "title": "Tasklane Allocation - Power Apps"
+  }
+]

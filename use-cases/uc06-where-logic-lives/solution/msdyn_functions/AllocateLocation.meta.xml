@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<msdyn_function msdyn_functionid="b819facf-a900-f211-a2d0-6045bd002a84" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <customapi>
+    <uniquename>srs_AllocateLocation</uniquename>
+  </customapi>
+  <iscustomizable>1</iscustomizable>
+  <language>100000000</language>
+  <name>AllocateLocation</name>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</msdyn_function>

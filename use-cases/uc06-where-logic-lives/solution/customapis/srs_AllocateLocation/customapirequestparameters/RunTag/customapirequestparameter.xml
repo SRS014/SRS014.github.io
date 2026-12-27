@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="RunTag">
+  <description default="RunTag">
+    <label description="RunTag" languagecode="1033" />
+  </description>
+  <displayname default="RunTag">
+    <label description="RunTag" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>RunTag</name>
+  <type>10</type>
+</customapirequestparameter>

@@ -1,0 +1,54 @@
+Screen1 As screen:
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    Fill: =Color.White
+    LoadingSpinnerColor: =App.Theme.Colors.Primary
+
+    Button1 As button:
+        BorderColor: =App.Theme.Colors.Primary
+        Color: =App.Theme.Colors.PrimaryForeground
+        DisabledBorderColor: =RGBA(244, 244, 244, 1)
+        DisabledColor: =RGBA(166, 166, 166, 1)
+        DisabledFill: =RGBA(244, 244, 244, 1)
+        Fill: =App.Theme.Colors.Primary
+        Font: =App.Theme.Font
+        FontWeight: =FontWeight.Semibold
+        HoverBorderColor: =App.Theme.Colors.Darker10
+        HoverColor: =App.Theme.Colors.PrimaryForeground
+        HoverFill: =App.Theme.Colors.Darker10
+        OnSelect: |-
+            =Set(varStart, Now()); ForAll(Locations As L, Environment.srs_AllocateLocation({LocationName: L.Name, RunTag: "canvas-fx"})); Set(varMs, DateDiff(varStart, Now(), TimeUnit.Milliseconds)); Set(varWhich, "Dataverse function")
+        PressedBorderColor: =App.Theme.Colors.Darker40
+        PressedColor: =Self.Color
+        PressedFill: =App.Theme.Colors.Darker40
+        Size: =15
+        Text: ="Run Dataverse function"
+        Width: =260
+        X: =40
+        Y: =110
+        ZIndex: =1
+
+    Label1 As label:
+        BorderColor: =App.Theme.Colors.Darker40
+        Color: =RGBA(0, 0, 0, 1)
+        DisabledColor: =RGBA(166, 166, 166, 1)
+        Font: =App.Theme.Font
+        Size: =20
+        Text: |-
+            =If(IsBlank(varWhich), "Not run yet", varWhich & ": " & Text(varMs, "#,##0") & " ms")
+        Width: =700
+        X: =40
+        Y: =190
+        ZIndex: =2
+
+    Button2 As modernButton:
+        Height: =40
+        OnSelect: |-
+            =Set(varStart, Now()); ForAll(Locations As L, ForAll(Filter('Work tasks', Location.Location = L.Location) As T, With({r: First(Filter(Resources, Skill = T.'Required skill'))}, If(!IsBlank(r), Patch(Assignments, Defaults(Assignments), {Name: T.Name & " to " & r.Name, Resource: r, 'Work task': T, Hours: T.Hours, Run: "canvas-slow"}))))); Set(varMs, DateDiff(varStart, Now(), TimeUnit.Milliseconds)); Set(varWhich, "Nested ForAll")
+        Text: ="Run nested ForAll"
+        Width: =260
+        X: =40
+        Y: =40
+        ZIndex: =3
+

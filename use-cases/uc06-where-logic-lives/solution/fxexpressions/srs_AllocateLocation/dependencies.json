@@ -1,0 +1,26 @@
+{
+  "RequiredEntityAttributeMap": {
+    "srs_worktask": [
+      "srs_location",
+      "srs_requiredskill",
+      "srs_name",
+      "srs_hours"
+    ],
+    "srs_location": [
+      "srs_name"
+    ],
+    "srs_resource": [
+      "srs_skill",
+      "srs_name"
+    ],
+    "srs_assignment": [
+      "srs_run",
+      "srs_name",
+      "srs_resource",
+      "srs_worktask",
+      "srs_hours"
+    ]
+  },
+  "RequiredEntityReferences": null,
+  "RequiredEntityReferenceUniqueNames": null
+}

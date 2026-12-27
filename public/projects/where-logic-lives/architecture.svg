@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">Same allocation logic, three homes</title>
+  <desc id="d">A canvas app runs the same allocation three ways. One: the nested ForAll stays in the app and sends one request per task to Dataverse, 142 requests in about 51 seconds. Two: the app calls a Dataverse Power Fx function, which is stored as a custom API and runs inside Dataverse, 10 calls in about 12.6 seconds. Three: an Azure Function computes the assignments and the caller writes them back in one batch, 4 requests in about 5.4 seconds, run locally with Core Tools. Trial timings, not production numbers.</desc>
+  <rect width="1200" height="660" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Same logic, three homes</text>
+  <text x="40" y="82" font-size="16" fill="#444">Tasklane Field Services (fictional). 170 tasks, 142 assignments. Medians of 3 runs in a trial environment.</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E3008C"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#742774"/></marker>
+  </defs>
+
+  <!-- canvas app -->
+  <rect x="40" y="250" width="220" height="150" rx="12" fill="#742774"/>
+  <text x="150" y="300" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Canvas app</text>
+  <text x="150" y="326" text-anchor="middle" fill="#fff" font-size="14">Tasklane Allocation</text>
+  <text x="150" y="350" text-anchor="middle" fill="#fff" font-size="14">two buttons, one label</text>
+
+  <!-- Dataverse -->
+  <rect x="820" y="130" width="340" height="420" rx="14" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="990" y="164" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">Dataverse</text>
+  <rect x="850" y="190" width="280" height="90" rx="10" fill="#fff" stroke="#209CCB" stroke-width="2"/>
+  <text x="990" y="222" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">Tables</text>
+  <text x="990" y="246" text-anchor="middle" fill="#444" font-size="13">Resource, Location, Work task,</text>
+  <text x="990" y="264" text-anchor="middle" fill="#444" font-size="13">Assignment</text>
+  <rect x="850" y="310" width="280" height="110" rx="10" fill="#0B5F7E"/>
+  <text x="990" y="342" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">srs_AllocateLocation</text>
+  <text x="990" y="366" text-anchor="middle" fill="#fff" font-size="13">Power Fx function (preview)</text>
+  <text x="990" y="386" text-anchor="middle" fill="#fff" font-size="13">stored as a custom API</text>
+  <text x="990" y="406" text-anchor="middle" fill="#fff" font-size="13">runs in the transaction</text>
+  <line x1="990" y1="310" x2="990" y2="284" stroke="#0B5F7E" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="850" y="450" width="280" height="76" rx="10" fill="#fff" stroke="#209CCB" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="990" y="482" text-anchor="middle" fill="#209CCB" font-size="15" font-weight="700">Custom API + C# plug-in</text>
+  <text x="990" y="504" text-anchor="middle" fill="#666" font-size="13">described from Learn, not built</text>
+
+  <!-- Option 1 -->
+  <path d="M260 280 C 480 200, 650 200, 846 230" fill="none" stroke="#E3008C" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="380" y="150" width="330" height="64" rx="10" fill="#fff" stroke="#E3008C" stroke-width="2"/>
+  <text x="545" y="176" text-anchor="middle" fill="#E3008C" font-size="15" font-weight="700">1. Nested ForAll in the app</text>
+  <text x="545" y="199" text-anchor="middle" fill="#333" font-size="14">142 requests · 51.1 s</text>
+
+  <!-- Option 2 -->
+  <line x1="260" y1="340" x2="846" y2="360" stroke="#0B5F7E" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="380" y="290" width="330" height="64" rx="10" fill="#fff" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="545" y="316" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">2. Call the Dataverse function</text>
+  <text x="545" y="339" text-anchor="middle" fill="#333" font-size="14">10 calls · 12.6 s</text>
+
+  <!-- Option 3 -->
+  <rect x="380" y="450" width="330" height="96" rx="10" fill="#fff" stroke="#742774" stroke-width="2"/>
+  <text x="545" y="478" text-anchor="middle" fill="#742774" font-size="15" font-weight="700">3. Azure Function (local)</text>
+  <text x="545" y="501" text-anchor="middle" fill="#333" font-size="14">computes in 0 to 2 ms</text>
+  <text x="545" y="523" text-anchor="middle" fill="#333" font-size="14">4 requests · 5.4 s from a script</text>
+  <path d="M260 380 C 300 470, 330 490, 376 495" fill="none" stroke="#742774" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#p)"/>
+  <path d="M710 498 C 770 498, 800 260, 846 250" fill="none" stroke="#742774" stroke-width="3" marker-end="url(#p)"/>
+  <text x="150" y="440" text-anchor="middle" fill="#742774" font-size="13">dashed: a custom connector</text>
+  <text x="150" y="458" text-anchor="middle" fill="#742774" font-size="13">would do this; not built</text>
+  <text x="545" y="570" text-anchor="middle" fill="#742774" font-size="13">the script reads 2 tables, then writes back in one $batch changeset</text>
+
+  <text x="40" y="630" font-size="14" fill="#666">Timings from one machine against a trial environment. Option 3 was called from a script, not from the app.</text>
+</svg>

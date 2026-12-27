@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_srs_assignment" />
+  <EntityRelationship Name="business_unit_srs_location" />
+  <EntityRelationship Name="business_unit_srs_resource" />
+  <EntityRelationship Name="business_unit_srs_worktask" />
+  <EntityRelationship Name="lk_srs_assignment_createdby" />
+  <EntityRelationship Name="lk_srs_assignment_modifiedby" />
+  <EntityRelationship Name="lk_srs_location_createdby" />
+  <EntityRelationship Name="lk_srs_location_modifiedby" />
+  <EntityRelationship Name="lk_srs_resource_createdby" />
+  <EntityRelationship Name="lk_srs_resource_modifiedby" />
+  <EntityRelationship Name="lk_srs_worktask_createdby" />
+  <EntityRelationship Name="lk_srs_worktask_modifiedby" />
+  <EntityRelationship Name="owner_srs_assignment" />
+  <EntityRelationship Name="owner_srs_location" />
+  <EntityRelationship Name="owner_srs_resource" />
+  <EntityRelationship Name="owner_srs_worktask" />
+  <EntityRelationship Name="srs_location_worktask" />
+  <EntityRelationship Name="srs_resource_assignment" />
+  <EntityRelationship Name="srs_worktask_assignment" />
+  <EntityRelationship Name="team_srs_assignment" />
+  <EntityRelationship Name="team_srs_location" />
+  <EntityRelationship Name="team_srs_resource" />
+  <EntityRelationship Name="team_srs_worktask" />
+  <EntityRelationship Name="user_srs_assignment" />
+  <EntityRelationship Name="user_srs_location" />
+  <EntityRelationship Name="user_srs_resource" />
+  <EntityRelationship Name="user_srs_worktask" />
+</EntityRelationships>

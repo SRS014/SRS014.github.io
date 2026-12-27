@@ -1,0 +1,21 @@
+I moved one ForAll out of a canvas app, and the screen stopped waiting.
+
+The app allocates field work: for each location, find someone with the right skill for every task and write an assignment. A nested ForAll, one Filter and one Patch per task. It works. People just wait.
+
+So I ran the same rule in three places, three times each, on the same 170 tasks:
+
+In the canvas app: 51 seconds, 142 requests.
+In a Dataverse Power Fx function (preview): 12.6 seconds, 10 requests.
+In an Azure Function on my laptop: 5.4 seconds from a script.
+
+All three assigned the same 142 tasks, and a script checked every run.
+
+The Azure number looks best, but the function itself took 0 to 2 ms. The rest was reading and writing, with no hosting, no cold start and no auth. And the makers can't maintain JavaScript.
+
+For this team I'd move the loop into a Dataverse function. Same Power Fx they already write, about 4x less waiting, nothing new to host.
+
+The catch: it's still preview. If it had to go live before GA, I'd use a custom API with a C# plug-in instead.
+
+Trial timings, not production. Write-up in the first comment.
+
+#PowerApps #PowerFx #Dataverse #AzureFunctions #PowerPlatform

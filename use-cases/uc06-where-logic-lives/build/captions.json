@@ -1,0 +1,9 @@
+{
+  "01-solution": "The SRSAllocation solution: four tables and the AllocateLocation function. Saving the function also created a custom API.",
+  "03-app": "A plain canvas app with two buttons. Both do the same allocation for all 170 tasks.",
+  "04-nested": "Nested ForAll: one Filter and one Patch per task, sent from the app. Shown at 3x speed.",
+  "05-nested-done": "52 seconds for 142 assignments in this recorded run.",
+  "06-function": "Dataverse function: the app calls it once per location, 10 calls in all.",
+  "07-function-done": "12 seconds, same 142 assignments. Trial environment timings, not production numbers.",
+  "__poster": "07-function-done"
+}

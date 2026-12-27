@@ -48,6 +48,8 @@ Skip building the C# custom API; describe it from Learn. Timings in a trial env 
 - **Hook:** I moved one ForAll out of a canvas app, and the screen stopped waiting.
 - **Outline:** 1. The slow pattern and why nested ForAll hurts. 2. Three places the logic can live, timed. 3. A decision table for where logic belongs.
 
+**Review fixes (PR #22, 26 Dec 2026):** "the same assignments" now means the same resource per task where that was recorded. `check.mjs` and `time-runs.mjs` save picks and compare them with `azure-run1`, and `build/compare-picks.mjs` writes `evidence/picks-comparison.json`: all 11 runs with picks are identical, and the 6 canvas runs saved none. The replay now orders resources by created date, like the Azure path (checked in `replay-run4`, not a timed run). Known and left as built, so the timings stay comparable: the deployed function (`function/AllocateLocation.fx`) and the canvas buttons don't skip tasks that already have an assignment, the function's `Assigned` output is a running total for the run tag, and the rule ignores capacity (5 of 20 resources get all 142 tasks).
+
 ## Sources
 
 - https://learn.microsoft.com/power-platform/architecture/reference-architectures/optimize-performance-canvas-apps

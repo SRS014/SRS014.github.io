@@ -1,0 +1,17 @@
+{
+  "mode": "canvas-slow",
+  "labelText": "Nested ForAll: 49,635 ms",
+  "appMs": 49635,
+  "wallMs": 49973,
+  "requests": 142,
+  "byHost": {
+    "POST <env>.crm.dynamics.com": 142
+  },
+  "tag": "canvas-slow",
+  "assignments": 142,
+  "expected": 142,
+  "skillMatches": true,
+  "sameTaskSet": true,
+  "result": "pass",
+  "checkedAt": "2026-12-25T21:41:32.188Z"
+}
