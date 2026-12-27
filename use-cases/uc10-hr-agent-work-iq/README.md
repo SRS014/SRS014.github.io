@@ -54,6 +54,11 @@ Full log: [evidence/build-results.md](evidence/build-results.md). Work IQ design
 | # | Result |
 | --- | --- |
 | 1 | **Pass.** Three policies in a SharePoint site; both tables with 5 rows each, plus an employee role that reads only its own rows |
-| 2 | **Not run: the standard harness isn't in the licence**, and chats need Copilot Credits (paid). Stand-in: the 5 case and balance questions as Web API calls as the test employee, 7 of 7 checks pass |
+| 2 | **Not run: the standard harness isn't in the licence.** (The environment also has 0 Copilot Credits, but Learn says standard harness billing starts after publishing, so that may not have blocked testing.) Stand-in: the 5 case and balance questions as Web API calls as the test employee, 7 of 7 checks pass |
 | 3 | **Written, not run** by an agent. Q9 and Q10 need Work IQ |
 | 4 | **Pass.** Estimator: 2,760 credits a month for the standard agent (my traffic assumptions). Work IQ couldn't be estimated: no option for the Microsoft Copilot harness |
+
+## Review fixes (PR #27)
+
+- Step 2 no longer gives the missing credits as a reason: the agent couldn't be created, and Learn says standard harness billing starts after publishing. Fixed in the case study, post and README.
+- The estimator screenshot shows the total and price but not the inputs (card collapsed). Noted in the Work IQ design.
