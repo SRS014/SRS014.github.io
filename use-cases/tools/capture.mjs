@@ -3,7 +3,7 @@
 // Never types credentials: if a page lands on a sign-in screen, the shot is marked "needs sign-in".
 //
 //   node capture.mjs shots.json <outDir> [--video]
-// shots.json: [{ "name": "solution", "url": "...", "wait": 12000, "click": ["text" | "/regex/", ...], "fill": [{ "placeholder": "regex", "text": "..." }], "hide": ["css", ...] }]
+// shots.json: [{ "name": "solution", "url": "...", "wait": 12000, "click": ["text" | "/regex/", ...], "fill": [{ "placeholder": "regex", "text": "..." }], "hide": ["css", ...], "scrollTo": "selector" }]
 // PW_PROFILE: persistent Chromium profile (git-ignored, outside this repo). PW_MODULE: path to playwright/index.mjs.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -36,6 +36,11 @@ for (const s of shots) {
       await page.keyboard.press("Enter");
     }
     await page.waitForTimeout(s.wait ?? 10000);
+    // Optional: bring an element into view (any Playwright selector), then settle.
+    if (s.scrollTo) {
+      await page.locator(s.scrollTo).first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+      await page.waitForTimeout(1500);
+    }
     if (/login\.microsoftonline|Sign in to your account/i.test(page.url() + (await page.title()))) {
       log.push({ name: s.name, status: "needs sign-in", url: s.url });
       continue;

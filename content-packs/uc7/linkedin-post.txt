@@ -1,0 +1,19 @@
+If your environment disappeared tomorrow, could you rebuild it from Git?
+
+Mine will disappear. It's a Power Platform trial, and trials are deleted after 30 days. No backup, no copy, no restore.
+
+So the environment can't be the source of truth. The repo has to be.
+
+I set up two GitHub Actions workflows. One exports the solution, unpacks it into readable XML and opens a pull request. The other packs it as managed on merge.
+
+The first export was 71 files. Then I changed one column in dev and exported again. The pull request showed two lines. A reviewer can read that in five seconds.
+
+Then the surprise. I had no second environment to deploy to, so I ran the pack step on my laptop instead of skipping it. It failed. My template only exported the unmanaged solution, and a managed package can't be built from that. The fix, still in an open pull request: export both and unpack them together.
+
+The workflow looked right every time I read it. It would have broken on the first real release.
+
+Why not pipelines and Dataverse Git integration? They need managed environments. With those, and makers doing releases, I'd use them.
+
+Template and write-up in the first comment.
+
+#PowerPlatform #ALM #GitHubActions #Dataverse

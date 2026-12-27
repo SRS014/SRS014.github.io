@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">Git as the source of truth for a short-lived trial environment</title>
+  <desc id="d">A 30-day trial environment is the dev environment. A manual GitHub Actions workflow signs in with a service principal, exports the SRSServiceOrders solution twice (unmanaged and managed), unpacks both into readable XML and opens a pull request. A person reviews the diff. Merging to main triggers a second workflow that packs the folder as managed and imports it into a target environment. The export, pull request and managed pack were tested. The import was not run because there is no target environment: a target needs to be a managed environment or a second trial.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">The environment can expire. The repo can't.</text>
+  <text x="40" y="82" font-size="16" fill="#444">SRSServiceOrders solution, Corvane Facilities (fictional). GitHub Actions for Power Platform, service principal auth.</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E3008C"/></marker>
+  </defs>
+
+  <!-- dev -->
+  <rect x="40" y="200" width="230" height="170" rx="12" fill="#742774"/>
+  <text x="155" y="245" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Dev: trial environment</text>
+  <text x="155" y="273" text-anchor="middle" fill="#fff" font-size="14">30 days, one extension</text>
+  <text x="155" y="297" text-anchor="middle" fill="#fff" font-size="14">no backup, copy or restore</text>
+  <text x="155" y="321" text-anchor="middle" fill="#fff" font-size="14">unmanaged solution</text>
+  <text x="155" y="350" text-anchor="middle" fill="#fff" font-size="13" font-style="italic">disposable</text>
+
+  <!-- GitHub box -->
+  <rect x="330" y="120" width="560" height="460" rx="14" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="610" y="152" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">GitHub: public template repo</text>
+
+  <!-- export-unpack -->
+  <rect x="360" y="175" width="500" height="105" rx="10" fill="#0B5F7E"/>
+  <text x="610" y="205" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">export-unpack.yml (run by hand)</text>
+  <text x="610" y="230" text-anchor="middle" fill="#fff" font-size="13">export unmanaged + export managed</text>
+  <text x="610" y="250" text-anchor="middle" fill="#fff" font-size="13">unpack with solution-type Both into solution/SRSServiceOrders</text>
+  <text x="610" y="270" text-anchor="middle" fill="#fff" font-size="13">open a pull request</text>
+
+  <!-- PR -->
+  <rect x="360" y="305" width="500" height="95" rx="10" fill="#fff" stroke="#209CCB" stroke-width="2"/>
+  <text x="610" y="335" text-anchor="middle" fill="#0B5F7E" font-size="16" font-weight="700">Pull request: a person reads the diff</text>
+  <text x="610" y="360" text-anchor="middle" fill="#444" font-size="13">one column changed = one file, two lines</text>
+  <text x="610" y="380" text-anchor="middle" fill="#444" font-size="13">merge to main is the release decision</text>
+
+  <!-- pack-deploy -->
+  <rect x="360" y="425" width="500" height="95" rx="10" fill="#209CCB"/>
+  <text x="610" y="455" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">pack-deploy.yml (on merge to main)</text>
+  <text x="610" y="480" text-anchor="middle" fill="#fff" font-size="13">pack as managed, import into target</text>
+  <text x="610" y="500" text-anchor="middle" fill="#fff" font-size="13">pack tested locally; import not run</text>
+  <text x="610" y="560" text-anchor="middle" fill="#0B5F7E" font-size="13">Actions pinned to commit SHAs. URLs and secret held as repo secrets.</text>
+
+  <!-- target -->
+  <rect x="950" y="400" width="210" height="140" rx="12" fill="#fff" stroke="#E3008C" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1055" y="440" text-anchor="middle" fill="#E3008C" font-size="18" font-weight="700">Target</text>
+  <text x="1055" y="466" text-anchor="middle" fill="#444" font-size="13">managed solution</text>
+  <text x="1055" y="488" text-anchor="middle" fill="#444" font-size="13">not built: needs a managed</text>
+  <text x="1055" y="508" text-anchor="middle" fill="#444" font-size="13">environment or a 2nd trial</text>
+
+  <!-- rebuild note -->
+  <rect x="950" y="200" width="210" height="150" rx="12" fill="#fff" stroke="#742774" stroke-width="2"/>
+  <text x="1055" y="236" text-anchor="middle" fill="#742774" font-size="16" font-weight="700">When the trial expires</text>
+  <text x="1055" y="262" text-anchor="middle" fill="#444" font-size="13">new trial, pack unmanaged</text>
+  <text x="1055" y="282" text-anchor="middle" fill="#444" font-size="13">from main, import, carry on</text>
+  <text x="1055" y="312" text-anchor="middle" fill="#444" font-size="12" font-style="italic">designed, not yet rehearsed</text>
+
+  <!-- arrows -->
+  <path d="M270 250 L355 228" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="282" y="222" fill="#0B5F7E" font-size="12">export</text>
+  <path d="M610 280 L610 300" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M610 400 L610 420" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M860 472 L945 472" stroke="#E3008C" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#m)"/>
+  <text x="868" y="462" fill="#E3008C" font-size="12">import</text>
+  <path d="M890 300 L945 290" stroke="#742774" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</svg>

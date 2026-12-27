@@ -1,0 +1,16 @@
+UC7 step 4 (pack half), run locally with pac CLI 2.13.1 on 26 Dec 2026.
+
+Attempt 1: folder from export run 2 (unmanaged-only export, unpacked as Unmanaged)
+  pac solution pack --packagetype Managed
+  Error: Solution package type did not match requested type.
+  Command line argument: Managed
+  Package type: Unmanaged
+  Result: FAIL. The template's pack-deploy would have failed at the pack step.
+
+Fix: export-unpack exports unmanaged AND managed, unpacks with solution-type Both
+  (template PR #8, branch fix/export-both). Export run 3 ran from that branch.
+
+Attempt 2: folder from export run 3 (unpacked as Both)
+  pac solution pack --packagetype Managed    -> "Managed Pack complete." zip 30,065 bytes, solution.xml <Managed>1</Managed>
+  pac solution pack --packagetype Unmanaged  -> "Packed Solution." solution.xml <Managed>0</Managed>
+  Result: PASS (pack only). Import into a target: not run, no target environment.

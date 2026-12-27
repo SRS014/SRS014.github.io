@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.256
+The public template repo: three workflows. Nothing in it depends on the trial environment surviving.
+
+2
+00:00:05.256 --> 00:00:09.699
+Every run is on record: the sign-in check, then the exports.
+
+3
+00:00:09.699 --> 00:00:14.607
+Export and unpack: the solution comes out of the trial environment as readable XML.
+
+4
+00:00:14.607 --> 00:00:19.031
+Each export becomes a pull request, so a person can read the change before it's merged.
+
+5
+00:00:19.031 --> 00:00:26.039
+One column changed in dev. The diff between two exports is two lines: MaxLength 200 to 250.
+
+6
+00:00:26.039 --> 00:00:32.773
+Testing the pack step found a bug: an unmanaged-only export can't pack as managed. The fix, still an open pull request, exports both.
+

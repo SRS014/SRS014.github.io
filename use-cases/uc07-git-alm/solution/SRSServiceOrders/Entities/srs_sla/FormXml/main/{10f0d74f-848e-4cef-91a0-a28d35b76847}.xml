@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{10f0d74f-848e-4cef-91a0-a28d35b76847}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="false" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{00000119-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" IsUserDefined="1" expanded="true" showlabel="false">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{00000115-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="SLA" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000110-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="SLA number" languagecode="1033" />
+                        </labels>
+                        <control id="srs_slanumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="srs_slanumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000111-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Service order" languagecode="1033" />
+                        </labels>
+                        <control id="srs_serviceorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="srs_serviceorder" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000112-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Start date" languagecode="1033" />
+                        </labels>
+                        <control id="srs_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="srs_startdate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000113-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="End date" languagecode="1033" />
+                        </labels>
+                        <control id="srs_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="srs_enddate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000114-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="srs_status" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="srs_status" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{00000118-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Termination requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000116-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" rowspan="6" colspan="1" auto="false">
+                        <labels>
+                          <label description="Termination requests" languagecode="1033" />
+                        </labels>
+                        <control id="terms" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{00000117-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                          <parameters>
+                            <TargetEntityType>srs_terminationrequest</TargetEntityType>
+                            <RelationshipName>srs_sla_terminationrequest_sla</RelationshipName>
+                            <ViewId>{1ea4cef6-c85b-4c2b-b050-210346283850}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RecordsPerPage>5</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

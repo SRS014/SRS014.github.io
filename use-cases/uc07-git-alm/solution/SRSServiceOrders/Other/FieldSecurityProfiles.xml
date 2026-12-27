@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Contract value editors" description="UC5: admins can read and update contract value." fieldsecurityprofileid="{ba411500-a600-f211-a2d0-6045bd002a84}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>srs_serviceorder</EntityName>
+        <AttributeName>srs_contractvalue</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+  <FieldSecurityProfile name="Contract value readers" description="UC5: approvers can read contract value." fieldsecurityprofileid="{b3411500-a600-f211-a2d0-6045bd002a84}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>srs_serviceorder</EntityName>
+        <AttributeName>srs_contractvalue</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>0</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

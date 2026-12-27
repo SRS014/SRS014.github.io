@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{5b5a7ae1-a500-f211-a2d0-6045bd002a84}" name="SRS SO Approver" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>UC5 matrix: business unit orders, SLAs and terminations; own (assigned) approval tasks.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendsrs_approvaltask" level="Basic" />
+    <RolePrivilege name="prvAppendsrs_serviceorder" level="Local" />
+    <RolePrivilege name="prvAppendsrs_sla" level="Local" />
+    <RolePrivilege name="prvAppendsrs_terminationrequest" level="Local" />
+    <RolePrivilege name="prvAppendToAccount" level="Global" />
+    <RolePrivilege name="prvAppendTosrs_serviceorder" level="Local" />
+    <RolePrivilege name="prvAppendTosrs_sla" level="Local" />
+    <RolePrivilege name="prvAppendTosrs_terminationrequest" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadAccount" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadsrs_approvaltask" level="Basic" />
+    <RolePrivilege name="prvReadsrs_serviceorder" level="Local" />
+    <RolePrivilege name="prvReadsrs_sla" level="Local" />
+    <RolePrivilege name="prvReadsrs_terminationrequest" level="Local" />
+    <RolePrivilege name="prvReadTransactionCurrency" level="Global" />
+    <RolePrivilege name="prvReadUser" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+    <RolePrivilege name="prvWritesrs_approvaltask" level="Basic" />
+    <RolePrivilege name="prvWritesrs_serviceorder" level="Local" />
+    <RolePrivilege name="prvWritesrs_sla" level="Local" />
+    <RolePrivilege name="prvWritesrs_terminationrequest" level="Local" />
+  </RolePrivileges>
+</Role>

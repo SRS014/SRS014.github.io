@@ -1,0 +1,3 @@
+Case study with every test result, the comparison table and the limits: https://srs014.github.io/case-studies/git-alm-short-lived-environments/
+Blog post: https://srs014.github.io/writing/environments-expire-alm/
+The public template: https://github.com/SRS014/power-platform-alm-template

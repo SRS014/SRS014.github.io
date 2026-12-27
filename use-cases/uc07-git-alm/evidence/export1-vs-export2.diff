@@ -1,0 +1,15 @@
+diff --git a/solution/SRSServiceOrders/Entities/srs_serviceorder/Entity.xml b/solution/SRSServiceOrders/Entities/srs_serviceorder/Entity.xml
+index cc2b299..20bbe68 100644
+--- a/solution/SRSServiceOrders/Entities/srs_serviceorder/Entity.xml
++++ b/solution/SRSServiceOrders/Entities/srs_serviceorder/Entity.xml
+@@ -859,8 +859,8 @@
+           <IsRetrievable>0</IsRetrievable>
+           <IsLocalizable>0</IsLocalizable>
+           <Format>text</Format>
+-          <MaxLength>200</MaxLength>
+-          <Length>400</Length>
++          <MaxLength>250</MaxLength>
++          <Length>500</Length>
+           <displaynames>
+             <displayname description="Title" languagecode="1033" />
+           </displaynames>
