@@ -1,5 +1,5 @@
-// UC10 step 2 stand-in. The agent couldn't be created or run (standard harness not in the licence; no Copilot
-// Credits), so this asks the "my case" and "my balance" test questions as the Web API calls the Dataverse MCP
+// UC10 step 2 stand-in. The agent couldn't be created (standard harness not in the licence),
+// so this asks the "my case" and "my balance" test questions as the Web API calls the Dataverse MCP
 // tools would make, impersonating the UC5 test user (CallerObjectId). The test user has only the SRS HR Employee
 // role on these tables: read, user level. This is NOT the agent. It shows what the agent should get back.
 //

@@ -29,7 +29,7 @@ Eight of my ten questions were the first three kinds. Two needed my mail or my c
 
 I put three invented policies in SharePoint, and built two Dataverse tables for cases and balances. I added a role that lets an employee read only their own rows. Then I asked the case and balance questions as the Web API calls the Dataverse MCP server would make, as a test employee. All 7 checks passed: their own claim, their own balance, and nothing for a colleague's case.
 
-The agent itself I couldn't build. Copilot Studio said the standard option "isn't included in your current license", and the trial environment has no credits for chats anyway. So the answers came from a stand-in, not an agent. The [case study](/case-studies/hr-agent-work-iq-dataverse/) says exactly what ran.
+The agent itself I couldn't build. Copilot Studio said the standard option "isn't included in your current license". So the answers came from a stand-in, not an agent. The [case study](/case-studies/hr-agent-work-iq-dataverse/) says exactly what ran.
 
 ## What Work IQ changes
 

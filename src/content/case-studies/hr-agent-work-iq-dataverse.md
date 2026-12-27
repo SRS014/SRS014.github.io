@@ -91,7 +91,7 @@ Northlift Trial environment and its Microsoft 365 tenant, 26 December 2026. Deta
 | # | Step | Result |
 | --- | --- | --- |
 | 1 | Policies in SharePoint; two tables with 5 rows each | **Pass** |
-| 2 | Agent on the standard harness, answering one question of each type | **Not run: the standard harness isn't in the licence,** and chats need Copilot Credits the environment doesn't have. A stand-in passed (below) |
+| 2 | Agent on the standard harness, answering one question of each type | **Not run: the standard harness isn't in the licence.** A stand-in passed (below) |
 | 3 | 10 test questions, marked for Work IQ | **Written; not run by an agent** |
 | 4 | Work IQ design with estimator output | **Pass,** for the standard agent. Work IQ itself couldn't be estimated |
 | 5 | Export the solution | **Pass.** Tables and role |

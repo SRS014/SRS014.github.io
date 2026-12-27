@@ -49,7 +49,7 @@ I ran Microsoft's [Copilot Credit Estimator](https://microsoft.github.io/copilot
 | Of those, tenant graph grounding | 0% |
 | MCP tools configured / invoked per interaction | 1 / 0.5 |
 
-**Estimator output:** 2,760 Copilot Credits a month (960 from knowledge, 1,800 from agent tools). Screenshot: [estimator-output.jpg](estimator-output.jpg). The estimator shows "1 Copilot credit = $.01", so by my arithmetic that's about $27.60 a month. Microsoft says the estimator isn't a quote, and suggests a 10 to 20% buffer.
+**Estimator output:** 2,760 Copilot Credits a month (960 from knowledge, 1,800 from agent tools). Screenshot: [estimator-output.jpg](estimator-output.jpg). The screenshot shows the total and the credit price, but the agent card is collapsed, so the inputs above aren't visible in it; they're as I entered them. The estimator shows "1 Copilot credit = $.01", so by my arithmetic that's about $27.60 a month. Microsoft says the estimator isn't a quote, and suggests a 10 to 20% buffer.
 
 **Work IQ couldn't be estimated.** The estimator has no Microsoft Copilot harness option; its Microsoft 365 category says "Coming soon". So the cost of Q9 and Q10 is unknown until measured.
 
