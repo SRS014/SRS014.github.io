@@ -1,0 +1,136 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: =RGBA(245, 248, 250, 1)
+    Children:
+      - lblTitle:
+          Control: ModernText
+          Properties:
+            Text: |-
+              ="Quote " & Text(Quote.quoteId) & " · " & Text(Quote.customer) & "  (custom page version: ParseJSON)"
+            X: =16
+            Y: =12
+            Width: =608
+            Height: =56
+            Size: =16
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(11, 95, 126, 1)
+      - galConfigs:
+          Control: Gallery
+          Variant: Horizontal
+          Properties:
+            Items: =Configs
+            X: =16
+            Y: =72
+            Width: =608
+            Height: =156
+            TemplateSize: =296
+            TemplatePadding: =8
+            TemplateFill: =If(ThisItem.IsSelected, RGBA(220, 236, 243, 1), RGBA(255, 255, 255, 1))
+          Children:
+            - lblCfgType:
+                Control: ModernText
+                Properties:
+                  Text: =Upper(ThisItem.Type)
+                  X: =12
+                  Y: =8
+                  Width: =110
+                  Height: =26
+                  Size: =11
+                  FontWeight: =FontWeight.Bold
+                  Color: =RGBA(255, 255, 255, 1)
+                  Fill: =If(ThisItem.Type = "custom", RGBA(116, 39, 116, 1), RGBA(32, 156, 203, 1))
+            - lblCfgCode:
+                Control: ModernText
+                Properties:
+                  Text: =ThisItem.Code & "  " & ThisItem.Label
+                  X: =12
+                  Y: =40
+                  Width: =260
+                  Height: =52
+                  Size: =14
+            - lblCfgTotal:
+                Control: ModernText
+                Properties:
+                  Text: =Text(ThisItem.Total, "$#,##0")
+                  X: =12
+                  Y: =96
+                  Width: =260
+                  Height: =40
+                  Size: =20
+                  FontWeight: =FontWeight.Bold
+                  Color: =RGBA(11, 95, 126, 1)
+      - tabView:
+          Control: ModernTabList
+          Properties:
+            Items: =["Component tree", "Price summary"]
+            X: =16
+            Y: =236
+            Width: =400
+            Height: =48
+            TabSize: =TabSize.Medium
+      - lblTree:
+          Control: ModernText
+          Properties:
+            Visible: =tabView.Selected.Value = "Component tree"
+            X: =16
+            Y: =290
+            Width: =608
+            Height: =380
+            Size: =14
+            VerticalAlign: =VerticalAlign.Top
+            Fill: =RGBA(255, 255, 255, 1)
+            Text: |-
+              =galConfigs.Selected.Code & " " & galConfigs.Selected.Label & Char(10) &
+              Concat(galConfigs.Selected.Components,
+                "   " & Part & " × " & Qty & "   (base " & Text(Base, "#,##0") & ")" &
+                Concat(Rules, Char(10) & "         " & Reason & ": " &
+                  Switch(Kind, "discount", "-" & Percent & "%", "surcharge", "+" & Percent & "%", "engineering", "+" & Text(Fixed, "#,##0") & " fixed", "?")),
+                Char(10)) &
+              Concat(galConfigs.Selected.Notes, Char(10) & Char(10) & "   " & By & ": " & Note & If(Blocking, " (blocking)", ""))
+      - galSummary:
+          Control: Gallery
+          Variant: Vertical
+          Properties:
+            Visible: =tabView.Selected.Value = "Price summary"
+            Items: =galConfigs.Selected.Components
+            X: =16
+            Y: =290
+            Width: =608
+            Height: =300
+            TemplateSize: =70
+            TemplatePadding: =2
+            TemplateFill: =RGBA(255, 255, 255, 1)
+          Children:
+            - lblSumRow:
+                Control: ModernText
+                Properties:
+                  Text: =ThisItem.Part & "   × " & ThisItem.Qty & "     subtotal " & Text(ThisItem.Subtotal, "$#,##0") & "     adjustments " & If(CountRows(ThisItem.Rules) = 0, "-", If(ThisItem.Adjust < 0, "-", "+") & Text(Abs(ThisItem.Adjust), "$#,##0")) & "     total " & Text(ThisItem.Subtotal + ThisItem.Adjust, "$#,##0")
+                  X: =8
+                  Y: =2
+                  Width: =590
+                  Height: =64
+                  Size: =13
+      - lblSumTotal:
+          Control: ModernText
+          Properties:
+            Visible: =tabView.Selected.Value = "Price summary"
+            Text: ="Total " & Text(galConfigs.Selected.Total, "$#,##0")
+            X: =16
+            Y: =600
+            Width: =608
+            Height: =40
+            Size: =18
+            FontWeight: =FontWeight.Bold
+            Color: =RGBA(11, 95, 126, 1)
+      - btnChoose:
+          Control: ModernButton
+          Properties:
+            Text: ="Choose " & galConfigs.Selected.Code
+            DisplayMode: =If(CountRows(Filter(galConfigs.Selected.Notes, Blocking)) > 0, DisplayMode.Disabled, DisplayMode.Edit)
+            OnSelect: |-
+              =Notify("Chosen " & galConfigs.Selected.Code & ": " & Text(galConfigs.Selected.Total, "$#,##0"), NotificationType.Success)
+            X: =16
+            Y: =690
+            Width: =200
+            Height: =40

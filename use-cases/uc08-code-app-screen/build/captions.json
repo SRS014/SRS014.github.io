@@ -1,0 +1,7 @@
+{
+  "01-tree": "The code app, running in Power Apps. Four levels of JSON parsed into typed objects: configuration, parts, pricing rules.",
+  "02-summary": "Price summary. The pricing is plain TypeScript with nine unit tests, so CFG-A's 39,152 is checked before it ships.",
+  "03-custom-blocked": "A custom configuration renders differently. A blocking engineering note disables Choose.",
+  "04-saved": "Choosing CFG-A writes a row to the Dataverse table srs_quoteselection through the generated service.",
+  "__poster": "02-summary"
+}

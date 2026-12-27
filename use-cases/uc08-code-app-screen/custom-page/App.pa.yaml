@@ -1,0 +1,18 @@
+App:
+  Properties:
+    Formulas: |-
+      =// The API response, pasted as a string: every quote doubled to "" for Power Fx.
+      QuoteJson = "{""quoteId"":""Q-24017"",""customer"":""Linden Park Offices"",""currency"":""USD"",""configurations"":[{""code"":""CFG-A"",""type"":""standard"",""label"":""8-person passenger lift, 6 floors"",""components"":[{""part"":""Traction machine"",""qty"":1,""pricing"":{""base"":18400,""rules"":[{""kind"":""discount"",""reason"":""Framework agreement"",""percent"":5}]}},{""part"":""Car and doors"",""qty"":1,""pricing"":{""base"":12600,""rules"":[]}},{""part"":""Landing doors"",""qty"":6,""pricing"":{""base"":1350,""rules"":[{""kind"":""surcharge"",""reason"":""Fire-rated"",""percent"":12}]}}]},{""code"":""CFG-B"",""type"":""custom"",""label"":""Panoramic lift, glass car, 6 floors"",""components"":[{""part"":""Traction machine"",""qty"":1,""pricing"":{""base"":18400,""rules"":[]}},{""part"":""Glass car"",""qty"":1,""pricing"":{""base"":31200,""rules"":[{""kind"":""engineering"",""reason"":""Structural review"",""fixed"":2400}]}},{""part"":""Landing doors"",""qty"":6,""pricing"":{""base"":1350,""rules"":[]}}],""engineeringNotes"":[{""by"":""Design team"",""note"":""Glass panels need wind-load check for the atrium."",""blocking"":true}]}]}";
+      Quote = ParseJSON(QuoteJson);
+      // Every level has to be typed by hand: Text(), Value(), Boolean(), Table().
+      Configs = ForAll(Table(Quote.configurations) As cfg,
+        With({comps: ForAll(Table(cfg.Value.components) As c,
+            With({sub: Value(c.Value.pricing.base) * Value(c.Value.qty),
+                  rules: ForAll(Table(c.Value.pricing.rules) As r,
+                    {Kind: Text(r.Value.kind), Reason: Text(r.Value.reason), Percent: Value(r.Value.percent), Fixed: Value(r.Value.fixed)})},
+              {Part: Text(c.Value.part), Qty: Value(c.Value.qty), Base: Value(c.Value.pricing.base), Subtotal: sub, Rules: rules,
+                Adjust: Round(Sum(rules, Switch(Kind, "discount", -sub * Percent / 100, "surcharge", sub * Percent / 100, "engineering", Fixed, 0)), 2)}))},
+          {Code: Text(cfg.Value.code), Type: Text(cfg.Value.type), Label: Text(cfg.Value.label), Components: comps,
+            Total: Round(Sum(comps, Subtotal + Adjust), 2),
+            Notes: ForAll(Table(cfg.Value.engineeringNotes) As n, {By: Text(n.Value.by), Note: Text(n.Value.note), Blocking: Boolean(n.Value.blocking)})}));
+    Theme: =PowerAppsTheme

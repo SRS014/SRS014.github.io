@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "srs_name": "Q-24017 CFG-A",
+   "srs_quoteid": "Q-24017",
+   "srs_configurationcode": "CFG-A",
+   "srs_total": 39152,
+   "createdon": "2026-12-25T23:42:41Z"
+  }
+ ],
+ "expected": {
+  "srs_configurationcode": "CFG-A",
+  "srs_total": 39152
+ },
+ "pass": true,
+ "appSolutions": [
+  {
+   "solution": "Default",
+   "componenttype": 300
+  },
+  {
+   "solution": "Cr38ac4",
+   "componenttype": 300
+  },
+  {
+   "solution": "Active",
+   "componenttype": 300
+  }
+ ]
+}

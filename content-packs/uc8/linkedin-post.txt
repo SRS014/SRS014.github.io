@@ -1,0 +1,17 @@
+Power Fx is great until the JSON is four levels deep.
+
+I built one quote screen twice. Same sample data: a quote, its configurations, their parts, and each part's pricing rules.
+
+Version one was a React code app. The parsing and pricing are plain TypeScript, with 9 unit tests that run in under a second. I published it and checked that choosing a configuration writes a row to Dataverse.
+
+Version two was Power Fx with ParseJSON. It was faster to get on screen and showed the same totals. But a misspelled field just shows blank, and there's no way to unit test a formula.
+
+It also had a bug. A number format that works in Excel showed "$0;-$2,400" instead of "+$2,400". I found it by looking at the screen.
+
+My rule now: flat JSON and a Power Fx team, use a custom page. Nested JSON inside a model-driven app, use a React web resource, as Microsoft's reference architecture does. A standalone app for one team, use a code app.
+
+What I didn't build: the web resource itself. The write-up says so.
+
+Links in the first comment.
+
+#PowerApps #PowerPlatform #PowerFx #TypeScript

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">One nested quote response, three possible homes for the screen</title>
+  <desc id="d">A lift-quote API returns JSON four levels deep: quote, configurations, components, pricing rules, with standard and custom configuration types. Three hosts were considered. A code app in React and TypeScript, hosted by Power Apps, parses and prices the response in unit-tested functions and writes the chosen configuration to the Dataverse quote selection table; this was built and tested. A custom page in Power Fx parses the same JSON with ParseJSON and nested ForAll and Table; built as a canvas screen and run in Preview, with no unit tests. A React web resource inside a model-driven app, Microsoft's choice in its reference architecture, reuses the Dataverse session and ships in the solution; designed, not built.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Where does a four-level JSON screen live?</text>
+  <text x="40" y="82" font-size="16" fill="#444">Liftgear Quotes (fictional). Same sample response, same two views, three hosts.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker></defs>
+
+  <rect x="40" y="130" width="250" height="330" rx="12" fill="#742774"/>
+  <text x="165" y="166" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Quote API response</text>
+  <text x="70" y="206" fill="#fff" font-size="14">quote Q-24017</text>
+  <text x="90" y="236" fill="#fff" font-size="14">configurations</text>
+  <text x="110" y="266" fill="#fff" font-size="14">components</text>
+  <text x="130" y="296" fill="#fff" font-size="14">pricing rules</text>
+  <text x="70" y="340" fill="#fff" font-size="13">two types:</text>
+  <text x="70" y="362" fill="#fff" font-size="13">standard, and custom with</text>
+  <text x="70" y="384" fill="#fff" font-size="13">engineering notes</text>
+  <text x="70" y="428" fill="#fff" font-size="13" font-style="italic">CFG-A 39,152 · CFG-B 60,100</text>
+
+  <rect x="360" y="110" width="400" height="150" rx="12" fill="#0B5F7E"/>
+  <text x="560" y="140" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Code app: React + TypeScript (built)</text>
+  <text x="380" y="168" fill="#fff" font-size="13">typed parsing; errors name the exact path</text>
+  <text x="380" y="190" fill="#fff" font-size="13">9 unit tests, no Power Apps needed</text>
+  <text x="380" y="212" fill="#fff" font-size="13">hosted by Power Apps; own app, iframe to embed</text>
+  <text x="380" y="234" fill="#fff" font-size="13">no Power Platform Git integration</text>
+
+  <rect x="360" y="280" width="400" height="150" rx="12" fill="#fff" stroke="#209CCB" stroke-width="2"/>
+  <text x="560" y="310" text-anchor="middle" fill="#0B5F7E" font-size="17" font-weight="700">Custom page: ParseJSON (built in Preview)</text>
+  <text x="380" y="338" fill="#444" font-size="13">Table(), Text(), Value() at every level</text>
+  <text x="380" y="360" fill="#444" font-size="13">missing fields go blank instead of failing</text>
+  <text x="380" y="382" fill="#444" font-size="13">no unit tests: a format bug found by eye</text>
+  <text x="380" y="404" fill="#444" font-size="13">fastest to a first screen; Power Fx skills</text>
+
+  <rect x="360" y="450" width="400" height="140" rx="12" fill="#fff" stroke="#742774" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="560" y="480" text-anchor="middle" fill="#742774" font-size="17" font-weight="700">React web resource (designed)</text>
+  <text x="380" y="508" fill="#444" font-size="13">Microsoft's choice in its reference architecture</text>
+  <text x="380" y="530" fill="#444" font-size="13">inside the model-driven app, reuses the session</text>
+  <text x="380" y="552" fill="#444" font-size="13">ships in the solution, no extra hosting</text>
+  <text x="380" y="574" fill="#444" font-size="13" font-style="italic">not built in this test</text>
+
+  <rect x="840" y="160" width="320" height="130" rx="12" fill="#209CCB"/>
+  <text x="1000" y="196" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Dataverse</text>
+  <text x="1000" y="224" text-anchor="middle" fill="#fff" font-size="14">srs_quoteselection</text>
+  <text x="1000" y="248" text-anchor="middle" fill="#fff" font-size="13">quote id, configuration, total</text>
+  <text x="1000" y="272" text-anchor="middle" fill="#fff" font-size="13">row written by the code app</text>
+
+  <rect x="840" y="330" width="320" height="200" rx="12" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="1000" y="362" text-anchor="middle" fill="#0B5F7E" font-size="16" font-weight="700">My rule of thumb</text>
+  <text x="860" y="392" fill="#444" font-size="13">Flat JSON, Power Fx team:</text>
+  <text x="880" y="412" fill="#0B5F7E" font-size="13" font-weight="700">custom page</text>
+  <text x="860" y="440" fill="#444" font-size="13">Nested JSON in a model-driven app:</text>
+  <text x="880" y="460" fill="#0B5F7E" font-size="13" font-weight="700">React web resource</text>
+  <text x="860" y="488" fill="#444" font-size="13">Nested JSON, standalone, one team:</text>
+  <text x="880" y="508" fill="#0B5F7E" font-size="13" font-weight="700">code app</text>
+
+  <path d="M290 230 L355 185" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M290 300 L355 350" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M290 380 L355 510" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M760 185 L835 220" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="600" y="625" text-anchor="middle" fill="#444" font-size="13">Solid boxes: built and checked on 26 Dec 2026. Dashed: designed only.</text>
+</svg>

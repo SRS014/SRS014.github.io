@@ -41,3 +41,23 @@ End users need Power Apps Premium; my trial covers me. The code apps CLI moved f
 - https://learn.microsoft.com/power-apps/developer/code-apps/overview
 - https://learn.microsoft.com/power-apps/developer/code-apps/how-to/add-dataverse-action-function
 - https://learn.microsoft.com/power-apps/developer/code-apps/how-to/alm
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md). Comparison: [evidence/comparison.md](evidence/comparison.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** Code apps turned on in PPAC, still on after reload |
+| 2 | **Pass.** Code app published with the npm Power Apps CLI; 9 of 9 unit tests; choosing CFG-A wrote a `srs_quoteselection` row (checked through the Web API) |
+| 3 | **Pass as a canvas screen in Studio Preview**, not embedded as a custom page in a model-driven app. Same totals; a format bug found by eye and fixed |
+| 4 | **Pass.** `evidence/comparison.md` |
+
+## Review fixes (PR #26)
+
+- Licensing: model-driven apps are premium by default (Learn), so a code app adds no licence for people who already use the model-driven app. Fixed in the case study, post and comparison.
+- Hosting: embedding a code app needs an admin to add the host to its `frame-ancestors` CSP (Learn). "Record context passed in the URL" is marked as my assumption.
+- `selection-check.json`'s solution list predates adding the app to `SRSQuoteScreen`. Noted.
+- Video captions: cues 3 and 4 no longer overlap the cue before.
+- Improvement list: the web resource would call the pricing API through a Dataverse custom API, as the reference architecture does.
+- `capture-log.json` no longer holds a local path.
