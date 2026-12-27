@@ -10,7 +10,7 @@ Two things I didn't expect.
 
 First, the trim didn't stick. "Your agent has been saved", then a reload showed all 17 back on. The second save held, and the allow-list now shows up in the exported solution, so it can be reviewed like code.
 
-Second, the agent never answered. The trial had no Copilot Credits. So I tested the layer it relies on instead: as a requester, Dataverse refused someone else's SLA.
+Second, the agent never answered. It had landed on the Copilot harness, which needs Copilot Credits even to test, and the trial had none. So I tested the layer it relies on instead: as a requester, Dataverse refused someone else's SLA.
 
 Built and secured, not yet tested end to end. Write-up in the first comment.
 
