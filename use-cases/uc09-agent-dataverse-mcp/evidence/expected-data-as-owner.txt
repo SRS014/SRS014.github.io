@@ -1,0 +1,19 @@
+ORDERS
+SO-1004 | Escalator maintenance, Harbourview | status 105770004 | owner user
+SO-1005 | Lift modernisation, Eastgate block B | status 105770004 | owner user
+SO-1006 | Annual inspection, Linden Park | status 105770001 | owner user
+SO-1007 | Door sensor retrofit, Eastgate | status 105770000 | owner team Corvane Field Team
+SO-1008 | Emergency callout cover, Harbourview | status 105770004 | owner team Corvane Field Team
+SO-1010 | UC5 test: requester's own order | status null | owner user
+SLAS
+SLA-1006 | status 105770002 | ends 2026-10-27 | order SO-1008
+SLA-1005 | status 105770000 | ends 2026-12-29 | order SO-1007
+SLA-1000 | status 105770000 | ends 2026-12-30 | order SO-1004
+SLA-1002 | status 105770000 | ends 2026-12-31 | order SO-1005
+SLA-1001 | status 105770000 | ends 2027-12-01 | order SO-1004
+SLA-1003 | status 105770000 | ends 2028-03-10 | order SO-1005
+SLA-1007 | status 105770003 | ends 2028-04-19 | order SO-1008
+SLA-1004 | status 105770000 | ends 2028-06-26 | order SO-1006
+TERMINATION REQUESTS 2
+Termination 1: SO5 second SLA | Customer moved to in-house team | sla SLA-1007 | 2026-12-25
+Termination 2: SO1 first SLA | Replaced by new SLA | sla SLA-1000 | 2026-12-25

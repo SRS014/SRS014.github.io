@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">How a Copilot Studio agent reaches Dataverse through the Dataverse MCP server</title>
+  <desc id="d">A coordinator chats with the Corvane Service Desk agent in Copilot Studio. The agent has one tool, the Dataverse MCP server, with only four of its seventeen tools turned on: read query, describe, search and create record. Update, delete, schema and file tools are off. The tool runs as the signed-in user, so Dataverse security roles and row-level security decide what each person sees and can create. The alternative, Dataverse as a knowledge source, can only read. Chatting with the agent needs Copilot Credits; this environment had none, so the agent was built but could not answer.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">The tool list is the security decision</text>
+  <text x="40" y="82" font-size="16" fill="#444">Corvane Service Desk agent (fictional). Copilot Studio, Dataverse MCP server, UC3 tables and UC5 roles.</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E3008C"/></marker>
+  </defs>
+
+  <!-- user -->
+  <rect x="40" y="230" width="190" height="130" rx="12" fill="#742774"/>
+  <text x="135" y="276" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Coordinator</text>
+  <text x="135" y="302" text-anchor="middle" fill="#fff" font-size="13">"Which SLAs expire</text>
+  <text x="135" y="320" text-anchor="middle" fill="#fff" font-size="13">this month?" "Create a</text>
+  <text x="135" y="338" text-anchor="middle" fill="#fff" font-size="13">termination request"</text>
+
+  <!-- agent -->
+  <rect x="290" y="130" width="380" height="430" rx="14" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="480" y="162" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">Copilot Studio agent</text>
+  <rect x="315" y="180" width="330" height="80" rx="10" fill="#fff" stroke="#209CCB" stroke-width="2"/>
+  <text x="480" y="208" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">Instructions</text>
+  <text x="480" y="230" text-anchor="middle" fill="#444" font-size="13">name the 3 tables; answer only from tools;</text>
+  <text x="480" y="248" text-anchor="middle" fill="#444" font-size="13">never update, delete or change tables</text>
+  <rect x="315" y="280" width="330" height="190" rx="10" fill="#0B5F7E"/>
+  <text x="480" y="308" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Dataverse MCP server: 4 of 17 tools</text>
+  <text x="335" y="338" fill="#fff" font-size="13">ON</text>
+  <text x="380" y="338" fill="#fff" font-size="13">read_query · describe · search</text>
+  <text x="380" y="358" fill="#fff" font-size="13">create_record</text>
+  <text x="335" y="390" fill="#E3008C" font-size="13" font-weight="700">OFF</text>
+  <text x="380" y="390" fill="#fff" font-size="13">update and delete record</text>
+  <text x="380" y="410" fill="#fff" font-size="13">create, update, delete table</text>
+  <text x="380" y="430" fill="#fff" font-size="13">invoke API · skills · files</text>
+  <text x="480" y="458" text-anchor="middle" fill="#fff" font-size="12" font-style="italic">saved as allowedTools in the solution</text>
+  <rect x="315" y="485" width="330" height="55" rx="10" fill="#fff" stroke="#E3008C" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="480" y="508" text-anchor="middle" fill="#E3008C" font-size="14" font-weight="700">The chat needs Copilot Credits</text>
+  <text x="480" y="528" text-anchor="middle" fill="#444" font-size="12">this environment had 0, so it never answered</text>
+
+  <!-- dataverse -->
+  <rect x="760" y="130" width="400" height="300" rx="14" fill="#fff" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="960" y="162" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">Dataverse</text>
+  <rect x="785" y="180" width="350" height="70" rx="10" fill="#209CCB"/>
+  <text x="960" y="208" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Runs as the signed-in user</text>
+  <text x="960" y="230" text-anchor="middle" fill="#fff" font-size="13">security roles and row-level security apply</text>
+  <rect x="785" y="265" width="350" height="145" rx="10" fill="#f2f7fa" stroke="#209CCB" stroke-width="2"/>
+  <text x="960" y="292" text-anchor="middle" fill="#0B5F7E" font-size="14" font-weight="700">Stand-in check as a requester</text>
+  <text x="960" y="318" text-anchor="middle" fill="#444" font-size="13">no SLAs from other people's orders</text>
+  <text x="960" y="340" text-anchor="middle" fill="#444" font-size="13">SO-1006 not visible</text>
+  <text x="960" y="362" text-anchor="middle" fill="#444" font-size="13">create on someone else's SLA: refused</text>
+  <text x="960" y="390" text-anchor="middle" fill="#444" font-size="12" font-style="italic">Web API impersonation, not the agent</text>
+
+  <!-- knowledge alternative -->
+  <rect x="760" y="460" width="400" height="100" rx="12" fill="#fff" stroke="#742774" stroke-width="2"/>
+  <text x="960" y="490" text-anchor="middle" fill="#742774" font-size="15" font-weight="700">Alternative: Dataverse as knowledge</text>
+  <text x="960" y="514" text-anchor="middle" fill="#444" font-size="13">read only, up to 15 tables per source,</text>
+  <text x="960" y="534" text-anchor="middle" fill="#444" font-size="13">needs Dataverse search. Can't create the request.</text>
+
+  <!-- arrows -->
+  <path d="M230 295 L310 295" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M645 340 L780 230" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="680" y="268" fill="#0B5F7E" font-size="12">MCP calls</text>
+</svg>

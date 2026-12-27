@@ -1,0 +1,5 @@
+<botcomponent_connectionreferenceset>
+  <botcomponent_connectionreference botcomponentid.schemaname="crbe0_corvaneservicedesk_EJ2LYc.tool.MicrosoftDataverseMCPServer-MicrosoftDataverseMCPServer_lLg" connectionreferenceid.connectionreferencelogicalname="crbe0_corvaneservicedesk_EJ2LYc.cr.shared_commondataserviceforapps.350f5fc6c0f54851b615c8adcebe3f38">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+</botcomponent_connectionreferenceset>

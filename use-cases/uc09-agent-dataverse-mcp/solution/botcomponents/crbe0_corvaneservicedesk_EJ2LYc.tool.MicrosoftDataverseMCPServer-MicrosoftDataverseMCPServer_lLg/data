@@ -1,0 +1,10 @@
+kind: McpTool
+authMode: Invoker
+connectionReference: crbe0_corvaneservicedesk_EJ2LYc.cr.shared_commondataserviceforapps.350f5fc6c0f54851b615c8adcebe3f38
+connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+operationId: InvokeMCP
+allowedTools:
+  - read_query
+  - create_record
+  - search
+  - describe

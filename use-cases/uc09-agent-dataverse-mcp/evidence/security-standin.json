@@ -1,0 +1,27 @@
+{
+  "ranAt": "2026-12-25T22:50:03.797Z",
+  "method": "Web API impersonation (CallerObjectId) of the UC5 test user in SO Requesters only. Stand-in for the agent, which could not run.",
+  "asks": {
+    "slasThisMonth": {
+      "ok": true,
+      "count": 0,
+      "rows": []
+    },
+    "statusOfSO1006": {
+      "ok": true,
+      "count": 0,
+      "rows": []
+    },
+    "createTerminationForSLA1002": {
+      "ok": false,
+      "error": "POST srs_terminationrequests failed (403): user with id <id> does not have AppendToAccess right(s) for record with id <id> of entity SLA. Consider assigning a role with the level BusinessUnitLevel to the user or team. For further troublesho"
+    }
+  },
+  "membershipRestored": true,
+  "expected": "Sees no December SLAs (owns only SO-1010, which has none); can't see SO-1006; can't create a termination request on SLA-1002.",
+  "pass": {
+    "noSlasFromOtherOrders": true,
+    "cantSeeSO1006": true,
+    "cantCreateOnOthersSLA": true
+  }
+}

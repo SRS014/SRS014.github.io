@@ -7,7 +7,7 @@
 ## Decision note (draft)
 
 - **Recommendation:** the Dataverse MCP server as a tool in a Copilot Studio agent. The agent must act (create a termination request) under the user's own Dataverse permissions, and Copilot Studio's MCP client is allowed by default.
-- **Rejected:** Dataverse as knowledge only (read-only; can't create the request). A Claude client outside Copilot Studio over the same MCP server (an admin must allow the client, and use by agents built outside Copilot Studio is billed per tool call).
+- **Rejected:** Dataverse as knowledge only (read-only; can't create the request). A Claude client outside Copilot Studio over the same MCP server (an admin must allow the client first, and its use is billed in Copilot Credits).
 - **What would change it:** read-only needs over a few tables. Then knowledge is simpler, with fewer tools to misuse.
 
 ## Design
@@ -46,3 +46,24 @@ Record whether test-pane MCP calls use credits on a trial, if the UI shows it. D
 - https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-copilot-studio
 - https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq
 - https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp
+
+## Results (26 Dec 2026)
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass on the second try**, but on the **Microsoft Copilot harness**, not the standard harness planned above (the new experience's default). Agent "Corvane Service Desk" with the Dataverse MCP server, end user authentication, 4 of 17 tools on. The first trim didn't survive a reload; the second did, and the export shows `allowedTools`. |
+| 2 | **Not run.** "This agent can't respond because its environment is out of Copilot Credits." Tenant has 0 credits and no billing plan, and the Copilot harness needs credits even to preview. Learn says standard harness billing starts after publishing, but UC4 found the licence doesn't include standard harness agents in this tenant. |
+| 3 | **Not run.** Same block; Dataverse knowledge also needs Dataverse search, which adds capacity cost. |
+| 4 | **Agent test not run.** Stand-in **passed**: the same three asks as Web API calls impersonating the UC5 test user. Row security held. |
+| 5 | **Not run: paid.** |
+
+The asks used real order numbers (SO-1005, SO-1006): the sample data starts at SO-1004. Details in [evidence/build-results.md](evidence/build-results.md). The unpacked agent solution is in [solution/](solution/).
+
+## Review fixes (PR #24)
+
+- The test chat block is put down to the harness, not only to the missing credits. Learn's "can't ... preview and test agents" rule is for Copilot harness agents, and standard harness billing starts after publishing. Steps 2 and 3 are now "Not run", not "Not run: paid". A standard harness rebuild isn't possible here: UC4 found the licence doesn't include standard harness agents (corrected during the PR #25 review).
+- The external client is billed in Copilot Credits, not "per tool call" (corrected above).
+- The security stand-in tested only the refusal half of the pass rule. Noted in the case study and build results.
+- The tool panel's 17 tools are listed as far as the screenshots show, and the difference from Learn's list is noted.
+- The first export, without `allowedTools`, wasn't kept. Noted.
+- `capture-log.json` no longer holds a local file path.
