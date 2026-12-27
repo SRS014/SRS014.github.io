@@ -1,0 +1,15 @@
+The most important part of my IT help agent was the list of things it refuses to do.
+
+Before any answers, I wrote one page with three columns: what it does, what it refuses, and when it hands off to a person.
+
+Reset your manager's password? Refused, every time. Laptop stolen? Straight to a person, no troubleshooting. Leave balance? That's HR. And it never asks for a password, in any language.
+
+Then I checked Copilot Studio's language list, because half the point was Bangla.
+
+Bangla isn't on it. Learn says other languages "might be inconsistent". So the 5 Bangla questions in my 15-question test set stopped being a nice extra. They now decide whether this ships in two languages or one.
+
+What ran: five bilingual guides, the ticket table, and a check of the "only my tickets" query. What didn't: the agent itself. The trial licence wouldn't create a standard-harness agent, so none of the 15 questions ran yet.
+
+Write-up with what passed and what didn't in the first comment.
+
+#CopilotStudio #PowerPlatform #AIAgents #Multilingual

@@ -1,0 +1,26 @@
+Connected.
++ solution SRSITHelpDesk
++ table srs_ticket
+  + srs_ticketnumber
+  + srs_description
+  + srs_category
+  + srs_urgency
+  + srs_status
++ lookup srs_requester -> systemuser
+{
+ "entitySet": "srs_tickets",
+ "columns": [
+  "srs_category:Picklist",
+  "srs_categoryname:Virtual",
+  "srs_description:Memo",
+  "srs_requester:Lookup",
+  "srs_requestername:String",
+  "srs_requesteryominame:String",
+  "srs_status:Picklist",
+  "srs_statusname:Virtual",
+  "srs_ticketnumber:String",
+  "srs_title:String",
+  "srs_urgency:Picklist",
+  "srs_urgencyname:Virtual"
+ ]
+}

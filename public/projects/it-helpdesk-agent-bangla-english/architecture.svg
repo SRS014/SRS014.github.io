@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">IT help desk agent in Bangla and English: scope, knowledge, two topics and a ticket table</title>
+  <desc id="d">An employee asks in English or Bangla. A Copilot Studio agent on the standard harness answers how-to questions from five bilingual IT guides, opens tickets and lists the employee's own tickets through two topics that write to and read from the Dataverse ticket table as the signed-in employee. It refuses other people's passwords, software outside the catalog and non-IT questions, and hands lost or stolen devices and security issues to a person. Bangla is not on Copilot Studio's supported language list, so Bangla answers rely on the model. The agent is a design: Copilot Studio would not create a standard-harness agent on this licence. The guides, the ticket table and its query are built and tested.</desc>
+  <rect width="1200" height="660" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Answer, open a ticket, or hand off</text>
+  <text x="40" y="82" font-size="16" fill="#444">Meridian Manufacturing IT help (fictional). Copilot Studio standard harness, Dataverse.</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E3008C"/></marker>
+  </defs>
+
+  <rect x="40" y="250" width="190" height="130" rx="12" fill="#742774"/>
+  <text x="135" y="292" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Employee</text>
+  <text x="135" y="318" text-anchor="middle" fill="#fff" font-size="13">asks in English</text>
+  <text x="135" y="338" text-anchor="middle" fill="#fff" font-size="13">or Bangla</text>
+  <text x="135" y="358" text-anchor="middle" fill="#fff" font-size="13">"প্রিন্টার কাজ করছে না"</text>
+
+  <rect x="290" y="120" width="420" height="470" rx="14" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="500" y="150" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">Copilot Studio agent, standard harness</text>
+  <text x="500" y="172" text-anchor="middle" fill="#E3008C" font-size="13" font-weight="700">design only: the licence didn't allow creating it</text>
+
+  <rect x="315" y="188" width="370" height="96" rx="10" fill="#fff" stroke="#209CCB" stroke-width="2"/>
+  <text x="500" y="214" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">Instructions: scope on one page</text>
+  <text x="500" y="236" text-anchor="middle" fill="#444" font-size="13">reply in the user's language</text>
+  <text x="500" y="256" text-anchor="middle" fill="#444" font-size="13">refuse: others' passwords, off-catalog, HR</text>
+  <text x="500" y="274" text-anchor="middle" fill="#444" font-size="13">never ask for a password</text>
+
+  <rect x="315" y="298" width="370" height="70" rx="10" fill="#209CCB"/>
+  <text x="500" y="326" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Knowledge: 5 IT guides</text>
+  <text x="500" y="348" text-anchor="middle" fill="#fff" font-size="13">English and Bangla in each file (built)</text>
+
+  <rect x="315" y="382" width="370" height="96" rx="10" fill="#0B5F7E"/>
+  <text x="500" y="410" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Two topics (YAML written)</text>
+  <text x="500" y="434" text-anchor="middle" fill="#fff" font-size="13">Open a ticket: category, description, urgency</text>
+  <text x="500" y="456" text-anchor="middle" fill="#fff" font-size="13">Check my tickets: only my open ones</text>
+
+  <rect x="315" y="492" width="370" height="78" rx="10" fill="#fff" stroke="#E3008C" stroke-width="2"/>
+  <text x="500" y="518" text-anchor="middle" fill="#E3008C" font-size="14" font-weight="700">Bangla isn't on Copilot Studio's language list</text>
+  <text x="500" y="540" text-anchor="middle" fill="#444" font-size="13">primary language English; Bangla answers</text>
+  <text x="500" y="558" text-anchor="middle" fill="#444" font-size="13">depend on the model, so test them first</text>
+
+  <rect x="780" y="140" width="380" height="250" rx="14" fill="#fff" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="970" y="172" text-anchor="middle" fill="#0B5F7E" font-size="19" font-weight="700">Dataverse: srs_ticket (built)</text>
+  <text x="970" y="200" text-anchor="middle" fill="#444" font-size="13">TKT-0000 number, title, category, urgency,</text>
+  <text x="970" y="220" text-anchor="middle" fill="#444" font-size="13">status, requester</text>
+  <rect x="805" y="238" width="330" height="62" rx="10" fill="#209CCB"/>
+  <text x="970" y="264" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Connector runs as the employee</text>
+  <text x="970" y="284" text-anchor="middle" fill="#fff" font-size="13">owner = employee; list uses eq-userid</text>
+  <text x="970" y="330" text-anchor="middle" fill="#0B5F7E" font-size="14" font-weight="700">Stand-in: 4 of 4 checks pass</text>
+  <text x="970" y="352" text-anchor="middle" fill="#444" font-size="13">Q9 and Q13 rows written, both listed</text>
+  <text x="970" y="372" text-anchor="middle" fill="#444" font-size="12" font-style="italic">Web API as me, not the agent</text>
+
+  <rect x="780" y="440" width="380" height="130" rx="12" fill="#742774"/>
+  <text x="970" y="474" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Hand off to a person</text>
+  <text x="970" y="500" text-anchor="middle" fill="#fff" font-size="13">lost or stolen device, security issue,</text>
+  <text x="970" y="520" text-anchor="middle" fill="#fff" font-size="13">hardware damage, asks for a person,</text>
+  <text x="970" y="540" text-anchor="middle" fill="#fff" font-size="13">or two answers that didn't help</text>
+
+  <path d="M230 315 L310 315" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M685 430 L800 300" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="752" y="400" fill="#0B5F7E" font-size="12">write / list</text>
+  <path d="M685 250 C740 330 740 470 800 500" stroke="#E3008C" stroke-width="3" fill="none" marker-end="url(#m)"/>
+  <text x="600" y="625" text-anchor="middle" fill="#444" font-size="13">Dashed box: designed, not created. Solid boxes: built and checked on 26 Dec 2026.</text>
+</svg>

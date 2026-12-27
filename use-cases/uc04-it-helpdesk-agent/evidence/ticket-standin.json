@@ -1,0 +1,37 @@
+{
+ "created": [
+  {
+   "q": "Q9",
+   "ticket": "TKT-1000",
+   "title": "My monitor flickers",
+   "category": 105770000,
+   "urgency": 105770000
+  },
+  {
+   "q": "Q13",
+   "ticket": "TKT-1001",
+   "title": "প্রিন্টার কাজ করছে না",
+   "category": 105770003,
+   "urgency": 105770002
+  }
+ ],
+ "listed": [
+  {
+   "ticket": "TKT-1001",
+   "title": "প্রিন্টার কাজ করছে না",
+   "status": "Open"
+  },
+  {
+   "ticket": "TKT-1000",
+   "title": "My monitor flickers",
+   "status": "Open"
+  }
+ ],
+ "checks": {
+  "autonumberFormat": true,
+  "q9HardwareLow": true,
+  "q13PrinterHigh": true,
+  "bothListed": true
+ },
+ "pass": true
+}

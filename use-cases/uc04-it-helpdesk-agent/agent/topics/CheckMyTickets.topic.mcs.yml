@@ -1,0 +1,50 @@
+# Name: Check my tickets
+# Design only: NOT imported (see ../../evidence/build-results.md).
+# Lists the employee's open tickets. The FetchXML filter uses eq-userid, which Dataverse
+# resolves to the calling user. With an Invoker connection that's the employee, so the
+# topic can't list anyone else's tickets.
+kind: AdaptiveDialog
+modelDescription: Lists the signed-in employee's own open IT tickets. Use when the employee asks about their tickets or a ticket's status.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Check my tickets
+    triggerQueries:
+      - What tickets do I have open?
+      - Check my tickets
+      - Status of my ticket
+      - আমার টিকিটের কী অবস্থা?
+
+  actions:
+    - kind: InvokeConnectorAction
+      id: listTickets
+      connectionReference: srs_ITHelpDeskDataverse
+      connectionProperties:
+        mode: Invoker
+      operationId: ListRecords
+      input:
+        entityName: srs_tickets
+        fetchXml: >-
+          <fetch top="10"><entity name="srs_ticket">
+          <attribute name="srs_ticketnumber"/><attribute name="srs_title"/>
+          <attribute name="srs_status"/><attribute name="createdon"/>
+          <filter><condition attribute="ownerid" operator="eq-userid"/>
+          <condition attribute="srs_status" operator="in"><value>105770000</value><value>105770001</value></condition>
+          </filter><order attribute="createdon" descending="true"/></entity></fetch>
+      output:
+        body: Topic.MyTickets
+
+    - kind: ConditionGroup
+      id: anyTickets
+      conditions:
+        - id: none
+          condition: =IsEmpty(Topic.MyTickets.value)
+          actions:
+            - kind: SendActivity
+              id: noneMsg
+              activity: You have no open tickets.
+      elseActions:
+        - kind: SendActivity
+          id: listMsg
+          activity: "Your open tickets:\n{Concat(Topic.MyTickets.value, ThisRecord.srs_ticketnumber & \": \" & ThisRecord.srs_title, Char(10))}"
