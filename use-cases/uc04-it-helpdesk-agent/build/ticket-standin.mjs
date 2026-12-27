@@ -1,5 +1,5 @@
 // UC4 stand-in for build step 3. The agent can't run (see evidence/build-results.md), so this
-// writes the rows the Open a ticket topic would write for Q9 and Q13, then runs the
+// writes rows with the values the Open a ticket topic would set for Q9 and Q13 (shorter titles), then runs the
 // Check my tickets topic's FetchXML (eq-userid) as the same user. It tests the table and the
 // query, not the agent.
 import { readFileSync } from "node:fs";
