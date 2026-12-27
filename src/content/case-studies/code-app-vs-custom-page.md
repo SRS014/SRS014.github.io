@@ -71,9 +71,9 @@ The Power Fx version does steps 1 to 4 with `ParseJSON`, `Table()`, `Text()` and
 | --- | --- | --- | --- |
 | Parsing and types | TypeScript, with types at every level | Same | `Table()`, `Text()`, `Value()` by hand. A wrong field name gives blank, not an error |
 | Testing | Unit tests in any JavaScript test runner | Same. 9 ran here in under a second | None for formulas. Checked by eye |
-| Hosting | Inside the app; reuses the Dataverse session; ships in the solution | Hosted by Power Apps as its own app. Inside a model-driven app it needs an iframe (Learn) | Inside the model-driven app |
+| Hosting | Inside the app; reuses the Dataverse session; ships in the solution | Hosted by Power Apps as its own app. Inside a model-driven app it needs an iframe, and an admin has to add the host to the app's Content Security Policy ([Learn](https://learn.microsoft.com/power-apps/developer/code-apps/how-to/embed-iframe)) | Inside the model-driven app |
 | ALM | Solution component | Solution component. Learn says code apps don't support Power Platform Git integration | Solution component |
-| Users' licence | Model-driven app licensing | Power Apps Premium or another option Learn lists | Model-driven app licensing |
+| Users' licence | Premium use rights, as for any model-driven app ([Learn](https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq)) | Power Apps Premium or another option Learn lists | Premium use rights, as for any model-driven app |
 | Skills | TypeScript, React, a bundler | TypeScript, React, the npm Power Apps CLI | Power Fx |
 | Built here? | No | Yes, published and tested | Yes, as a canvas screen in Preview |
 
@@ -105,7 +105,7 @@ Expected, not measured:
 
 - **Fewer pricing mistakes reaching customers.** The pricing rules are the part most likely to change. In TypeScript, every change runs against the tests in under a second.
 - **Reviewable changes.** A pricing change is a small diff in one function. In the Power Fx version, the whole data shape is one named formula, so two people changing it collide on the same lines.
-- **A cost to weigh.** Every code app user needs Power Apps Premium or another option Learn lists. A web resource or custom page inside a model-driven app doesn't add that.
+- **Licences are a wash for the same users.** Every code app user needs Power Apps Premium or another option Learn lists. But Learn's [licensing FAQ](https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq) says model-driven apps are premium by default, so the people already using the model-driven app need premium use rights anyway. The licence only becomes a new cost if the code app goes to people who don't use the model-driven app.
 
 ## Limits
 
@@ -120,7 +120,7 @@ Expected, not measured:
 ## What I'd improve
 
 - Build the React web resource in a model-driven app and run the same 9 tests against it, to check the recommendation and not only the code app.
-- Load the response from a real connector, with an error state for a slow or bad API.
+- Load the response from a real source, with an error state for a slow or bad API: a connector for the code app, or a Dataverse custom API for the web resource. Microsoft's reference architecture calls the pricing API from a custom API plug-in, never from the browser.
 - Try Test Studio on the Power Fx version, to see how far low-code testing can go. Learn documents it for canvas apps.
 - Write the selection through the Power Fx version too, with `Patch`, so both builds do the full job.
 
