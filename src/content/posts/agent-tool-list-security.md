@@ -31,7 +31,7 @@ So before deciding how the agent reaches Dataverse, I had to decide what it's al
 
 **The Dataverse MCP server.** One tool that gives the agent a set of Dataverse operations: query, describe, create, update, delete, even create and change tables. It runs as the signed-in user, and Learn says it respects Dataverse security roles and row-level security.
 
-I picked the MCP server, because the agent has to read and write as the user. But "a set of Dataverse operations" is exactly the problem. There are 17 of them.
+I picked the MCP server, because the agent has to read and write as the user. But "a set of Dataverse operations" is exactly the problem. The tool panel listed 17 of them.
 
 ## The tool list
 
@@ -52,16 +52,16 @@ I clicked Done, then Save. "Your agent has been saved." Then I reloaded the page
 
 No error. Just a save message and a setting that didn't stick. The second time I waited longer before saving, and it held. When I exported the agent's solution afterwards, the tool definition had a new line: `allowedTools: [read_query, create_record, search, describe]`. The export from before the second save didn't have it. That agent would have shipped with delete switched on.
 
-One more thing I only noticed later: the new Copilot Studio experience had put the agent on the Microsoft Copilot harness, the heavier one built for long, reasoning-heavy work. For three short questions I'd meant the standard harness. That's a setting worth checking before you start, not after.
+One more thing I only noticed later: the new Copilot Studio experience had put the agent on the Microsoft Copilot harness, the heavier one built for long, reasoning-heavy work. For three short questions I'd meant the standard harness.
 
 Then I asked my first question, and got this: "This agent can't respond because its environment is out of Copilot Credits."
 
-The trial tenant had no credits and no billing plan. Getting them means buying them or linking an Azure subscription, and I don't spend money on these builds. So the agent is built, trimmed and secured, and it has never answered a question.
+The trial tenant had no credits and no billing plan. This is where the harness mattered. Learn says Copilot harness agents use credits from the moment you start building, testing included, while standard harness billing starts after publishing. So the agent I'd planned might well have answered in the test chat for free. I haven't rebuilt it to check. Getting credits means buying them or linking an Azure subscription, and I don't spend money on these builds. So the agent is built, trimmed and secured, and it has never answered a question.
 
 I could still test the part the agent relies on. The MCP server's security comes from Dataverse, so I asked the same three things through the Web API, impersonating a test user who's only a requester. They saw no SLAs from other people's orders, couldn't see someone else's order, and got "does not have AppendToAccess" when they tried to create a termination request on someone else's SLA. That's what the agent should get for that user. It isn't proof that it would.
 
 ## Takeaway
 
-When an agent can act, write its tool list before its instructions, and treat every tool as something it will eventually call at the wrong moment. Then reload and check. A save message isn't the same as a saved setting. And if the allow-list ends up in your solution files, put it under review like any other code.
+When an agent can act, write its tool list before its instructions, and treat every tool as something it will eventually call at the wrong moment. Then reload and check. A save message isn't the same as a saved setting. Check which harness you're on before you start, not after: it decides what even a test costs. And if the allow-list ends up in your solution files, put it under review like any other code.
 
 The [case study](/case-studies/agent-dataverse-mcp/) has the full results, including what didn't run and why.
