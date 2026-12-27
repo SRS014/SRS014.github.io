@@ -14,10 +14,10 @@ Built 26 Dec 2026 (Asia/Dhaka) in the Northlift Trial environment, using the UC3
 
 | # | Step | Result |
 | --- | --- | --- |
-| 1 | Agent with the Dataverse MCP server; trim tools | **Pass on the second try.** The first trim looked saved ("Your agent has been saved") but after a reload all 17 tools were on again. The second time I waited longer between Done and Save; after a reload only the 4 stayed on. The export then showed `allowedTools: [read_query, create_record, search, describe]`. The first export, taken before that, had no `allowedTools` at all. |
-| 2 | The three asks as me | **Not run: paid.** Every message got "This agent can't respond because its environment is out of Copilot Credits. Contact your admin to add more credits." Tried twice (asks 1 and 2). The counter in Preview showed 0 credits. |
-| 3 | The same asks with Dataverse knowledge only | **Not run: paid.** Same block: Preview needs credits. Also not built: Dataverse knowledge needs Dataverse search turned on, and Learn says the search index adds Dataverse capacity cost. |
-| 4 | Security test as the UC5 test user | **Agent test not run** (needs credits, and the test user would need to sign in to the test chat). **Stand-in passed:** the same three asks as Web API calls impersonating the test user in SO Requesters only. Sees no December SLAs, can't see SO-1006, and creating a termination request on SLA-1002 is refused ("does not have AppendToAccess right(s) ... of entity SLA"). Team membership restored afterwards. [security-standin.json](security-standin.json) |
+| 1 | Agent with the Dataverse MCP server; trim tools | **Pass on the second try.** The first trim looked saved ("Your agent has been saved") but after a reload all 17 tools were on again. The second time I waited longer between Done and Save; after a reload only the 4 stayed on. The export then showed `allowedTools: [read_query, create_record, search, describe]`. The first export, taken before that, had no `allowedTools` at all. That first export wasn't kept: this rests on the build notes. |
+| 2 | The three asks as me | **Not run** (no credits; the Copilot harness needs them even to preview). Every message got "This agent can't respond because its environment is out of Copilot Credits. Contact your admin to add more credits." Tried twice (asks 1 and 2). The counter in Preview showed 0 credits. |
+| 3 | The same asks with Dataverse knowledge only | **Not run.** Same block: Preview needs credits on this harness. Also not built: Dataverse knowledge needs Dataverse search turned on, and Learn says the search index adds Dataverse capacity cost. |
+| 4 | Security test as the UC5 test user | **Agent test not run** (needs credits, and the test user would need to sign in to the test chat). **Stand-in passed:** the same three asks as Web API calls impersonating the test user in SO Requesters only. Sees no December SLAs, can't see SO-1006, and creating a termination request on SLA-1002 is refused ("does not have AppendToAccess right(s) ... of entity SLA"). Team membership restored afterwards. Only the refusal half of the pass rule was tested: the requester has no SLAs, so "the create succeeds for an SLA they can see" wasn't. [security-standin.json](security-standin.json) |
 | 5 | Claude Code over the MCP server | **Not run: paid.** No billing set up. The client would also have to be allowed by an admin first. |
 
 ## Why there are no credits
@@ -25,6 +25,14 @@ Built 26 Dec 2026 (Asia/Dhaka) in the Northlift Trial environment, using the UC3
 Power Platform admin center, Licensing > Copilot Studio, 26 Dec 2026: Copilot Credits capacity purchased 0, assigned 0; no billing plans. The page says: "To use agents that you've created and to track usage, you'll need to set up a billing plan." A billing plan links an Azure subscription for pay-as-you-go. Learn: when an environment has no credits, makers "can't ... preview and test agents".
 
 The same page listed 450 credits used this month by an agent in another case study (Kestrelmoor HR Assist). Whatever capacity covered that is gone now.
+
+## Why the harness matters here
+
+The "can't ... preview and test agents" rule is on Learn's [enforcement page for Copilot harness agents](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits). Learn's [billing overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview) says: "Billing starts after publishing, unlike the Microsoft Copilot harness, which charges credits from the moment you start building." Learn's [standard harness licensing page](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) says a trial licence lets you "test your agents using the test chat panel". So a standard harness agent built from the classic experience might have answered in the test chat with 0 credits. Not tried: that would mean rebuilding the agent.
+
+## The tool panel's list
+
+The Edit tool panel showed 17 tools. These 15 names are readable in the two screenshots: Read query, Invoke api, Create table, Update table, Delete table, Create record, Update record, Delete record, Search, List skill versions, Upsert skill, Create skill resource, Delete skill, Describe and Init file upload. A 16th row is cut off at the bottom; its description starts "Step 2 of file upload". The 17th is below the fold and wasn't captured. Learn's list names 16 tools, including `search_data` (not offered here) and not the two skill-version and skill-resource tools, so the panel and Learn don't match exactly.
 
 ## Expected answers (owner view)
 
