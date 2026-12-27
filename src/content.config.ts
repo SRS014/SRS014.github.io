@@ -39,7 +39,7 @@ const caseStudies = defineCollection({
     role: z.string().min(3),
     duration: z.string().optional(),
     tools: z.array(z.string()).default([]),
-    outcomes: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    outcomes: z.array(z.object({ value: z.coerce.string(), label: z.coerce.string() })).default([]),
     clientName: z.string().optional(),
     clientApproved: z.boolean().default(false),
     repoUrl: z.string().url().optional(),
