@@ -4,7 +4,7 @@ summary: "A personal reference build: GitHub Actions export a trial environment'
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["GitHub Actions for Power Platform", "Power Platform CLI", "Dataverse", "Dataverse Web API", "GitHub", "Dependabot", "Claude Code", "Playwright"]
 outcomes:
   - { value: "71 files", label: "of readable XML from one export, reviewed as a pull request instead of a zip file" }

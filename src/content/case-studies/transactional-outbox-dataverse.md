@@ -4,7 +4,7 @@ summary: "A sync plug-in writes an outbox row in the same transaction as a conta
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Dataverse", "Dataverse plug-ins (C#)", "Dataverse Web API", "Power Platform CLI", "Node.js", "SQLite", "Claude Code", "Playwright"]
 outcomes:
   - { value: "1 → 1", label: "one contact update, one Pending outbox row, written in the same transaction" }
@@ -18,6 +18,7 @@ video:
   note: "The refused save itself is in a screenshot below."
 coverImage: "/projects/transactional-outbox-dataverse/architecture.svg"
 coverAlt: "Diagram: a contact update and an outbox row are written in one Dataverse transaction. A publisher sends Pending rows to a queue, and a consumer skips duplicate message IDs."
+featured: true
 draft: false
 ---
 

@@ -60,7 +60,14 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: title
-    summary: "{{title}} · {{industry}}"
+    summary: "{{title}} · {{pubDate}}"
+    sortable_fields: [pubDate, title, draft]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured on home page, field: featured, pattern: true }
+    # Pictures, screenshots and videos you upload here go to public/projects/uploads/.
+    media_folder: /public/projects/uploads
+    public_folder: /projects/uploads
     fields:
       - { name: title, label: Title, widget: string }
       - { name: kind, label: Type, widget: select, options: [{ label: Client work, value: client }, { label: Personal reference build, value: personal }], default: client, hint: "Personal builds are listed separately and never shown as client work." }
@@ -68,7 +75,7 @@ collections:
       - { name: summary, label: Summary, widget: text, hint: "One or two sentences, 20 to 220 characters.", pattern: ['^[\s\S]{20,220}$', "Use between 20 and 220 characters"] }
       - { name: pubDate, label: Publish date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { name: industry, label: Industry, widget: string, required: false }
-      - { name: role, label: My role, widget: string }
+      - { name: role, label: My role, widget: string, default: "Design, decisions and review", hint: "What you did. Never 'Solution Architect' or 'Team Lead' as a title." }
       - { name: duration, label: Duration, widget: string, required: false, hint: "For example: 3 months" }
       - { name: tools, label: Tools, widget: list, required: false }
       - name: outcomes
@@ -77,7 +84,7 @@ collections:
         required: false
         hint: "Up to four measurable results. Only numbers you can back up."
         fields:
-          - { name: value, label: Value, widget: string, hint: "For example: 40%" }
+          - { name: value, label: Value, widget: string, hint: "A number you measured, for example: 3 of 4, 51 s → 12.6 s. The first outcome also shows on the home page card." }
           - { name: label, label: What it measures, widget: string }
       - name: video
         label: Demo video
@@ -85,19 +92,24 @@ collections:
         required: false
         collapsed: true
         fields:
-          - { name: src, label: Video file path, widget: string, hint: "For example: /projects/my-build/demo.mp4" }
-          - { name: poster, label: Poster image path, widget: string }
-          - { name: captions, label: Captions file path (.vtt), widget: string }
+          - { name: src, label: Video (MP4), widget: file, hint: "Upload an MP4 under about 20 MB, or pick one already uploaded." }
+          - { name: poster, label: Poster image, widget: image, hint: "The still shown before the video plays. Usually a screenshot." }
+          - { name: captions, label: Captions file (.vtt), widget: file, hint: "Needed for accessibility. A plain .vtt text file." }
           - { name: title, label: Caption under the video, widget: string }
           - { name: note, label: Note after the caption, widget: string, required: false, hint: "For example, how the narration was made." }
       - { name: clientApproved, label: Client agreed to be named, widget: boolean, default: false, hint: "Leave OFF unless you have written permission. The site then shows 'Client name withheld'." }
       - { name: clientName, label: Client name, widget: string, required: false, hint: "Only used when the client agreed to be named." }
       - { name: repoUrl, label: Source code link, widget: string, required: false }
       - { name: demoUrl, label: Demo link, widget: string, required: false }
-      - { name: coverImage, label: Cover image, widget: image, required: false, hint: "1200 x 630. Used on the Projects card and in LinkedIn previews." }
+      - { name: coverImage, label: Cover image, widget: image, required: false, hint: "1200 x 630 PNG or JPG. Used on the Projects card, the home page and LinkedIn previews." }
       - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "Required if there is a cover image." }
+      - { name: featured, label: Show on the home page, widget: boolean, default: false, hint: "Up to three featured case studies appear under 'Selected work' on the home page and first on the Projects page." }
       - { name: draft, label: Draft (not published), widget: boolean, default: true, hint: "Turn OFF to publish. Check with your employer and client first. No confidential data, screenshots or names." }
-      - { name: body, label: Story, widget: markdown, default: "## The problem\n\nWhat was broken or missing, and for whom.\n\n## Architecture\n\nWhat I built and why. Apps, flows, Dataverse, integrations, security.\n\n## Outcome\n\nWhat changed. Only numbers I can stand behind.\n\n## What I would do differently\n\nHonest lessons.\n", hint: "Keep this order: problem, architecture, outcome, what you would do differently." }
+      - name: body
+        label: Story
+        widget: markdown
+        hint: "Keep the headings. Add screenshots with the image button in the toolbar. Delete a heading only if it doesn't apply."
+        default: "## The problem\n\nWho has the problem, what it costs them, and why it matters.\n\n## What was built\n\nThe pieces, in a short list or table.\n\n## Architecture\n\nA diagram and a few sentences on how the parts connect.\n\n## Key decisions\n\nThe options I compared, which one I picked and why, and the one thing that would change my mind.\n\n## Test results\n\nOnly what I actually ran, with the numbers I saw.\n\n## Limits\n\nWhat wasn't run or checked, and why.\n\n## What I'd improve\n\nThe next steps.\n"
 
   - name: community
     label: Community log

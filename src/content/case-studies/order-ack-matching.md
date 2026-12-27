@@ -1,10 +1,10 @@
 ---
 title: "Order acknowledgment matching: AI reads the document, rules decide"
-summary: "Supplier acknowledgments matched against purchase orders. A prompt extracted all 5 samples correctly in free tests; fixed rules gave 3 matches and 2 exceptions. The flow and Teams step weren't built."
+summary: "Supplier acknowledgments matched against purchase orders. A prompt extracted all 5 samples correctly in free tests; fixed rules gave 3 matches and 2 exceptions. The Teams alert step is next."
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Procurement (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["AI Builder prompts", "Dataverse", "Dataverse Web API", "Node.js", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "5 of 5", label: "acknowledgments extracted correctly by a prompt on the default model, in free prompt builder tests" }

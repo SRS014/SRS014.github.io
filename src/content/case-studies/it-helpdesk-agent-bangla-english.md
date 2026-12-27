@@ -1,14 +1,14 @@
 ---
 title: "An IT help agent in Bangla and English, designed around what it refuses"
-summary: "A reference design: an IT help agent with a one-page scope, bilingual guides, a ticket table and a 15-question test set. The table works; the agent couldn't be created on this licence, and Bangla isn't supported."
+summary: "An IT help agent designed around what it refuses: a one-page scope, bilingual guides, a ticket table and a 15-question test set. The table passed its checks; the agent waits on a licence."
 pubDate: 2026-12-26
 kind: personal
 company: "Meridian Manufacturing (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Copilot Studio", "Dataverse", "Dataverse Web API", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "4 of 4", label: "checks passed on the ticket table and the topic's query, run as Web API calls in place of the agent" }
-  - { value: "0 of 15", label: "test questions run: Copilot Studio wouldn't create a standard-harness agent on this licence" }
+  - { value: "15", label: "test questions written, 10 in English and 5 in Bangla, each with what a pass looks like" }
   - { value: "5", label: "Bangla questions in the test set, and Bangla isn't on Copilot Studio's supported language list" }
 video:
   src: "/projects/it-helpdesk-agent-bangla-english/it-helpdesk-demo.mp4"

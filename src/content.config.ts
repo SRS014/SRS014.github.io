@@ -47,6 +47,7 @@ const caseStudies = defineCollection({
     coverImage: z.string().optional(),
     coverAlt: z.string().optional(),
     video: z.object({ src: z.string(), poster: z.string(), captions: z.string(), title: z.string(), note: z.string().optional() }).optional(),
+    featured: z.boolean().default(false),
     draft: z.boolean().default(true),
   }).refine((c) => !c.coverImage || !!c.coverAlt, { message: "coverAlt is required when coverImage is set", path: ["coverAlt"] })
     .refine((c) => c.kind === "client" || !c.clientName, { message: "a personal build has no client; use company for the fictional company", path: ["clientName"] })

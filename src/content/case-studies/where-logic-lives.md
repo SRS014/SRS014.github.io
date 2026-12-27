@@ -4,7 +4,7 @@ summary: "A personal reference build: one allocation rule run three ways against
 pubDate: 2026-12-26
 kind: personal
 company: "Tasklane Field Services (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Power Apps canvas apps", "Dataverse", "Dataverse functions (preview)", "Azure Functions Core Tools", "Dataverse Web API", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "51 s → 12.6 s", label: "median wait in the real canvas app, nested ForAll against calling the Dataverse function. Trial timings, 3 runs each" }
@@ -16,8 +16,9 @@ video:
   captions: "/projects/where-logic-lives/where-logic-lives-demo.vtt"
   title: "Real captures: the solution with the function, then the published canvas app running the nested ForAll and the Dataverse function. No sound. Sample data. Sped up three times."
   note: "The Azure Function isn't in the video. It ran on my laptop and was called from a script, so there's no app screen for it."
-coverImage: "/projects/where-logic-lives/canvas-function-result.png"
-coverAlt: "The Tasklane Allocation canvas app after a run: two buttons and the label 'Dataverse function: 11,721 ms'."
+coverImage: "/projects/where-logic-lives/architecture.svg"
+coverAlt: "Same logic, three homes: the canvas app runs the nested ForAll itself, calls a Dataverse function, or uses an Azure Function."
+featured: true
 draft: false
 ---
 

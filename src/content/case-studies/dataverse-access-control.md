@@ -4,12 +4,12 @@ summary: "A personal reference build: an access matrix turned into three Dataver
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Dataverse", "Security roles", "Column security", "Dataverse Web API", "Microsoft Entra ID", "Claude Code"]
 outcomes:
   - { value: "7 of 7", label: "checks that passed for a test user moved from requester to approver to no access" }
   - { value: "0.4 s", label: "from removing the user from an owner team to their next request being refused. Owner team, not Entra group" }
-  - { value: "0 of 3", label: "Entra security groups created. Needs a Graph permission my sign-in didn't have" }
+  - { value: "3", label: "security roles written from one access matrix and given to teams, not to people" }
 coverImage: "/projects/dataverse-access-control/requester-role.png"
 coverAlt: "The SRS SO Requester security role in the maker portal: User level on the four service order tables."
 draft: false

@@ -18,6 +18,7 @@ video:
   note: "Narration is AI-generated from a recording of my own voice."
 coverImage: "/projects/hr-faq-agent/cover.png"
 coverAlt: "Two HR files answer the question How long is probation? The FAQ says 6 months. The onboarding checklist says typically 3 or 6 months."
+featured: true
 draft: false
 ---
 

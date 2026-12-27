@@ -1,10 +1,10 @@
 ---
 title: "Where an HR agent should get its context: Work IQ, Dataverse or both"
-summary: "An HR agent design with one source per question type: SharePoint for policies, Dataverse for cases and balances, Work IQ only for mail and meetings. Data and row security checked; the agent wasn't allowed."
+summary: "An HR agent with one source per question type: SharePoint for policies, Dataverse for cases and balances, Work IQ only for mail and meetings. Row security passed every check; the agent waits on a licence."
 pubDate: 2026-12-26
 kind: personal
 company: "Meridian Manufacturing (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Copilot Studio", "Work IQ (design only)", "Dataverse", "Dataverse Web API", "SharePoint", "Copilot Credit Estimator", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "7 of 7", label: "checks passed on the case and balance questions, run as Web API calls as a test employee in place of the agent" }

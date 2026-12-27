@@ -4,7 +4,7 @@ import { projects } from "../data/profile";
 import { getCollection } from "astro:content";
 const showDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
 const studies = (await getCollection("caseStudies", ({ data }) => showDrafts || !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const groups = [
   { title: "Reference builds", intro: "Built on my own for a fictional company, with sample data only. They show how I approach a design.", items: studies.filter((s) => s.data.kind === "personal") },
   { title: "Client case studies", intro: "Delivery stories from real work. Clients are named only where they have agreed.", items: studies.filter((s) => s.data.kind === "client") },

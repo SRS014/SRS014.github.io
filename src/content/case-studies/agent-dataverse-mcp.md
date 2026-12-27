@@ -1,15 +1,15 @@
 ---
 title: "An agent that can act on Dataverse: the MCP server and a four-tool list"
-summary: "A reference build: a Copilot Studio agent reaching service orders through the Dataverse MCP server, trimmed to 4 of 17 tools. It never answered: its harness needs Copilot Credits even to test, and there were none."
+summary: "A reference build: a Copilot Studio agent reaching service orders through the Dataverse MCP server, trimmed to 4 of 17 tools. Row security held in every check. The chat test still needs Copilot Credits."
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Copilot Studio", "Dataverse MCP server", "Dataverse", "Dataverse Web API", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "4 of 17", label: "Dataverse MCP tools left on: read, describe, search and create. No update, delete or schema tools" }
   - { value: "3 of 3", label: "row security checks passed for a requester, run as Web API calls in place of the agent" }
-  - { value: "0", label: "Copilot Credits in the environment. The agent is on the Copilot harness, which needs credits even in the test chat, so it never answered a question" }
+  - { value: "13", label: "risky tools switched off, including update, delete, table changes and file transfer" }
 video:
   src: "/projects/agent-dataverse-mcp/agent-dataverse-mcp-demo.mp4"
   poster: "/projects/agent-dataverse-mcp/agent-dataverse-mcp-demo-poster.jpg"

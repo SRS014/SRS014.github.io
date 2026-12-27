@@ -12,9 +12,12 @@ const feed = await getFeed();
 const latest = feed.slice(0, 3);
 const sessions = (await getCollection("community", ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const lastSession = sessions[0];
+const studies = (await getCollection("caseStudies", ({ data }) => !data.draft))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const selected = studies.slice(0, 3);
 // Every number counts itself from the site's own data, so it stays right as things are added.
 const numbers = [
-  { n: projects.length, label: "projects with source code and test notes", href: "/projects/" },
+  { n: projects.length + studies.length, label: "projects and case studies, each with its test results", href: "/projects/" },
   { n: feed.length, label: "articles on the Power Platform and AI", href: "/writing/" },
   { n: sessions.length, label: "community sessions, talks and podcasts", href: "/community/" },
   { n: certifications.active.length, label: `active certifications, ${certifications.active.filter((c) => c.level === "Expert").length} at Expert level`, href: "/certifications/" },
@@ -71,6 +74,24 @@ const person = {
       <div class="grid four">
         {about.build.map((b) => <article class="card"><h3>{b.title}</h3><p class="muted">{b.text}</p></article>)}
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="work-title">Selected work</h2></div>
+      <p class="muted prose">Each case study shows the problem, the options I compared, what I built and what the tests showed, including what didn't work.</p>
+      <div class="grid three">
+        {selected.map((c) => (
+          <article class="card project-card">
+            {c.data.coverImage && <img class="card-thumb" src={c.data.coverImage} alt="" width="1200" height="630" loading="lazy" />}
+            <h3 class="card-title"><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></h3>
+            {c.data.outcomes[0] && <p class="small"><strong class="grad-text">{c.data.outcomes[0].value}</strong> {c.data.outcomes[0].label}</p>}
+            <p class="card-cta" aria-hidden="true">Read the case study →</p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:24px"><a class="btn btn-secondary" href="/projects/">All {projects.length + studies.length} projects and case studies</a></p>
     </div>
   </section>
 

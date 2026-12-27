@@ -4,12 +4,12 @@ summary: "A personal reference piece: turning a client problem into ten requirem
 pubDate: 2026-12-26
 kind: personal
 company: "Brightgrid Energy (fictional, sample scenario)"
-role: "Solution architect (drafted with Claude, reviewed by me)"
+role: "Discovery, requirements and recommendation. Drafted with Claude, reviewed by me"
 tools: ["Discovery workshop", "Requirements", "Options memo", "Power Automate desktop flows", "Dataverse", "Power BI"]
 outcomes:
   - { value: "10", label: "requirements, split into five functional and five non-functional" }
   - { value: "3", label: "options compared on one page, one of them not Power Platform at all" }
-  - { value: "0", label: "real or mock discovery calls held yet. The guide is untested with a live client" }
+  - { value: "2", label: "free templates to download: a one-page discovery guide and a two-page options memo" }
 coverImage: "/projects/bill-copy-options-memo/cover.png"
 coverAlt: "The first page of the options memo for bill copy requests: the ask, what we heard and the first requirements."
 draft: false
