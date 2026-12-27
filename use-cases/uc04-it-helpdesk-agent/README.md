@@ -65,7 +65,15 @@ Full log: [evidence/build-results.md](evidence/build-results.md).
 | 1 | **Pass.** Five bilingual guides in [knowledge/](knowledge/) |
 | 2 | **Not run: blocked by licence.** Standard agent tile: "This build option isn't included in your current license." Classic experience: "Your trial has expired." Both routes failed; trial extension left for the owner |
 | 3 | **Table pass; topics written as YAML in [agent/](agent/), not imported.** Agent test not run; stand-in (Web API write plus the topic's FetchXML) **4 of 4 pass** |
-| 4 | **Not run** (no agent; 0 Copilot Credits). Sheet ready: [evidence/results-default.csv](evidence/results-default.csv) |
+| 4 | **Not run** (no agent). Sheet ready: [evidence/results-default.csv](evidence/results-default.csv) |
 | 5 | **Not run** (no agent). Learn lists Claude models for the standard harness; they need admin approval as external models |
 | 6 | **Pass.** `SRSITHelpDesk` exported and unpacked to [solution/](solution/) |
 
+## Review fixes (PR #25)
+
+- Step 4 no longer gives the missing credits as a reason: with no agent, it's moot, and Learn says standard harness billing starts after publishing.
+- "Bangla can't be added as a secondary language" is softened: Learn doesn't say it outright, and it couldn't be checked without an agent.
+- The ticket stand-in is described as rows with the topic's values, not the exact rows: the topic copies the description into the title.
+- New limit: the urgency synonyms overlap ("urgent" sits inside "not urgent"). Untested.
+- The connector-names limit now says the Azure CLI is installed but needs the owner to sign in.
+- `capture-log.json` no longer holds a local file path.
