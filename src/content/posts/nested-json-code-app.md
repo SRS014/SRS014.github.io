@@ -44,7 +44,7 @@ Third, there's no unit test. So when I wrote `Text(x, "$#,##0;-$#,##0")` to form
 
 I'd put the screen in a **React web resource** inside the model-driven app, as Microsoft's team did. It keeps the TypeScript and the tests, it reuses the Dataverse session, and it ships in the solution with no extra hosting.
 
-A **code app** is the right home when the screen is its own app for one team. It's a separate app, so putting it inside a model-driven app means an iframe. Learn also says code apps don't support Power Platform Git integration, and every user needs Power Apps Premium or another option Learn lists.
+A **code app** is the right home when the screen is its own app for one team. It's a separate app, so putting it inside a model-driven app means an iframe, and an admin has to allow the host in the app's Content Security Policy. Learn also says code apps don't support Power Platform Git integration, and every user needs Power Apps Premium or another option Learn lists. That's no extra cost for people who already use the model-driven app, because Learn says model-driven apps are premium by default too.
 
 A **custom page** is right when the JSON is flat and the team writes Power Fx. That condition is what would change my answer.
 
