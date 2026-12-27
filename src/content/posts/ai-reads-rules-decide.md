@@ -34,7 +34,7 @@ Then I wrote an extraction prompt and tested it in the Power Apps prompt builder
 
 The rules, in plain code with five unit tests, gave the answer I expected: three matches, and two exceptions, one for a price 4.5% over and one for a delivery 9 days late. The outcomes went into Dataverse with their reasons.
 
-What I didn't build: the cloud flow and the Teams message. The flow tools I use needed the Azure CLI, and running a prompt in a flow needs credits the trial doesn't have. The [case study](/case-studies/order-ack-matching/) lists what ran and what didn't.
+What I didn't build: the cloud flow and the Teams message. The flow tools I use needed the Azure CLI, signed in, and running a prompt in a flow needs credits the trial most likely doesn't have. The [case study](/case-studies/order-ack-matching/) lists what ran and what didn't.
 
 ## The decision
 

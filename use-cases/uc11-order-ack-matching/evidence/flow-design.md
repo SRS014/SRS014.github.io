@@ -30,5 +30,5 @@ Learn recommends using the PO number and acknowledgment identifier to skip dupli
 ## Cost, by Learn's rules
 
 - **Testing a prompt in the prompt builder is free** (Learn: "all tests in AI Models page or in Prompt Builder are free").
-- **Running a prompt in a cloud flow consumes AI Builder credits first, then Copilot Credits.** The environment has no Copilot Credits, and I didn't check its AI Builder credits, so a flow run might be blocked.
+- **Running a prompt in a cloud flow consumes AI Builder credits first, then Copilot Credits.** The environment has no Copilot Credits, and I didn't check its AI Builder credits, so a flow run might be blocked. AI Builder trials ended in November 2025, and new licences stop getting seeded AI Builder credits from 1 November 2026 ([Overview of licensing](https://learn.microsoft.com/ai-builder/administer-licensing)), so new builds should plan on Copilot Credits.
 - The prompt builder showed a projected 0.2 Copilot Credits per test run for these samples.
