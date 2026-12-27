@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/transactional-outbox-dataverse/
+Blog post on the gap between save and send: https://srs014.github.io/writing/outbox-message-must-not-get-lost/

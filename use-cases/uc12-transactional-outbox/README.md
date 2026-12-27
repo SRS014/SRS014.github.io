@@ -50,3 +50,25 @@ Docker Desktop is free for personal use (check its licence terms). The emulator 
 - https://learn.microsoft.com/azure/service-bus-messaging/overview-emulator
 - https://learn.microsoft.com/azure/service-bus-messaging/test-locally-with-service-bus-emulator
 - https://learn.microsoft.com/power-apps/developer/data-platform/plug-ins
+
+## Results (26 Dec 2026)
+
+Full log: [evidence/build-results.md](evidence/build-results.md). Case study: [/case-studies/transactional-outbox-dataverse/](../../src/content/case-studies/transactional-outbox-dataverse.md).
+
+| # | Result |
+| --- | --- |
+| 1 | **Pass.** Table, plug-in and synchronous PostOperation step on contact update; one update → one Pending row |
+| 2 | **Pass.** Forced failure after the outbox write: the call fails, no outbox row, job title unchanged (Web API and maker grid) |
+| 3 | **Emulator: not run, needs admin rights** (Docker Desktop installed late; its engine needs WSL, and installing WSL needs admin rights). **Publisher: pass against a local stand-in queue, not Service Bus.** Outage → rows stay Pending; crash between send and mark → resent after restart |
+| 4 | **Pass (stand-in queue).** 4 messages received, 3 applied, 1 duplicate skipped and logged; full replay applied nothing |
+| 5 | **Written:** [evidence/comparison.md](evidence/comparison.md). The direct flow wasn't built or run (flow tools need the Azure CLI signed in) |
+
+**Build change from the design:** the company in the build is Corvane Facilities as planned. The `srs_createdon` column wasn't added because Dataverse's own `createdon` does the job, and a `srs_lasterror` column was added so a failed send keeps its reason.
+
+## Review fixes (PR #29)
+
+- Emulator: Docker Desktop is now installed, but its engine won't start without WSL ("WSL update required"), and one `winget install Microsoft.WSL` failed: administrator privileges required. Step 3's emulator is now "not run: needs admin rights". The compose file and queue config from Learn are in [build/relay/emulator/](build/relay/emulator/), ready for a machine with WSL. The SQL password and `ACCEPT_EULA` live in an env file outside the repo.
+- Flow comparison: the Azure CLI finished installing but needs `az login` (see UC11).
+- Explained the fourth, Pending outbox row in the screenshot: a later update that set only the contact's email (read back from Dataverse).
+- Two new limits: order isn't protected when a send fails and a later one succeeds, and the outbox row is written as the calling user, so editors need create rights on `srs_outbox` (tested only as an admin). Improvements: filtering attributes on the step, a service identity for the write.
+- Checked: outbox rows 3, 2 and 2 attempts match `relay-demo.json`; Logic Apps default retry wording matches Learn; captions don't overlap; the capture log has no local paths.
