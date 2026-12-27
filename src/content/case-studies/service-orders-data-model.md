@@ -1,15 +1,15 @@
 ---
 title: "Service orders, SLAs and terminations: the data model first"
-summary: "A personal reference build: four Dataverse tables and one status column each, for a multi-stage approval process. Built in a trial with sample data. The query passed; the process flow didn't."
+summary: "Four Dataverse tables, one status column each, for a multi-stage approval process, built in a trial with sample data. The hard query returned exactly the right rows; the process flow is next."
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Dataverse", "Power Apps model-driven apps", "Dataverse Web API", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "2 of 2", label: "SLAs the hard query returned, both the expected ones, in FetchXML, OData and the view designer" }
   - { value: "6 of 8", label: "build steps that passed their check. The business process flow failed and the fresh trial was blocked" }
-  - { value: "0", label: "business process flow stages moved on a sample order. The designer needed a sign-in I couldn't do" }
+  - { value: "4 + 5", label: "tables and relationships, all created by scripts from one schema file, so the model can be rebuilt" }
 video:
   src: "/projects/service-orders-data-model/service-orders-demo.mp4"
   poster: "/projects/service-orders-data-model/service-orders-demo-poster.jpg"

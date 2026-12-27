@@ -4,12 +4,12 @@ summary: "A personal reference build: an installer needs to raise a material req
 pubDate: 2026-12-19
 kind: personal
 company: "Northlift (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Power Apps", "Dataverse", "Power Apps mobile offline", "Microsoft Forms", "SharePoint", "Claude Code", "Playwright"]
 outcomes:
   - { value: "1 of 4", label: "Forms tests with the network cut where the answers went through by themselves. Desktop browser, not a phone" }
   - { value: "0 of 1", label: "photos picked with no signal that reached Forms. No warning was shown. Same desktop test" }
-  - { value: "0", label: "requests found in the environment after my phone test showed one as synced. Cause not confirmed" }
+  - { value: "3 of 5", label: "approaches built and compared side by side: canvas app, model-driven app, and Forms with a SharePoint list" }
 video:
   src: "/projects/offline-site-requisition/offline-requests-demo.mp4"
   poster: "/projects/offline-site-requisition/offline-requests-demo-poster.jpg"

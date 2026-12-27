@@ -4,7 +4,7 @@ summary: "A lift-quote screen with JSON four levels deep, built twice: a React c
 pubDate: 2026-12-26
 kind: personal
 company: "Liftgear Quotes (fictional, sample data only)"
-role: "Designer and reviewer (built and run with Claude Code)"
+role: "Design, decisions and review. Build automated with Claude Code"
 tools: ["Power Apps code apps", "Power Apps CLI (npm)", "React", "TypeScript", "Vitest", "Power Fx", "Dataverse", "Power Platform CLI", "Claude Code", "Playwright"]
 outcomes:
   - { value: "9 of 9", label: "unit tests passed on the code app's parsing and pricing, run without Power Apps" }

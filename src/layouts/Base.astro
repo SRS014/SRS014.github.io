@@ -8,7 +8,10 @@ interface Props { title: string; description: string; path?: string; ogType?: "w
 const { title, description, ogType = "website", image, published } = Astro.props;
 const pageTitle = title === site.fullName ? `${site.fullName} · ${site.designation}` : `${title} · ${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = new URL(image ?? "/og-image.png", Astro.site ?? site.url).href;
+// Social sites can't show SVG previews: use the PNG copy made by scripts/make-og-images.mjs, or the site image.
+import { existsSync } from "node:fs";
+const ogPath = image?.endsWith(".svg") ? (existsSync(`public${image.replace(/\.svg$/, ".og.png")}`) ? image.replace(/\.svg$/, ".og.png") : undefined) : image;
+const ogImage = new URL(ogPath ?? "/og-image.png", Astro.site ?? site.url).href;
 const nav = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
@@ -22,6 +25,9 @@ const nav = [
 ];
 const current = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isCurrent = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
+import { getCollection as __gc } from "astro:content";
+const __notes = (await __gc("notes")).length;
+const __learning = (await __gc("learning")).length;
 ---
 <!doctype html>
 <html lang="en">
@@ -90,7 +96,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
           <strong>{site.fullName}</strong>
           <span class="muted"> · {site.designation} · {site.location}</span>
           <p class="small muted" style="margin:6px 0 0">Not affiliated with Microsoft.</p>
-          <p class="small" style="margin:6px 0 0"><a href="/digest/">Digest</a> · <a href="/notes/">Notes</a> · <a href="/learning/">Learning</a></p>
+          <p class="small" style="margin:6px 0 0"><a href="/digest/">Digest</a>{__notes > 0 && <> · <a href="/notes/">Notes</a></>}{__learning > 0 && <> · <a href="/learning/">Learning</a></>}</p>
         </div>
         <SocialIcons />
       </div>

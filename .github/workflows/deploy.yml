@@ -29,6 +29,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # LinkedIn can't show SVG previews. Make PNG copies of any new SVG cover images before building.
+      - name: Link preview pictures for SVG covers
+        run: |
+          if ! node scripts/make-og-images.mjs --check; then
+            npm install --no-save playwright@1.58.2
+            npx playwright install --with-deps chromium
+            node scripts/make-og-images.mjs
+          fi
       - run: npm run build
       - run: npm run check:links
       - uses: actions/upload-pages-artifact@v3
