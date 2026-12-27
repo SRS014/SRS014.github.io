@@ -1,6 +1,6 @@
 // LOCAL STAND-IN QUEUE. This is not Azure Service Bus and not the Service Bus emulator.
-// It is an append-only JSON-lines file, used because the emulator needs Docker and Docker
-// could not be installed on the build machine. It keeps the one property that matters here:
+// It is an append-only JSON-lines file, used because the emulator needs Docker, and Docker on the
+// build machine can't start without WSL, which needs admin rights to install. It keeps the one property that matters here:
 // a message that was sent stays sent, and the same message can arrive more than once.
 import { appendFileSync, existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 

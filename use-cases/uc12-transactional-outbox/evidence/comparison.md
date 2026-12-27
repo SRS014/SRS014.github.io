@@ -1,6 +1,6 @@
 # Outbox vs a direct flow trigger, when the target is down
 
-**What this is:** a comparison from the design and from Microsoft Learn. The outbox side ran (see `outbox-tests.json` and `relay-demo.json`). The direct-flow side **was not built or run**: the flow tooling on this machine needs Azure CLI, and the Azure CLI install didn't finish. So the flow column describes documented behaviour, not something I measured.
+**What this is:** a comparison from the design and from Microsoft Learn. The outbox side ran (see `outbox-tests.json` and `relay-demo.json`). The direct-flow side **was not built or run**: the flow tooling on this machine needs the Azure CLI signed in. The install finished late, and nobody has signed in yet. So the flow column describes documented behaviour, not something I measured.
 
 ## The two designs
 

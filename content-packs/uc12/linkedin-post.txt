@@ -8,7 +8,7 @@ I built Microsoft's Transactional Outbox pattern to close that gap:
 - A sender reads Pending rows and marks them Sent. With the queue down, rows just waited.
 - I made the sender crash between sending and marking. It sent one message twice. The consumer checked the message ID and applied it once.
 
-What didn't run: the Service Bus emulator needs Docker, which didn't install, so the queue was a local file standing in for it. The direct flow comparison is on paper.
+What didn't run: the Service Bus emulator needs Docker with WSL, and WSL needs admin rights to install, so the queue was a local file standing in for it. The direct flow comparison is on paper.
 
 If a lost message means stock or billing quietly drifting, put the message in the same transaction as the change.
 

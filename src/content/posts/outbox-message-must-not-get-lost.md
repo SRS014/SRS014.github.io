@@ -30,7 +30,7 @@ I built it for a made-up company, Corvane Facilities, in a trial environment. Th
 
 The first two tests did what Learn says they should. One contact update gave exactly one Pending row. The trapdoor update failed, and afterwards there was no new outbox row and the job title still had its old value. I tried the same thing by typing into the Power Apps table editor. The grid said "Paste error. Some records could not be saved", which isn't a helpful message, but the data was right: nothing had changed.
 
-Then the plan met my laptop. The free way to test with Service Bus is the emulator, which runs in Docker. Docker didn't install in my unattended build. So I made the queue a plain file and labelled it everywhere as a stand-in. It can't test Service Bus features. It can test the one thing I cared about: a message that was sent stays sent, and the same message can arrive twice.
+Then the plan met my laptop. The free way to test with Service Bus is the emulator, which runs in Docker. Docker installed late, and then wouldn't start without WSL, which needs admin rights to install. My unattended build doesn't have them. So I made the queue a plain file and labelled it everywhere as a stand-in. It can't test Service Bus features. It can test the one thing I cared about: a message that was sent stays sent, and the same message can arrive twice.
 
 With that, I staged three failures on purpose:
 
@@ -40,7 +40,7 @@ With that, I staged three failures on purpose:
 
 The consumer received four messages, applied three, and skipped and logged the duplicate. I replayed the whole queue again, as if the consumer had restarted. It applied nothing.
 
-There's one honest gap. I wanted to compare against the direct flow with the target switched off. The tools I use to build flows needed the Azure CLI, which also didn't install. So that comparison is written from the design and Microsoft's documentation, and it says so.
+There's one honest gap. I wanted to compare against the direct flow with the target switched off. The tools I use to build flows needed the Azure CLI, signed in, and nobody was there to sign in. So that comparison is written from the design and Microsoft's documentation, and it says so.
 
 ## Takeaway
 
