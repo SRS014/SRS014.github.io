@@ -70,7 +70,7 @@ The model never decides Match or Exception. The same extraction always gives the
 | Repeatable | Yes. Same input, same outcome | Depends on the model following the rules every time | Yes if the rules are code; no if the model decides |
 | Testable | Unit tests on the boundaries (2% yes, 2.1% no) | Evaluation sets, run by run | Unit tests, if rules are code |
 | Handles messy layouts | Yes, through the AI extraction step | Yes | Yes |
-| Cost | AI Builder or Copilot Credits for each extraction | Copilot Credits for each agent step | Paid Azure subscription, billed through Azure Marketplace |
+| Cost | Copilot Credits for each extraction (AI Builder credits first, while a tenant still has them) | Copilot Credits for each agent step | Paid Azure subscription, billed through Azure Marketplace |
 | Built here? | Extraction tested; rules ran as a script | No | No: paid |
 
 **Recommendation:** the hybrid. AI extracts, fixed rules match, a person handles exceptions. Matching against tolerances has to be exact, repeatable and auditable. AI earns its place only where formats vary.
@@ -92,11 +92,11 @@ Northlift Trial environment, 26 December 2026. Details and raw output are in the
 
 ![The Match outcome table in Power Apps with five rows: ack-01 Match, ack-02 Match, ack-03 Exception, ack-04 Exception, ack-05 Match.](/projects/order-ack-matching/match-outcomes.png)
 
-**Why the extraction test cost nothing.** Learn says tests in the prompt builder are free. The panel showed a projected 0.2 Copilot Credits per test, which is what each run would cost in a flow. The prompt wasn't saved.
+**Why the extraction test cost nothing.** [Learn says](https://learn.microsoft.com/ai-builder/credit-management#free-actions) tests in the prompt builder are free. The panel showed a projected 0.2 Copilot Credits per test, which is what each run would cost in a flow paid in Copilot Credits. The prompt wasn't saved.
 
 **The baseline told the real story.** My rules-only parser read the table, the "x 80 @ 6.75" line and the key-value layout. It missed the sentence ("120 m at 9.40 per m") and the chatty email, even though I wrote it after seeing the samples. Run through the same rules, those two became exceptions, not wrong matches. A parser that fails safe is still useful, but it would send good acknowledgments to a person.
 
-**Why there's no flow.** The tools I use to create flows need the Azure CLI, which wasn't installed. I tried installing it once with winget, as my build rules allow; it hadn't finished after more than 15 minutes, so I moved on. A flow would also need a signed-in Dataverse connection, and running its prompt step needs AI Builder credits or Copilot Credits. The environment has no Copilot Credits. So the same rules ran as a script that writes the same rows.
+**Why there's no flow.** The tools I use to create flows need the Azure CLI, which wasn't installed. I tried installing it once with winget, as my build rules allow; it hadn't finished after more than 15 minutes, so I moved on. It finished later, but the tools also need someone to sign in to it, which this unattended build can't do: not run, needs sign-in. A flow would also need a signed-in Dataverse connection, and running its prompt step uses AI Builder credits first, then Copilot Credits. The environment has no Copilot Credits. I didn't check its AI Builder credits; [Learn says](https://learn.microsoft.com/ai-builder/administer-licensing) AI Builder trials ended in November 2025 and new licences stop getting them from 1 November 2026, so I'd expect none. So the same rules ran as a script that writes the same rows.
 
 **Claude.** The prompt builder's model picker shows an "Anthropic models" section with nothing in it. Turning those models on is a tenant admin decision, so I left it.
 
@@ -112,8 +112,9 @@ Expected, not measured. The volumes are my assumptions:
 
 - **No cloud flow and no Teams step.** The rules ran as a Node script. The flow design is written down but not built.
 - **Extraction ran as prompt builder tests,** one sample at a time, not in a flow. Five samples is a small test.
-- **Item names are matched exactly.** The prompt maps supplier wording to the catalog. A supplier with a new name for a part would show up as an exception.
+- **Item names are matched exactly,** apart from case and punctuation. The prompt maps supplier wording to the catalog. A supplier with a new name for a part would show up as an exception.
 - **No write-back to an ERP.** Microsoft's architecture confirms the order in SAP. Here the outcome is only logged.
+- **Duplicates are caught by sample name only.** The script skips an acknowledgment it has already written, and it doesn't refresh an old outcome if the rules change. Microsoft's architecture uses the PO number and the acknowledgment ID to skip duplicates; a real flow should do that.
 - **No Claude comparison.** Anthropic models weren't available in the prompt builder, and Foundry needs a paid subscription.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
 
