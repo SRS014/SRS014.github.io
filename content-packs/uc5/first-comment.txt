@@ -1,0 +1,2 @@
+Case study with every check and limit: https://srs014.github.io/case-studies/dataverse-access-control/
+Blog post on the inheritance setting and the removal test: https://srs014.github.io/writing/stop-assigning-dataverse-roles-to-people/

@@ -1,0 +1,8 @@
+roles ready
++ team SO Requesters
++ team SO Approvers
++ team SO Admins
+teams ready
+srs_contractvalue secured
+column security profiles ready
+{"requesterOwnOnly":false,"requesterContractValueHidden":true,"requesterCantReadOthers":true,"approverSeesBU":false,"approverSeesContractValue":true,"removedHasNoAccess":true}

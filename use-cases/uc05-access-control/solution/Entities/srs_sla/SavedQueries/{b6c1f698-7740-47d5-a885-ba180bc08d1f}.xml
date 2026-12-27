@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b6c1f698-7740-47d5-a885-ba180bc08d1f}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="srs_slanumber" select="1" icon="1" preview="1">
+        <row name="result" id="srs_slaid">
+          <cell name="srs_slanumber" width="150" />
+          <cell name="srs_serviceorder" width="150" />
+          <cell name="srs_startdate" width="150" />
+          <cell name="srs_enddate" width="150" />
+          <cell name="srs_status" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="srs_sla">
+          <attribute name="srs_slanumber" />
+          <attribute name="srs_serviceorder" />
+          <attribute name="srs_startdate" />
+          <attribute name="srs_enddate" />
+          <attribute name="srs_status" />
+          <attribute name="srs_slaid" />
+          <order attribute="srs_enddate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active SLAs" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

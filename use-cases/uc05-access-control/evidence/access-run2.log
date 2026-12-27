@@ -1,0 +1,4 @@
+roles ready
+teams ready
+column security profiles ready
+{"requesterOwnOnly":true,"requesterContractValueHidden":true,"requesterCantReadOthers":true,"approverSeesBU":true,"approverSeesContractValue":true,"removedHasNoAccess":true}

@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{765b4d83-d694-4381-b9db-d46aa4eb7fe1}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="false" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{0000012b-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" IsUserDefined="1" expanded="true" showlabel="false">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{0000012a-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Task" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000124-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="srs_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="srs_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000125-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Task type" languagecode="1033" />
+                        </labels>
+                        <control id="srs_tasktype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="srs_tasktype" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000126-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Outcome" languagecode="1033" />
+                        </labels>
+                        <control id="srs_outcome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="srs_outcome" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000127-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Service order" languagecode="1033" />
+                        </labels>
+                        <control id="srs_serviceorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="srs_serviceorder" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000128-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Termination request" languagecode="1033" />
+                        </labels>
+                        <control id="srs_terminationrequest" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="srs_terminationrequest" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000129-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Comment" languagecode="1033" />
+                        </labels>
+                        <control id="srs_comment" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="srs_comment" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

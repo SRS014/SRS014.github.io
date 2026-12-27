@@ -45,9 +45,13 @@ Needs admin rights in a tenant I own. If a second user can't get a free Power Ap
 - **Hook:** The safest access change is the one a Dataverse admin never has to make.
 - **Outline:** 1. From personas to privileges: the access matrix. 2. Entra group teams and the one inheritance setting that matters. 3. The test: remove a user from a group and watch access go.
 
+**Review fixes (PR #21, 26 Dec 2026):** each role now starts from the predefined App Opener role's privileges (roles made through the Web API don't get them) and is assigned to UC3's "Corvane Service Orders" app. The test deletes test orders from earlier runs, gives the requester's order a contract value as admin before checking that it's hidden, counts only a 403 privilege refusal as a refusal, checks the requester can read the app's site map, form and views, and always removes the test user from the three teams, even after an error. Run 3: 7 of 7 checks pass (`evidence/impersonation-test.json`, `evidence/access-run3.log`). `solution/` and `evidence/SRSServiceOrders.zip` are a fresh export after run 3.
+
 ## Sources
 
 - https://learn.microsoft.com/power-platform/architecture/reference-architectures/standardize-dataverse-access-control
 - https://learn.microsoft.com/power-platform/admin/manage-group-teams
 - https://learn.microsoft.com/power-platform/admin/security-roles-privileges
 - https://learn.microsoft.com/power-platform/admin/wp-security-cds
+- https://learn.microsoft.com/power-platform/admin/create-edit-security-role#minimum-privileges-for-common-tasks
+- https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-visibility-privileges

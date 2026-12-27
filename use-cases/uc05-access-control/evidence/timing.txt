@@ -1,0 +1,13 @@
+UC5 step 6: how long access took to go after removal
+
+Run 2 (26 Dec 2026, Web API impersonation of the test user, Consistency: Strong header):
+- Removed from the "SO Approvers" OWNER team, then listed service orders as the test user.
+- Result: 403, missing prvReadsrs_serviceorder. Checked 0.4 seconds after the removal call returned.
+
+Run 3 (26 Dec 2026, after the PR #21 review fixes, same method):
+- Result: 403, missing prvReadsrs_serviceorder. Checked 0.43 seconds after the removal call returned.
+  The test now counts only a 403 privilege refusal as a pass, not any error.
+
+Not tested: removal from an Entra security group. The groups weren't created (the cached Graph token has
+Group.Read.All only; creating groups needs Group.ReadWrite.All consent). Microsoft Learn says a group
+removal applies the next time the user authenticates. That claim is Microsoft's; I didn't measure it.

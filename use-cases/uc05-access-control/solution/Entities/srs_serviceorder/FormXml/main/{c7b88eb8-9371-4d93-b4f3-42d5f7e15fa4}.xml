@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c7b88eb8-9371-4d93-b4f3-42d5f7e15fa4}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="false" showImage="false" maxWidth="1920">
+      <tabs>
+        <tab verticallayout="true" id="{0000010f-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" IsUserDefined="1" expanded="true" showlabel="false">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{00000108-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Order" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000101-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Order number" languagecode="1033" />
+                        </labels>
+                        <control id="srs_ordernumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="srs_ordernumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000102-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="srs_title" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="srs_title" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000103-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Customer" languagecode="1033" />
+                        </labels>
+                        <control id="srs_customer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="srs_customer" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000104-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="srs_status" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="srs_status" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000105-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Contract value" languagecode="1033" />
+                        </labels>
+                        <control id="srs_contractvalue" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="srs_contractvalue" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000106-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Submitted on" languagecode="1033" />
+                        </labels>
+                        <control id="srs_submittedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="srs_submittedon" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{00000107-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="50%">
+              <sections>
+                <section showlabel="true" showbar="false" id="{0000010b-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="SLAs" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{00000109-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" rowspan="6" colspan="1" auto="false">
+                        <labels>
+                          <label description="SLAs" languagecode="1033" />
+                        </labels>
+                        <control id="slas" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{0000010a-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                          <parameters>
+                            <TargetEntityType>srs_sla</TargetEntityType>
+                            <RelationshipName>srs_serviceorder_sla_serviceorder</RelationshipName>
+                            <ViewId>{6566ed77-1f6c-4907-8164-be94112eae61}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RecordsPerPage>5</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" id="{0000010e-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" columns="1">
+                  <labels>
+                    <label description="Approval tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0000010c-3c3c-4a3a-8a3a-c0c0c0c0c0c0}" rowspan="6" colspan="1" auto="false">
+                        <labels>
+                          <label description="Approval tasks" languagecode="1033" />
+                        </labels>
+                        <control id="tasks" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{0000010d-3c3c-4a3a-8a3a-c0c0c0c0c0c0}">
+                          <parameters>
+                            <TargetEntityType>srs_approvaltask</TargetEntityType>
+                            <RelationshipName>srs_serviceorder_approvaltask_serviceorder</RelationshipName>
+                            <ViewId>{c1c2f9bb-1944-4df1-be30-884bcb3c878e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RecordsPerPage>5</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

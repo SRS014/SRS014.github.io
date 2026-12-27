@@ -10,7 +10,7 @@ A case study goes on the site only after its build is really run and checked. No
 | 2 | Discovery call and options memo: bill copy requests | Done | No build needed. Mock call not held | Pull request |
 | 3 | [Service orders, SLAs and terminations: data model](uc03-service-order-data-model/) | Done | Built 26 Dec in Northlift Trial (fresh trial blocked: tenant limit 1). Tables, data, hard query, audit, export pass. BPF failed (designer needs sign-in). App not opened | Draft PR |
 | 4 | [IT help desk agent in Bangla and English](uc04-it-helpdesk-agent/) | Done | Not run | — |
-| 5 | [Access control: Entra groups, teams, column security](uc05-access-control/) | Done | Not run (needs UC3) | — |
+| 5 | [Access control: Entra groups, teams, column security](uc05-access-control/) | Done | Built 26 Dec. 3 roles (with App Opener privileges, assigned to the app), column security, 7 of 7 impersonation checks pass after review fixes. Entra groups not created (needs Graph consent): owner teams as stand-ins | Draft PR |
 | 6 | [Where heavy logic lives](uc06-where-logic-lives/) | Done | Not run (needs UC3 env) | — |
 | 7 | [Short-lived environments: Git as the source of truth](uc07-git-alm/) | Done, workflows written | Not run (needs UC3–6 solution) | — |
 | 8 | [Code app, React web resource or custom page](uc08-code-app-screen/) | Done | Not run | — |

@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b5aebecf-983f-4d78-8f0e-27c541fcb1f5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="srs_name" select="1" icon="1" preview="1">
+        <row name="result" id="srs_approvaltaskid">
+          <cell name="srs_name" width="150" />
+          <cell name="srs_tasktype" width="150" />
+          <cell name="srs_outcome" width="150" />
+          <cell name="srs_serviceorder" width="150" />
+          <cell name="srs_terminationrequest" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="srs_approvaltask">
+          <attribute name="srs_name" />
+          <attribute name="srs_tasktype" />
+          <attribute name="srs_outcome" />
+          <attribute name="srs_serviceorder" />
+          <attribute name="srs_terminationrequest" />
+          <attribute name="srs_approvaltaskid" />
+          <order attribute="srs_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Approval tasks" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
