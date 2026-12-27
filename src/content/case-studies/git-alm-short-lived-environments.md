@@ -18,7 +18,7 @@ video:
   note: "Captured signed out of GitHub, so the pages look the way a visitor sees them. No Power Platform screens: the point of this one is that the work lives in the repo."
 coverImage: "/projects/git-alm-short-lived-environments/column-diff.png"
 coverAlt: "A GitHub comparison between two exports: one changed file, Entity.xml, with MaxLength 200 changed to 250 and Length 400 changed to 500."
-draft: true
+draft: false
 ---
 
 ## The problem

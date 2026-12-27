@@ -18,7 +18,7 @@ video:
   note: "The Power Fx version appears as screenshots below, not in the video."
 coverImage: "/projects/code-app-vs-custom-page/architecture.svg"
 coverAlt: "Diagram: one nested quote response and three possible hosts. A code app, built and tested, writes to Dataverse. A ParseJSON page, built in Preview. A React web resource, designed only."
-draft: true
+draft: false
 ---
 
 ## The problem

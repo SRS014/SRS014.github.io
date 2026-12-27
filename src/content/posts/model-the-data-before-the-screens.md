@@ -7,7 +7,7 @@ tags: ["Dataverse", "Data modeling", "Model-driven apps", "Architecture", "Solut
 coverImage: "/projects/service-orders-data-model/erd.svg"
 coverAlt: "ERD of the service order model: Account, Service order, SLA, Termination request and Approval task."
 featured: false
-draft: true
+draft: false
 ---
 
 Four tables and one status column each. That's the model I'd put where a workflow engine used to be.

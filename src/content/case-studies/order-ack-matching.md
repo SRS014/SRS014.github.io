@@ -18,7 +18,7 @@ video:
   note: "The prompt builder test itself is in a screenshot below."
 coverImage: "/projects/order-ack-matching/architecture.svg"
 coverAlt: "Diagram: an acknowledgment goes to an AI extraction step, then to fixed matching rules, which log 3 matches and 2 exceptions. Exceptions would go to a person in Teams."
-draft: true
+draft: false
 ---
 
 ## The problem

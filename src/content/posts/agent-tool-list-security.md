@@ -7,7 +7,7 @@ tags: ["Copilot Studio", "Dataverse", "MCP", "Security", "Agents", "Architecture
 coverImage: "/projects/agent-dataverse-mcp/architecture.svg"
 coverAlt: "Diagram: a Copilot Studio agent reaches Dataverse through the Dataverse MCP server with four of seventeen tools turned on."
 featured: false
-draft: true
+draft: false
 ---
 
 The day my agent could create records, its tool list became a security decision.

@@ -7,7 +7,7 @@ tags: ["Power Apps", "Code apps", "Power Fx", "TypeScript", "Architecture"]
 coverImage: "/projects/code-app-vs-custom-page/architecture.svg"
 coverAlt: "Diagram: one nested quote response and three possible hosts: a code app, a ParseJSON page and a React web resource."
 featured: false
-draft: true
+draft: false
 ---
 
 Power Fx is great until the JSON is four levels deep.

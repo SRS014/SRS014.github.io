@@ -7,7 +7,7 @@ tags: ["Dataverse", "Security", "Microsoft Entra ID", "Architecture", "Solution 
 coverImage: "/projects/dataverse-access-control/architecture.svg"
 coverAlt: "Entra groups map to Dataverse teams, which hold the security roles and column security."
 featured: false
-draft: true
+draft: false
 ---
 
 The safest access change is the one a Dataverse admin never has to make.

@@ -7,7 +7,7 @@ tags: ["Copilot Studio", "Agents", "Multilingual", "Testing", "Architecture"]
 coverImage: "/projects/it-helpdesk-agent-bangla-english/architecture.svg"
 coverAlt: "Diagram: an employee asks in English or Bangla; the agent answers from guides, opens or lists tickets, or hands off to a person."
 featured: false
-draft: true
+draft: false
 ---
 
 The most important part of my IT help agent was the list of things it refuses to do.

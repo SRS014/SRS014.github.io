@@ -12,7 +12,7 @@ outcomes:
   - { value: "0 of 3", label: "Entra security groups created. Needs a Graph permission my sign-in didn't have" }
 coverImage: "/projects/dataverse-access-control/requester-role.png"
 coverAlt: "The SRS SO Requester security role in the maker portal: User level on the four service order tables."
-draft: true
+draft: false
 ---
 
 ## The problem

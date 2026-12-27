@@ -7,7 +7,7 @@ tags: ["Power Apps", "Dataverse", "Power Fx", "Azure Functions", "Performance", 
 coverImage: "/projects/where-logic-lives/architecture.svg"
 coverAlt: "Diagram: a canvas app runs the same allocation three ways, in the app, through a Dataverse function, or through an Azure Function."
 featured: false
-draft: true
+draft: false
 ---
 
 I moved one `ForAll` out of a canvas app, and the screen stopped waiting.

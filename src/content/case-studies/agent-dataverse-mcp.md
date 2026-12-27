@@ -18,7 +18,7 @@ video:
   note: "Short because the agent never got to answer. The tool permission panel isn't in the video because it shows my email address; the screenshots below have it replaced."
 coverImage: "/projects/agent-dataverse-mcp/tool-permissions-1.png"
 coverAlt: "The Edit tool panel for the Dataverse MCP server in Copilot Studio: Allow all off, Read query and Create record on, table and record changes off."
-draft: true
+draft: false
 ---
 
 ## The problem

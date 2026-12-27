@@ -18,7 +18,7 @@ video:
   note: "There's no agent chat in the video because the agent couldn't be created."
 coverImage: "/projects/it-helpdesk-agent-bangla-english/architecture.svg"
 coverAlt: "Diagram: an employee asks in English or Bangla; the agent answers from five guides, opens or lists tickets in Dataverse, or hands off to a person."
-draft: true
+draft: false
 ---
 
 ## The problem

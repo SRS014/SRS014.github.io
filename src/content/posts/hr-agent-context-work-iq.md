@@ -7,7 +7,7 @@ tags: ["Copilot Studio", "Work IQ", "Dataverse", "Agents", "Architecture"]
 coverImage: "/projects/hr-agent-work-iq-dataverse/architecture.svg"
 coverAlt: "Diagram: policy questions to SharePoint, case and balance questions to Dataverse, mail and meeting questions to Work IQ."
 featured: false
-draft: true
+draft: false
 ---
 
 Most HR questions don't need your inbox. Some do. That's the whole design.

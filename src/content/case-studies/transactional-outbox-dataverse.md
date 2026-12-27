@@ -18,7 +18,7 @@ video:
   note: "The refused save itself is in a screenshot below."
 coverImage: "/projects/transactional-outbox-dataverse/architecture.svg"
 coverAlt: "Diagram: a contact update and an outbox row are written in one Dataverse transaction. A publisher sends Pending rows to a queue, and a consumer skips duplicate message IDs."
-draft: true
+draft: false
 ---
 
 ## The problem

@@ -7,7 +7,7 @@ tags: ["AI Builder", "Prompts", "Dataverse", "Procurement", "Architecture"]
 coverImage: "/projects/order-ack-matching/architecture.svg"
 coverAlt: "Diagram: an acknowledgment goes to AI extraction, then fixed rules decide match or exception."
 featured: false
-draft: true
+draft: false
 ---
 
 My multi-agent design got simpler when I took the decision away from the agent.

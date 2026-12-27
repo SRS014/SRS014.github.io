@@ -7,7 +7,7 @@ tags: ["ALM", "GitHub Actions", "Dataverse", "Power Platform CLI", "Solutions", 
 coverImage: "/projects/git-alm-short-lived-environments/architecture.svg"
 coverAlt: "Diagram: a 30-day trial environment exports to a GitHub repo, a pull request is reviewed, and a workflow packs a managed solution for a target."
 featured: false
-draft: true
+draft: false
 ---
 
 If your environment disappeared tomorrow, could you rebuild it from Git?

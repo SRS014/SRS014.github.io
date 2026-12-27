@@ -7,7 +7,7 @@ tags: ["Dataverse", "Plug-ins", "Integration", "Outbox pattern", "Architecture"]
 coverImage: "/projects/transactional-outbox-dataverse/architecture.svg"
 coverAlt: "Diagram: a contact update and an outbox row are written in one Dataverse transaction, then a publisher and an idempotent consumer deliver the message."
 featured: false
-draft: true
+draft: false
 ---
 
 Saving the record and sending the message are two steps. Most integration bugs I've seen live in the gap between them.

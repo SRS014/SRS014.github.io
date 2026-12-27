@@ -18,7 +18,7 @@ video:
   note: "The Azure Function isn't in the video. It ran on my laptop and was called from a script, so there's no app screen for it."
 coverImage: "/projects/where-logic-lives/canvas-function-result.png"
 coverAlt: "The Tasklane Allocation canvas app after a run: two buttons and the label 'Dataverse function: 11,721 ms'."
-draft: true
+draft: false
 ---
 
 ## The problem

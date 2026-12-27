@@ -18,7 +18,7 @@ video:
   note: "No running-app screens are shown. The model-driven app asked for a password I couldn't enter, so every capture is from the maker portal."
 coverImage: "/projects/service-orders-data-model/hard-query-view.png"
 coverAlt: "The view designer showing the SLAs ending this month for my orders view, with two rows: SLA-1000 and SLA-1002."
-draft: true
+draft: false
 ---
 
 ## The problem

@@ -18,7 +18,7 @@ video:
   note: "There's no agent chat in the video because the agent couldn't be created."
 coverImage: "/projects/hr-agent-work-iq-dataverse/architecture.svg"
 coverAlt: "Diagram: an HR agent sends policy questions to SharePoint, case and balance questions to Dataverse, and mail and meeting questions to Work IQ, which is designed only."
-draft: true
+draft: false
 ---
 
 ## The problem
