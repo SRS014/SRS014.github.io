@@ -1,6 +1,6 @@
 ---
 title: "An agent that can act on Dataverse: the MCP server and a four-tool list"
-summary: "A personal reference build: a Copilot Studio agent reaching service orders through the Dataverse MCP server, trimmed to 4 of 17 tools. Built and secured, but it never answered: the environment had no Copilot Credits."
+summary: "A reference build: a Copilot Studio agent reaching service orders through the Dataverse MCP server, trimmed to 4 of 17 tools. It never answered: its harness needs Copilot Credits even to test, and there were none."
 pubDate: 2026-12-26
 kind: personal
 company: "Corvane Facilities (fictional, sample data only)"
@@ -9,7 +9,7 @@ tools: ["Copilot Studio", "Dataverse MCP server", "Dataverse", "Dataverse Web AP
 outcomes:
   - { value: "4 of 17", label: "Dataverse MCP tools left on: read, describe, search and create. No update, delete or schema tools" }
   - { value: "3 of 3", label: "row security checks passed for a requester, run as Web API calls in place of the agent" }
-  - { value: "0", label: "Copilot Credits in the environment, so the agent was built but never answered a question" }
+  - { value: "0", label: "Copilot Credits in the environment. The agent is on the Copilot harness, which needs credits even in the test chat, so it never answered a question" }
 video:
   src: "/projects/agent-dataverse-mcp/agent-dataverse-mcp-demo.mp4"
   poster: "/projects/agent-dataverse-mcp/agent-dataverse-mcp-demo-poster.jpg"
@@ -41,7 +41,7 @@ The first question only reads. The second one writes a record. Once an agent can
 
 - **An agent, Corvane Service Desk,** in Copilot Studio's new authoring experience, which builds on the **Microsoft Copilot harness**. I'd planned the standard harness and only noticed afterwards: the agent has Skills and Memory settings, which Learn lists as Copilot harness features, and its exported configuration names a Copilot recognizer. Its instructions name the three tables and the columns to use, tell it to answer only from the tools, and forbid updates, deletes and table changes.
 - **One tool: the Dataverse MCP server.** It's in Copilot Studio's MCP catalogue. Adding it created a Dataverse connection. Authentication is set to the end user, so the tool runs as whoever is chatting.
-- **A trimmed tool list.** The server offers 17 tools. I left four on: `read_query`, `describe`, `search` (which searches table definitions) and `create_record`. The other 13, including update, delete, the table tools, custom API calls and file transfer, are off.
+- **A trimmed tool list.** The tool panel offered 17 tools. That isn't the same as Learn's list, which names 16, including `search_data`. The panel also had skill tools Learn doesn't mention. I left four on: `read_query`, `describe`, `search` (which searches table definitions) and `create_record`. The other 13, including update, delete, the table tools, custom API calls and file transfer, are off.
 - **Defaults removed.** A new agent starts with the Work IQ tool and a "Search all websites" knowledge source. Neither belongs here.
 - **The agent in its own solution,** exported and unpacked into the repo.
 
@@ -89,14 +89,14 @@ Northlift Trial environment, 26 December 2026. Details and raw output are in the
 | # | Step | Result |
 | --- | --- | --- |
 | 1 | Agent with the MCP server; trim the tools | **Pass on the second try.** The first trim showed "Your agent has been saved", but after a reload all 17 tools were on again. The second held. |
-| 2 | Ask the three questions as me | **Not run: paid.** Every message got the reply below. |
-| 3 | Same questions with Dataverse knowledge only | **Not run: paid.** Same block. |
+| 2 | Ask the three questions as me | **Not run.** Every message got the reply below. The Copilot harness needs credits even to test, and there were none. |
+| 3 | Same questions with Dataverse knowledge only | **Not run.** Same block. |
 | 4 | Security test as the requester | **Agent test not run.** A stand-in **passed** (below). |
 | 5 | An external MCP client (Claude Code) | **Not run: paid.** |
 
 ![Preview with two questions. Both got "This agent can't respond because its environment is out of Copilot Credits."](/projects/agent-dataverse-mcp/out-of-credits.png)
 
-**Why it never answered.** The Copilot Studio licensing page showed 0 Copilot Credits purchased, 0 assigned, and no billing plan. Learn says that when an environment has no credits, makers "can't ... preview and test agents". Getting credits means buying them or linking an Azure subscription for pay-as-you-go. I didn't spend money, so steps 2, 3 and 5 didn't run.
+**Why it never answered.** The Copilot Studio licensing page showed 0 Copilot Credits purchased, 0 assigned, and no billing plan. The agent is on the Microsoft Copilot harness, and Learn's [enforcement page for that harness](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/enforcement-policy-credits) says that with no credits, makers "can't ... preview and test agents". Learn's [billing overview](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview) says the Copilot harness "charges credits from the moment you start building", while on the standard harness "billing starts after publishing". So the standard harness agent I'd planned might have answered in the test chat for free. I didn't rebuild it to find out. Getting credits means buying them or linking an Azure subscription for pay-as-you-go. I didn't spend money, so steps 2 and 3 didn't run. Step 5 needs billing set up too, so it didn't either.
 
 **The stand-in for step 4.** The MCP server's security comes from Dataverse, so I asked the same three things directly through the Web API, impersonating the test user while they were in the Requesters team only:
 
@@ -108,7 +108,7 @@ Northlift Trial environment, 26 December 2026. Details and raw output are in the
 
 This shows what the agent should get back for that user. It doesn't show that the agent got it. Team membership was put back afterwards.
 
-**The trim that didn't stick.** I found it by reloading the page and checking, not by trusting the save message. My first export, taken before the second trim, has no `allowedTools` at all, so all 17 tools would have shipped.
+**The trim that didn't stick.** I found it by reloading the page and checking, not by trusting the save message. My first export, taken before the second trim, had no `allowedTools` at all, so all 17 tools would have shipped. I didn't keep that export, so this rests on my build notes.
 
 ## What it should be worth
 
@@ -120,21 +120,21 @@ Expected, not measured:
 
 ## Limits
 
-- **The agent never answered a question.** Everything about its answers is design, not test.
-- **The security test ran without the agent.** It checks Dataverse, which Learn says the MCP server relies on. A real test needs the requester signed in to the test chat, with credits.
+- **The agent never answered a question.** Everything about its answers is design, not test. The harness choice is the likely reason the test chat was blocked, and I haven't checked whether a standard harness agent would answer.
+- **The security test ran without the agent.** It checks Dataverse, which Learn says the MCP server relies on. It also tests only the refusal. The design's other half, that a create on an SLA the requester can see succeeds, wasn't tested: this requester has no SLAs. A real test needs the requester signed in to the test chat.
 - **The knowledge-only comparison wasn't built.**
 - **The first tool trim didn't save,** with no error. I don't know why. The second, with a longer wait before saving, did.
 - **`search_data` wasn't offered.** Learn says it only appears when Dataverse search is on. It isn't here.
-- **It's on the Microsoft Copilot harness, not the standard harness I planned.** The new experience creates Copilot harness agents unless you open the classic experience first. Learn says Copilot harness agents use usage-based Copilot Credits and that, for simple work, it "may introduce unnecessary reasoning, latency, and Copilot Credit consumption". For three short questions, the standard harness is the better fit.
+- **It's on the Microsoft Copilot harness, not the standard harness I planned.** The new experience creates Copilot harness agents unless you open the classic experience first. Learn says Copilot harness agents use usage-based Copilot Credits and that, for simple work, it "may introduce unnecessary reasoning, latency, and Copilot Credit consumption". For three short questions, the standard harness is the better fit. It's probably also why the test chat was blocked (see above).
 - **The agent was made outside a solution,** so its names use the default publisher prefix. I added it to a solution afterwards.
-- **The tool list might change.** Learn notes that the server's tools were renamed once already, and that allow-lists by name need reviewing when that happens.
+- **The tool list might change.** Learn notes that the server's tools were renamed once already, and that allow-lists by name need reviewing when that happens. The panel's list already differs from Learn's.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
 
 ## What I'd improve
 
-- Get credits, run the three questions as me and as the requester, and record the tool calls in debug mode.
+- Rebuild it on the standard harness from the classic experience, inside the solution from the start, so it uses the `srs` prefix and moves with the tables. Then try the three questions in the test chat, which Learn suggests doesn't need credits on that harness, and record the tool calls in debug mode.
+- Run the security test with the requester signed in to the test chat, including a create on an SLA they can see.
 - Build the knowledge-only agent and ask it the same three questions.
-- Rebuild it on the standard harness from the classic experience, inside the solution from the start, so it uses the `srs` prefix and moves with the tables.
 - Add a check to the export pull request that fails if `allowedTools` is missing or grows.
 
 ## Tools used
