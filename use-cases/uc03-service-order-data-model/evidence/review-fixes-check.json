@@ -1,0 +1,90 @@
+{
+  "ranAt": "2026-12-26T03:34:25.401Z",
+  "slaStatusOptions": [
+    {
+      "value": 105770000,
+      "label": "Active"
+    },
+    {
+      "value": 105770002,
+      "label": "Expired"
+    },
+    {
+      "value": 105770003,
+      "label": "Terminated"
+    }
+  ],
+  "deleteRules": {
+    "srs_account_serviceorder_customer": "Restrict",
+    "srs_serviceorder_sla_serviceorder": "Restrict",
+    "srs_sla_terminationrequest_sla": "Restrict",
+    "srs_serviceorder_approvaltask_serviceorder": "Restrict",
+    "srs_terminationrequest_approvaltask_terminationrequest": "Restrict"
+  },
+  "appViews": {
+    "app": "Corvane Service Orders",
+    "viewsListedInApp": 10,
+    "srs_serviceorder": [
+      {
+        "view": "Active Service orders",
+        "inApp": true
+      },
+      {
+        "view": "Inactive Service orders",
+        "inApp": true
+      }
+    ],
+    "srs_sla": [
+      {
+        "view": "SLAs ending this month for my orders",
+        "inApp": true
+      },
+      {
+        "view": "Expiring SLAs (next 30 days)",
+        "inApp": true
+      },
+      {
+        "view": "Inactive SLAs",
+        "inApp": true
+      },
+      {
+        "view": "Active SLAs",
+        "inApp": true
+      }
+    ],
+    "srs_terminationrequest": [
+      {
+        "view": "Active Termination requests",
+        "inApp": true
+      },
+      {
+        "view": "Inactive Termination requests",
+        "inApp": true
+      }
+    ],
+    "srs_approvaltask": [
+      {
+        "view": "Active Approval tasks",
+        "inApp": true
+      },
+      {
+        "view": "Inactive Approval tasks",
+        "inApp": true
+      }
+    ]
+  },
+  "restrictTest": [
+    {
+      "attempt": "delete SLA that has a termination request",
+      "deleted": false,
+      "error": "The object you tried to delete is associated with another object and cannot be deleted."
+    },
+    {
+      "attempt": "delete termination request that has an approval task",
+      "deleted": false,
+      "error": "The object you tried to delete is associated with another object and cannot be deleted."
+    }
+  ],
+  "cleanup": "Temporary SLA, termination request and task deleted afterwards, child first.",
+  "pass": true
+}

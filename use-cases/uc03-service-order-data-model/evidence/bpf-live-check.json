@@ -1,0 +1,11 @@
+{
+  "ranAt": "2026-12-26T03:20:00Z",
+  "note": "Read-only check of the draft business process flow, made during the PR #20 review. Time is approximate (the check printed no timestamp).",
+  "process": "Service order approval (srs_serviceorderapproval)",
+  "statecode": 0,
+  "state": "Draft (not activated)",
+  "stageCompositeCount": 4,
+  "stageLabels": ["Draft", "Submitted", "Approved", "Active"],
+  "fieldsOnStages": "None. Attempt 2 cloned the designer's stage block without a field binding.",
+  "whatThisCorrects": "bpf-result.md first said the draft kept its single default stage. bpf.log shows the stage write saved ('draft updated with 4 stages') and only the activation call was rejected."
+}

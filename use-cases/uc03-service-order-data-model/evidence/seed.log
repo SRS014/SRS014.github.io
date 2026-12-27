@@ -1,0 +1,4 @@
++ role SRS SO Field Team (UC3 sample owner)
++ team Corvane Field Team
+metadata check: 0 missing column(s)
+row counts PASS: { accounts: 3, serviceOrders: 5, slas: 8, terminations: 2, tasks: 6 }

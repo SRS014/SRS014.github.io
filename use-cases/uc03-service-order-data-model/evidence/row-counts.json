@@ -1,0 +1,85 @@
+{
+  "seededAt": "2026-12-25T20:22:15.768Z",
+  "buildDate": "2026-12-26",
+  "expected": {
+    "accounts": 3,
+    "serviceOrders": 5,
+    "slas": 8,
+    "terminations": 2,
+    "tasks": 6
+  },
+  "counts": {
+    "accounts": 3,
+    "serviceOrders": 5,
+    "slas": 8,
+    "terminations": 2,
+    "tasks": 6
+  },
+  "pass": true,
+  "offsetAdjustments": {
+    "SO1:0": {
+      "endOffset": 4
+    },
+    "termination:SO1 first SLA": {
+      "requestedEndOffset": 4
+    }
+  },
+  "slas": [
+    {
+      "order": "SO1",
+      "index": 0,
+      "start": "2025-07-14",
+      "end": "2026-12-30",
+      "adjusted": true
+    },
+    {
+      "order": "SO1",
+      "index": 1,
+      "start": "2026-06-09",
+      "end": "2027-12-01",
+      "adjusted": false
+    },
+    {
+      "order": "SO2",
+      "index": 0,
+      "start": "2025-07-09",
+      "end": "2026-12-31",
+      "adjusted": false
+    },
+    {
+      "order": "SO2",
+      "index": 1,
+      "start": "2026-09-17",
+      "end": "2028-03-10",
+      "adjusted": false
+    },
+    {
+      "order": "SO3",
+      "index": 0,
+      "start": "2026-12-26",
+      "end": "2028-06-26",
+      "adjusted": false
+    },
+    {
+      "order": "SO4",
+      "index": 0,
+      "start": "2025-07-04",
+      "end": "2026-12-29",
+      "adjusted": false
+    },
+    {
+      "order": "SO5",
+      "index": 0,
+      "start": "2025-05-05",
+      "end": "2026-10-27",
+      "adjusted": false
+    },
+    {
+      "order": "SO5",
+      "index": 1,
+      "start": "2026-10-27",
+      "end": "2028-04-19",
+      "adjusted": false
+    }
+  ]
+}

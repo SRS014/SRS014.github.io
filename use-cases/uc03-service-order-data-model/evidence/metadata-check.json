@@ -1,0 +1,124 @@
+{
+  "checkedAt": "2026-12-25T20:22:06.297Z",
+  "missing": 0,
+  "tables": {
+    "srs_serviceorder": [
+      {
+        "column": "srs_ordernumber",
+        "type": "Autonumber",
+        "present": true
+      },
+      {
+        "column": "srs_title",
+        "type": "String",
+        "present": true
+      },
+      {
+        "column": "srs_customer",
+        "type": "Lookup",
+        "present": true
+      },
+      {
+        "column": "srs_status",
+        "type": "Choice",
+        "present": true
+      },
+      {
+        "column": "srs_contractvalue",
+        "type": "Currency",
+        "present": true
+      },
+      {
+        "column": "srs_submittedon",
+        "type": "DateOnly",
+        "present": true
+      }
+    ],
+    "srs_sla": [
+      {
+        "column": "srs_slanumber",
+        "type": "Autonumber",
+        "present": true
+      },
+      {
+        "column": "srs_serviceorder",
+        "type": "Lookup",
+        "present": true
+      },
+      {
+        "column": "srs_startdate",
+        "type": "DateOnly",
+        "present": true
+      },
+      {
+        "column": "srs_enddate",
+        "type": "DateOnly",
+        "present": true
+      },
+      {
+        "column": "srs_status",
+        "type": "Choice",
+        "present": true
+      }
+    ],
+    "srs_terminationrequest": [
+      {
+        "column": "srs_name",
+        "type": "String",
+        "present": true
+      },
+      {
+        "column": "srs_sla",
+        "type": "Lookup",
+        "present": true
+      },
+      {
+        "column": "srs_reason",
+        "type": "Memo",
+        "present": true
+      },
+      {
+        "column": "srs_requestedend",
+        "type": "DateOnly",
+        "present": true
+      },
+      {
+        "column": "srs_status",
+        "type": "Choice",
+        "present": true
+      }
+    ],
+    "srs_approvaltask": [
+      {
+        "column": "srs_name",
+        "type": "String",
+        "present": true
+      },
+      {
+        "column": "srs_serviceorder",
+        "type": "Lookup",
+        "present": true
+      },
+      {
+        "column": "srs_terminationrequest",
+        "type": "Lookup",
+        "present": true
+      },
+      {
+        "column": "srs_tasktype",
+        "type": "Choice",
+        "present": true
+      },
+      {
+        "column": "srs_outcome",
+        "type": "Choice",
+        "present": true
+      },
+      {
+        "column": "srs_comment",
+        "type": "Memo",
+        "present": true
+      }
+    ]
+  }
+}

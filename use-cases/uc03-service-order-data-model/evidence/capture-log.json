@@ -1,0 +1,54 @@
+[
+  {
+    "name": "01-solution",
+    "status": "captured",
+    "start": 0,
+    "end": 30.81,
+    "title": "Power Apps | Solutions - SRS Service Orders"
+  },
+  {
+    "name": "02-sla-columns",
+    "status": "captured",
+    "start": 30.812,
+    "end": 51.246,
+    "title": "Power Apps | Solutions - SRS Service Orders | Tables - SLA | Columns"
+  },
+  {
+    "name": "03-sla-relationships",
+    "status": "captured",
+    "start": 51.248,
+    "end": 71.607,
+    "title": "Power Apps | Solutions - SRS Service Orders | Tables - SLA | Relationships"
+  },
+  {
+    "name": "04-sla-views",
+    "status": "captured",
+    "start": 71.609,
+    "end": 92.088,
+    "title": "Power Apps | Solutions - SRS Service Orders | Tables - SLA | Views"
+  },
+  {
+    "name": "05-hard-query-view",
+    "status": "captured",
+    "start": 92.09,
+    "end": 150.577,
+    "title": "SLAs ending this month for my orders"
+  },
+  {
+    "name": "06-expiring-view",
+    "status": "captured",
+    "start": 150.579,
+    "end": 205.549,
+    "title": "Expiring SLAs (next 30 days)"
+  },
+  {
+    "name": "07-order-form",
+    "status": "captured",
+    "start": 205.551,
+    "end": 260.486,
+    "title": "Information Form"
+  },
+  {
+    "video": "C:\\Users\\hp\\AppData\\Local\\Temp\\claude\\s\\650223147125\\scratchpad\\uc3cap\\_video\\page@8bbeb07e9cb7dacfde0be2e55006c2a4.webm"
+  }
+]

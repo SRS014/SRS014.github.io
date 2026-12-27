@@ -30,7 +30,7 @@ erDiagram
     string srs_slanumber "autonumber SLA-####"
     date srs_startdate
     date srs_enddate "default start + 18 months"
-    choice srs_status "Active, Expiring, Expired, Terminated"
+    choice srs_status "Active, Expired, Terminated"
   }
   TERMINATION_REQUEST {
     string srs_reason
@@ -62,6 +62,10 @@ Machine-readable spec: [schema.json](schema.json). **Choice vs lookup vs table:*
 | 8 | Export solution, unpack to `solution/` | 0.25 | Files committed |
 
 Business process flows can't be created in a Developer Plan environment, so use a trial. Check whether auditing works in a trial and record the answer.
+
+**Script run order:** `provision.mjs`, `seed.mjs`, `mda.mjs`, `query-and-views.mjs`, then `bpf.mjs` (only on a fresh draft from the designer). `query-and-views.mjs` must run after `mda.mjs`, because it adds its two views to the app. An app that lists views for a table shows users only those views.
+
+**Review fixes (PR #20, 26 Dec 2026):** the SLA status choice no longer has a stored "Expiring" value (it is a view filter), both SLA views show active SLAs only, all five relationships restrict delete, the app lists every public view, the audit check polls and keeps every read, and seed dates fit the month on any build date. Live checks: `evidence/review-fixes-check.json`, `evidence/audit-check.json`, `evidence/bpf-live-check.json`. `solution/` was refreshed from a new export, keeping only UC3's changes: the solution now also holds UC5's roles and field security profiles, which belong to UC5. `evidence/SRSServiceOrders.zip` is still the original export from the build run.
 
 **Evidence:** `erd.svg`, `bpf.png`, `query-result.json`, `app-order-form.png`.
 

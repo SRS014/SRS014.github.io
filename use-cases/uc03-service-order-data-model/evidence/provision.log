@@ -1,0 +1,26 @@
+Connected to https://<trial-env>.crm.dynamics.com
++ publisher srs
++ solution SRSServiceOrders
++ table srs_serviceorder
+  + srs_serviceorder.srs_title
+  + srs_serviceorder.srs_status
+  + srs_serviceorder.srs_contractvalue
+  + srs_serviceorder.srs_submittedon
++ table srs_sla
+  + srs_sla.srs_startdate
+  + srs_sla.srs_enddate
+  + srs_sla.srs_status
++ table srs_terminationrequest
+  + srs_terminationrequest.srs_reason
+  + srs_terminationrequest.srs_requestedend
+  + srs_terminationrequest.srs_status
++ table srs_approvaltask
+  + srs_approvaltask.srs_tasktype
+  + srs_approvaltask.srs_outcome
+  + srs_approvaltask.srs_comment
++ relationship srs_account_serviceorder_customer (delete: Restrict)
++ relationship srs_serviceorder_sla_serviceorder (delete: Restrict)
++ relationship srs_sla_terminationrequest_sla (delete: RemoveLink)
++ relationship srs_serviceorder_approvaltask_serviceorder (delete: RemoveLink)
++ relationship srs_terminationrequest_approvaltask_terminationrequest (delete: RemoveLink)
+Published.

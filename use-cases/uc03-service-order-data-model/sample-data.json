@@ -52,7 +52,8 @@
       "order": "SO1",
       "startOffset": -530,
       "endOffset": 10,
-      "status": "Active"
+      "status": "Active",
+      "endsThisMonth": true
     },
     {
       "order": "SO1",
@@ -64,7 +65,8 @@
       "order": "SO2",
       "startOffset": -535,
       "endOffset": 5,
-      "status": "Active"
+      "status": "Active",
+      "endsThisMonth": true
     },
     {
       "order": "SO2",
@@ -83,7 +85,8 @@
       "startOffset": -540,
       "endOffset": 3,
       "status": "Active",
-      "note": "ends this month but not mine: must NOT appear in the query"
+      "note": "ends this month but not mine: must NOT appear in the query",
+      "endsThisMonth": true
     },
     {
       "order": "SO5",
@@ -109,7 +112,8 @@
       "sla": "SO1 first SLA",
       "reason": "Replaced by new SLA",
       "requestedEndOffset": 10,
-      "status": "Requested"
+      "status": "Requested",
+      "endsThisMonth": true
     }
   ],
   "tasks": [
@@ -144,5 +148,5 @@
       "outcome": "Pending"
     }
   ],
-  "expectedHardQuery": "SLAs ending this month for orders I own: SO1 first SLA and SO2 first SLA (2 rows), if the build date leaves at least 10 days in the month; otherwise adjust offsets and record it."
+  "expectedHardQuery": "SLAs ending this month for orders I own: SO1 first SLA and SO2 first SLA (2 rows). Rows marked endsThisMonth must end in the build month: seed.mjs moves their offset to the last day of the month when the sample offset would fall in the next month, and records each move in row-counts.json."
 }

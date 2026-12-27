@@ -1,0 +1,11 @@
+draft updated with 4 stages
+file:///D:/Master/02-Career/Portfolio/use-cases/tools/dataverse.mjs:95
+      throw new Error(`${method} ${path.slice(0, 120)} failed (${res.status}): ${message}`);
+            ^
+
+Error: PATCH workflows(95756b03-a400-f211-a2d0-6045bd002a84) failed (400): Attribute - datafieldname of ControlStep cannot be null or empty
+    at api (file:///D:/Master/02-Career/Portfolio/use-cases/tools/dataverse.mjs:95:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///D:/Master/02-Career/Portfolio/use-cases/uc03-service-order-data-model/build/bpf.mjs:57:3
+
+Node.js v24.21.0
