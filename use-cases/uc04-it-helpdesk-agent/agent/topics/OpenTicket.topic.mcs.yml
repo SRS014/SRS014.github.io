@@ -3,6 +3,8 @@
 # Writes one srs_ticket row through the Dataverse connector, running as the employee
 # (Invoker), so the row's owner is the employee. Choice values come from provision.mjs
 # (option value prefix 10577).
+# Untested risk: the urgency synonyms overlap. "urgent" (High) sits inside "not urgent"
+# (Low), and the Bangla words overlap the same way. Q9 and Q13 in the test set check it.
 kind: AdaptiveDialog
 modelDescription: Opens a new IT ticket for the signed-in employee. Use when the employee asks to open, raise or log a ticket, or accepts an offer to open one.
 beginDialog:

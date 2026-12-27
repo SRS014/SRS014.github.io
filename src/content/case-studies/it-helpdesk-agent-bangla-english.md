@@ -84,15 +84,15 @@ Northlift Trial environment, 26 December 2026. Details and raw output are in the
 | 1 | Scope and the five guides | **Pass** |
 | 2 | Agent on the standard harness, guides as knowledge | **Not run: blocked by the licence.** Both routes Learn describes failed (below) |
 | 3 | Ticket table and the two topics | **Table: pass. Topics: written, not imported.** Agent test not run; a stand-in passed (below) |
-| 4 | Run the 15 questions | **Not run.** No agent, and the environment has no Copilot Credits |
+| 4 | Run the 15 questions | **Not run.** No agent |
 | 5 | Rerun with a Claude model | **Not run.** No agent |
 | 6 | Export the solution | **Pass.** Table only |
 
 ![Copilot Studio's "Explore what else is possible with agents" page. The Agent (Standard) tile is greyed out: "This build option isn't included in your current license."](/projects/it-helpdesk-agent-bangla-english/standard-agent-licence.png)
 
-**Why there's no agent.** Learn gives two ways to build a standard-harness agent. The first is *Explore what else is possible with agents* on the home page. There, the Standard agent tile was greyed out: "This build option isn't included in your current license." The second is *Open classic experience* from the side bar. It opened a Teams agent dialog saying "Your trial has expired", with the Continue button disabled. Extending a trial is the account owner's decision, so I stopped there. I didn't build it on the Microsoft Copilot harness instead. That's the option I'd rejected, and the environment couldn't run chats anyway.
+**Why there's no agent.** Learn gives two ways to build a standard-harness agent. The first is *Explore what else is possible with agents* on the home page. There, the Standard agent tile was greyed out: "This build option isn't included in your current license." The second is *Open classic experience* from the side bar. It opened a Teams agent dialog saying "Your trial has expired", with the Continue button disabled. Extending a trial is the account owner's decision, so I stopped there. I didn't build it on the Microsoft Copilot harness instead. That's the option I'd rejected, and on that harness the environment couldn't run chats anyway: [UC9](/case-studies/agent-dataverse-mcp/) hit that wall.
 
-**The stand-in for step 3.** The pass check was "Q9 creates a row; Q10 lists it". Without the agent, I wrote the rows the *Open a ticket* topic would write for Q9 (English) and Q13 (Bangla), through the Web API as me. Then I ran the *Check my tickets* query, copied from the topic file:
+**The stand-in for step 3.** The pass check was "Q9 creates a row; Q10 lists it". Without the agent, I wrote rows for Q9 (English) and Q13 (Bangla) with the category, urgency and status the *Open a ticket* topic would set, through the Web API as me. They aren't byte for byte what the topic writes: the topic copies the description into the title, and I gave each row a shorter title. Then I ran the *Check my tickets* query, copied from the topic file:
 
 | Check | Result |
 | --- | --- |
@@ -117,9 +117,10 @@ Expected, not measured. The volumes are my assumptions, and the arithmetic is mi
 
 - **The agent doesn't exist.** The instructions and topics are YAML files that haven't been imported or validated. Copilot Studio's validator needs a signed-in workspace.
 - **None of the 15 questions ran,** so there are no answer-quality scores in either language.
-- **Bangla isn't on Copilot Studio's supported language list** for generative answers, orchestration or user input. Learn says other languages "might be inconsistent". The agent's primary language has to be English, and Bangla can't be added as a secondary language.
+- **Bangla isn't on Copilot Studio's supported language list** for generative answers, orchestration or user input. Learn says other languages "might be inconsistent". The agent's primary language has to be English. Learn's [multilingual page](https://learn.microsoft.com/microsoft-copilot-studio/multilingual) points to the same list for secondary languages, so I don't expect Bangla to be offered as one. I couldn't check: there's no agent to open the settings of.
 - **The stand-in ran as me, not as an employee.** I didn't check that the owner-only query hides one employee's tickets from another.
-- **The topic YAML uses Dataverse connector operation names I couldn't check here.** The Power Automate tools needed the Azure CLI, which isn't installed.
+- **The topic YAML uses Dataverse connector operation names I couldn't check here.** The Power Automate tools need a signed-in Azure CLI. It's installed now, but signing in needs the account owner.
+- **The urgency words overlap.** In *Open a ticket*, "urgent" is a synonym for High, and it also sits inside "not urgent", a synonym for Low. The Bangla words overlap the same way. Q9 ("Not urgent") could be read as High. Nothing has tested which match wins; Q9 and Q13 in the test set will show it.
 - **No hand-off is wired up.** The design says "a person"; a real one needs Teams or a live-chat connection.
 - Built and run with Claude Code from my design. I reviewed the plan and the results.
 
