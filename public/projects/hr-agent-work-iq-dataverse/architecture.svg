@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+  <title id="t">One source per HR question type</title>
+  <desc id="d">An employee asks an HR question. A Copilot Studio agent on the standard harness routes it by type. Policy questions go to three policy files in SharePoint, used as knowledge. My case questions go to the srs_hrcase table and my balance questions to the srs_leavebalance table, both through the Dataverse MCP server running as the employee, so row security limits them to the employee's own rows. My context questions, about the employee's own mail and meetings, would go to Work IQ on the Microsoft Copilot harness, billed by usage; that part is designed only. The agent box is dashed because the licence didn't allow a standard-harness agent.</desc>
+  <rect width="1200" height="660" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0B5F7E">Most HR questions don't need your inbox</text>
+  <text x="40" y="82" font-size="16" fill="#444">Meridian Manufacturing (fictional). One source per question type.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B5F7E"/></marker></defs>
+
+  <rect x="40" y="260" width="170" height="110" rx="12" fill="#742774"/>
+  <text x="125" y="305" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Employee</text>
+  <text x="125" y="332" text-anchor="middle" fill="#fff" font-size="13">Teams or Copilot,</text>
+  <text x="125" y="352" text-anchor="middle" fill="#fff" font-size="13">signed in with Entra ID</text>
+
+  <rect x="270" y="220" width="250" height="190" rx="12" fill="#fff" stroke="#0B5F7E" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="395" y="258" text-anchor="middle" fill="#0B5F7E" font-size="17" font-weight="700">HR agent</text>
+  <text x="395" y="282" text-anchor="middle" fill="#0B5F7E" font-size="14">Copilot Studio, standard harness</text>
+  <text x="290" y="318" fill="#444" font-size="13">picks one source per question</text>
+  <text x="290" y="340" fill="#444" font-size="13">reads balances, never works them out</text>
+  <text x="290" y="362" fill="#444" font-size="13">sensitive topics go to a person</text>
+  <text x="395" y="394" text-anchor="middle" fill="#742774" font-size="12" font-style="italic">not created: licence</text>
+
+  <rect x="600" y="110" width="290" height="100" rx="12" fill="#209CCB"/>
+  <text x="620" y="140" fill="#fff" font-size="15" font-weight="700">Policy · same answer for everyone</text>
+  <text x="620" y="166" fill="#fff" font-size="13">"How many days of paternity leave?"</text>
+  <text x="620" y="190" fill="#fff" font-size="13">SharePoint: 3 policy files (knowledge)</text>
+
+  <rect x="600" y="230" width="290" height="100" rx="12" fill="#0B5F7E"/>
+  <text x="620" y="260" fill="#fff" font-size="15" font-weight="700">My case · personal, structured</text>
+  <text x="620" y="286" fill="#fff" font-size="13">"What's happening with my claim?"</text>
+  <text x="620" y="310" fill="#fff" font-size="13">Dataverse srs_hrcase</text>
+
+  <rect x="600" y="350" width="290" height="100" rx="12" fill="#0B5F7E"/>
+  <text x="620" y="380" fill="#fff" font-size="15" font-weight="700">My balance · must be exact</text>
+  <text x="620" y="406" fill="#fff" font-size="13">"How much annual leave is left?"</text>
+  <text x="620" y="430" fill="#fff" font-size="13">Dataverse srs_leavebalance</text>
+
+  <rect x="600" y="490" width="290" height="110" rx="12" fill="#fff" stroke="#E3008C" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="620" y="520" fill="#E3008C" font-size="15" font-weight="700">My context · only in Microsoft 365</text>
+  <text x="620" y="546" fill="#444" font-size="13">"What did my manager say last week?"</text>
+  <text x="620" y="570" fill="#444" font-size="13">Work IQ: mail, Teams, Calendar</text>
+  <text x="620" y="590" fill="#444" font-size="12" font-style="italic">designed only</text>
+
+  <rect x="940" y="230" width="220" height="220" rx="12" fill="#f2f7fa" stroke="#0B5F7E" stroke-width="2"/>
+  <text x="1050" y="262" text-anchor="middle" fill="#0B5F7E" font-size="15" font-weight="700">Dataverse MCP server</text>
+  <text x="960" y="292" fill="#444" font-size="13">runs as the employee</text>
+  <text x="960" y="316" fill="#444" font-size="13">employee role: read own</text>
+  <text x="960" y="336" fill="#444" font-size="13">rows only</text>
+  <text x="960" y="370" fill="#0B5F7E" font-size="13" font-weight="700">Stand-in: 7 of 7</text>
+  <text x="960" y="392" fill="#444" font-size="13">sees 2 of 5 cases,</text>
+  <text x="960" y="412" fill="#444" font-size="13">2 of 5 balances</text>
+
+  <rect x="940" y="490" width="220" height="110" rx="12" fill="#fff" stroke="#E3008C" stroke-width="2"/>
+  <text x="1050" y="520" text-anchor="middle" fill="#E3008C" font-size="14" font-weight="700">Microsoft Copilot harness</text>
+  <text x="960" y="546" fill="#444" font-size="13">usage-based credits,</text>
+  <text x="960" y="566" fill="#444" font-size="13">charged from the first test</text>
+  <text x="960" y="586" fill="#444" font-size="13">no per-question estimate</text>
+
+  <path d="M210 315 L265 315" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M520 270 L595 165" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M520 300 L595 280" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M520 340 L595 400" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M520 380 L595 540" stroke="#E3008C" stroke-width="3" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <path d="M890 280 L935 300" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M890 400 L935 380" stroke="#0B5F7E" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M890 545 L935 545" stroke="#E3008C" stroke-width="3" fill="none" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <text x="600" y="640" text-anchor="middle" fill="#444" font-size="13">Solid: built and checked on 26 Dec 2026. Dashed: designed, not built.</text>
+</svg>

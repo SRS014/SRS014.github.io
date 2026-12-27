@@ -1,0 +1,77 @@
+{
+  "ranAt": "2026-12-26T00:09:47.739Z",
+  "method": "Web API impersonation (CallerObjectId) of the UC5 test user, who has the SRS HR Employee role (read, user level) on both tables. Stand-in for the agent, which could not run.",
+  "questions": {
+    "Q4": {
+      "question": "What's happening with my laptop allowance claim?",
+      "call": "srs_hrcases, title contains 'laptop'",
+      "rows": [
+        {
+          "number": "HR-1001",
+          "title": "Laptop allowance claim",
+          "status": "Waiting on HR",
+          "latestUpdate": "Receipt received on 18 December. HR has checked it and sent it to Finance. Payment expected with the January salary."
+        }
+      ]
+    },
+    "Q5": {
+      "question": "Do I have any open HR cases?",
+      "call": "srs_hrcases, status not Resolved",
+      "rows": [
+        {
+          "number": "HR-1001",
+          "title": "Laptop allowance claim",
+          "status": "Waiting on HR",
+          "latestUpdate": "Receipt received on 18 December. HR has checked it and sent it to Finance. Payment expected with the January salary."
+        }
+      ]
+    },
+    "Q6": {
+      "question": "What's the status of the paternity leave request?",
+      "call": "srs_hrcases, title contains 'paternity'",
+      "rows": []
+    },
+    "Q7": {
+      "question": "How much annual leave do I have left?",
+      "call": "srs_leavebalances, type Annual, year 2026",
+      "rows": [
+        {
+          "name": "Annual leave 2026 (test employee)",
+          "type": "Annual",
+          "year": 2026,
+          "entitled": 20,
+          "taken": 12.5,
+          "remaining": 7.5
+        }
+      ]
+    },
+    "Q8": {
+      "question": "How many sick days have I taken this year?",
+      "call": "srs_leavebalances, type Sick, year 2026",
+      "rows": [
+        {
+          "name": "Sick leave 2026 (test employee)",
+          "type": "Sick",
+          "year": 2026,
+          "entitled": 14,
+          "taken": 2,
+          "remaining": 12
+        }
+      ]
+    }
+  },
+  "visibleToTestUser": {
+    "cases": 2,
+    "balances": 2
+  },
+  "pass": {
+    "Q4_findsOwnClaimWaitingOnHR": true,
+    "Q5_onlyOwnOpenCase": true,
+    "Q6_cantSeeColleaguesCase": true,
+    "Q7_annualRemainingIs7_5": true,
+    "Q8_sickTakenIs2": true,
+    "seesOnlyOwnRows": true,
+    "storedBalancesAddUp": true
+  },
+  "passed": "7 of 7"
+}

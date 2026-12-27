@@ -1,0 +1,8 @@
+{
+  "01-policies": "Policy questions: three fictional HR policies in a SharePoint library. Same answer for everyone.",
+  "02-hr-cases": "My case: HR cases in Dataverse, each owned by the employee it belongs to.",
+  "03-leave-balances": "My balance: leave balances in Dataverse. A number that has to be exact, so it comes from a table, not a model.",
+  "04-home": "The agent itself: Copilot Studio in the trial environment.",
+  "05-standard-licence": "The standard harness option isn't in this licence, so the agent wasn't created.",
+  "__poster": "03-leave-balances"
+}

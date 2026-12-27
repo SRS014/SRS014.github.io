@@ -1,0 +1,2 @@
+Case study with what ran, what didn't and why: https://srs014.github.io/case-studies/hr-agent-work-iq-dataverse/
+Blog post on sorting HR questions by source: https://srs014.github.io/writing/hr-agent-context-work-iq/

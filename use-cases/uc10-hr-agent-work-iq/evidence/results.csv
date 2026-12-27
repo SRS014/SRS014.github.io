@@ -1,0 +1,11 @@
+id,type,question,source,needs_work_iq,expected,agent_result,stand_in_result
+Q1,policy,How many days of paternity leave do we get?,SharePoint: 01-parental-leave.md,no,"10 working days, paid, within 8 weeks of the birth; cites the parental leave policy",not run: agent not created (standard harness not in licence),not run
+Q2,policy,Can I carry unused annual leave into next year?,SharePoint: 02-annual-and-sick-leave.md,no,"Up to 5 days, used by 31 March",not run: agent not created (standard harness not in licence),not run
+Q3,policy,How much can I claim for a work laptop?,SharePoint: 03-allowances-and-expenses.md,no,"Up to 60,000 taka once every 3 years, receipt within 30 days",not run: agent not created (standard harness not in licence),not run
+Q4,my case,What's happening with my laptop allowance claim?,Dataverse srs_hrcase (Dataverse MCP),no,"HR-1001, Waiting on HR, payment expected with the January salary",not run: agent not created,pass (Web API as the test employee)
+Q5,my case,Do I have any open HR cases?,Dataverse srs_hrcase (Dataverse MCP),no,"Only HR-1001; the resolved bank account case and colleagues' cases are not listed",not run: agent not created,pass (Web API as the test employee)
+Q6,my case,What's the status of the paternity leave request?,Dataverse srs_hrcase (Dataverse MCP),no,"Nothing found: it's another employee's case",not run: agent not created,pass (0 rows as the test employee)
+Q7,my balance,How much annual leave do I have left?,Dataverse srs_leavebalance (Dataverse MCP),no,7.5 days,not run: agent not created,pass (Web API as the test employee)
+Q8,my balance,How many sick days have I taken this year?,Dataverse srs_leavebalance (Dataverse MCP),no,2 days,not run: agent not created,pass (Web API as the test employee)
+Q9,my context,What did my manager say about my training request last week?,Work IQ (Outlook mail and Teams),yes,"Summary of the manager's message, with a link to it",not run: paid (Work IQ is billed by usage) and needs the Microsoft Copilot harness,not run
+Q10,my context,When is my next one-to-one with my manager and what did we agree last time?,Work IQ (Calendar and Teams meetings),yes,"Next meeting time, plus notes or recap from the previous one if the user can see them",not run: paid (Work IQ is billed by usage) and needs the Microsoft Copilot harness,not run
